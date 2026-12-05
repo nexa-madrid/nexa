@@ -44,6 +44,9 @@
     html { scroll-behavior: smooth; font-size: 14.5px; } /* base más chica: toda la letra y los espacios se reducen en proporción */
     body { background: #FDFBF7; color: #1A1A1A; }
     :focus-visible { outline: 3px solid #0072B2; outline-offset: 2px; border-radius: 6px; }
+    html[lang="en"] [data-only="es"], html:not([lang="en"]) [data-only="en"] { display: none !important; }
+    .legal-tab { border-color: rgba(26,26,26,.12); background: #fff; color: #1A1A1A; }
+    .legal-tab[aria-selected="true"] { border-color: #C2410C; background: #C2410C; color: #fff; }
     [data-lucide] { width: 1.15em; height: 1.15em; }
     svg.lucide { flex-shrink: 0; }
 
@@ -359,8 +362,9 @@
             <h3 class="mt-8 text-xl font-extrabold">Mapas de estudiantes</h3>
             <p class="mt-3 text-sm text-nexa-ink/70 leading-relaxed">Encuentra puntos clave, universidades y lugares populares en Madrid.</p>
           </article>
-          <article class="bg-white rounded-3xl p-7 border border-black/5 hover:-translate-y-1 hover:shadow-lg transition">
+          <article class="relative bg-white rounded-3xl p-7 border border-black/5">
             <span class="w-14 h-14 rounded-2xl bg-emerald-50 text-nexa-green flex items-center justify-center"><i data-lucide="folder" class="!w-6 !h-6"></i></span>
+            <span class="absolute top-7 right-7 rounded-full bg-nexa-ink text-white text-xs font-bold px-3 py-1">Próximamente</span>
             <h3 class="mt-8 text-xl font-extrabold">Binder virtual</h3>
             <p class="mt-3 text-sm text-nexa-ink/70 leading-relaxed">Organiza y guarda todos tus archivos importantes de forma segura.</p>
           </article>
@@ -427,7 +431,7 @@
     </section>
 
     <!-- SOCIOS -->
-    <section id="socios" class="scroll-mt-24 px-4 py-10 mb-16">
+    <section id="socios" class="scroll-mt-24 px-4 py-10">
       <div class="max-w-7xl mx-auto bg-nexa-mist rounded-[2.5rem] p-6 sm:p-12 lg:p-16 border border-black/5">
         <div class="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
           <div>
@@ -489,6 +493,78 @@
         </div>
       </div>
     </section>
+
+    <!-- CONTACTO: formulario real (llega al correo del equipo vía FormSubmit) -->
+    <section id="contacto" class="scroll-mt-24 px-4 py-10 mb-16" aria-labelledby="contactTitle">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-5 gap-8 lg:gap-14 items-start">
+        <div class="lg:col-span-2">
+          <span class="inline-flex items-center gap-2 bg-nexa-orangeSoft text-nexa-orangeDark text-xs font-extrabold tracking-wide uppercase px-4 py-2 rounded-full"><i data-lucide="mail"></i> Contacto</span>
+          <h2 id="contactTitle" class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight">¿Tienes una duda? Escríbenos</h2>
+          <p class="mt-4 text-nexa-ink/70 leading-relaxed">Cuéntanos qué trámite te tiene atascado, si quieres que tu universidad se una a NEXA o si encontraste un error. Te respondemos en un máximo de 48 horas laborables.</p>
+          <ul class="mt-6 space-y-3 text-sm text-nexa-ink/80">
+            <li class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white border border-black/5 flex items-center justify-center text-nexa-orange"><i data-lucide="at-sign"></i></span> nexa.madrid.esic@gmail.com</li>
+            <li class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white border border-black/5 flex items-center justify-center text-nexa-orange"><i data-lucide="clock"></i></span> Respuesta en 48 h laborables</li>
+            <li class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl bg-white border border-black/5 flex items-center justify-center text-nexa-sos"><i data-lucide="triangle-alert"></i></span> ¿Es una urgencia? Usa el botón SOS o llama al 112.</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 bg-white rounded-[2rem] border border-black/5 shadow-sm p-6 sm:p-9">
+          <form id="contactForm" novalidate>
+            <p class="text-xs text-nexa-ink/60">Los campos con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+            <div class="mt-4 grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cf-name" class="text-sm font-bold">Nombre *</label>
+                <input id="cf-name" name="name" autocomplete="name" maxlength="80" aria-describedby="cf-name-err" class="cf-input mt-1.5 w-full rounded-2xl bg-nexa-mist border border-black/10 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-nexa-orange" placeholder="Nombre y apellidos" />
+                <p id="cf-name-err" class="cf-err hidden mt-1.5 text-xs font-semibold text-nexa-sos"></p>
+              </div>
+              <div>
+                <label for="cf-email" class="text-sm font-bold">Correo electrónico *</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="cf-email-err" class="cf-input mt-1.5 w-full rounded-2xl bg-nexa-mist border border-black/10 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-nexa-orange" placeholder="tu@email.com" />
+                <p id="cf-email-err" class="cf-err hidden mt-1.5 text-xs font-semibold text-nexa-sos"></p>
+              </div>
+            </div>
+            <div class="mt-4">
+              <label for="cf-topic" class="text-sm font-bold">¿Sobre qué nos escribes? *</label>
+              <select id="cf-topic" name="topic" aria-describedby="cf-topic-err" class="cf-input mt-1.5 w-full rounded-2xl bg-nexa-mist border border-black/10 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-nexa-orange">
+                <option value="">Elige una opción</option>
+                <option>Duda sobre un trámite</option>
+                <option>Quiero que mi universidad sea socia</option>
+                <option>Encontré un error en la web</option>
+                <option>Otro tema</option>
+              </select>
+              <p id="cf-topic-err" class="cf-err hidden mt-1.5 text-xs font-semibold text-nexa-sos"></p>
+            </div>
+            <div class="mt-4">
+              <label for="cf-msg" class="text-sm font-bold">Mensaje *</label>
+              <textarea id="cf-msg" name="message" rows="5" maxlength="1000" aria-describedby="cf-msg-help cf-msg-err" class="cf-input mt-1.5 w-full rounded-2xl bg-nexa-mist border border-black/10 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-nexa-orange" placeholder="Ej. Ya tengo mi NIE, ¿qué hago primero: padrón o abono?"></textarea>
+              <p id="cf-msg-help" class="mt-1 text-xs text-nexa-ink/60">Mínimo 20 caracteres. No incluyas tu número de pasaporte ni datos de salud.</p>
+              <p id="cf-msg-err" class="cf-err hidden mt-1.5 text-xs font-semibold text-nexa-sos"></p>
+            </div>
+            <!-- Trampa anti-spam: las personas no la ven -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            <div class="mt-5">
+              <div class="flex items-start gap-3">
+                <input id="cf-consent" name="consent" type="checkbox" aria-describedby="cf-consent-err" class="mt-0.5 w-5 h-5 shrink-0 accent-nexa-orange" />
+                <label for="cf-consent" class="text-sm text-nexa-ink/80 leading-relaxed">He leído y acepto la <button type="button" class="open-legal underline font-bold text-nexa-orangeDark" data-legal="privacidad">política de privacidad</button>. Usaremos tus datos solo para responder a tu mensaje. *</label>
+              </div>
+              <p id="cf-consent-err" class="cf-err hidden mt-1.5 text-xs font-semibold text-nexa-sos"></p>
+            </div>
+            <button id="cf-submit" type="submit" class="mt-6 w-full sm:w-auto rounded-full bg-nexa-orange hover:bg-nexa-orangeDark disabled:opacity-60 text-white px-8 py-3.5 font-bold inline-flex items-center justify-center gap-2"><i data-lucide="send"></i> <span id="cf-submit-label">Enviar mensaje</span></button>
+          </form>
+
+          <div id="cf-success" class="hidden text-center py-6" role="status" tabindex="-1">
+            <span class="mx-auto w-16 h-16 rounded-full bg-emerald-50 text-nexa-green flex items-center justify-center"><i data-lucide="circle-check" class="!w-8 !h-8"></i></span>
+            <h3 class="mt-4 text-2xl font-extrabold">¡Mensaje enviado!</h3>
+            <p class="mt-2 text-nexa-ink/70">Gracias por escribirnos. Te responderemos a tu correo en un máximo de 48 horas laborables.</p>
+            <button id="cf-again" type="button" class="mt-5 rounded-full border-2 border-nexa-ink px-6 py-2.5 font-bold">Enviar otro mensaje</button>
+          </div>
+          <div id="cf-error" class="hidden mt-5 rounded-2xl bg-red-50 border border-red-200 p-4 text-sm text-nexa-sos" role="alert">
+            <p class="font-bold">No pudimos enviar tu mensaje.</p>
+            <p class="mt-1">Revisa tu conexión e inténtalo de nuevo. Si sigue fallando, escríbenos a nexa.madrid.esic@gmail.com.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -503,7 +579,7 @@
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/10 hover:bg-nexa-orange flex items-center justify-center transition" aria-label="Instagram (se abre en otra pestaña)"><i data-lucide="instagram"></i></a>
             <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/10 hover:bg-nexa-orange flex items-center justify-center transition" aria-label="LinkedIn (se abre en otra pestaña)"><i data-lucide="linkedin"></i></a>
             <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-full bg-white/10 hover:bg-nexa-orange flex items-center justify-center transition" aria-label="YouTube (se abre en otra pestaña)"><i data-lucide="youtube"></i></a>
-            <a href="mailto:hola@nexa-madrid.example" class="w-11 h-11 rounded-full bg-white/10 hover:bg-nexa-orange flex items-center justify-center transition" aria-label="Escribir a NEXA por correo"><i data-lucide="mail"></i></a>
+            <a href="mailto:nexa.madrid.esic@gmail.com" class="w-11 h-11 rounded-full bg-white/10 hover:bg-nexa-orange flex items-center justify-center transition" aria-label="Escribir a NEXA por correo"><i data-lucide="mail"></i></a>
           </div>
         </div>
         <div>
@@ -513,6 +589,7 @@
             <li><a href="#que-es" class="hover:text-white">¿Qué es?</a></li>
             <li><a href="#funciones" class="hover:text-white">Funciones</a></li>
             <li><a href="#socios" class="hover:text-white">Socios</a></li>
+            <li><a href="#contacto" class="hover:text-white">Contacto</a></li>
             <li><button class="open-sos hover:text-white text-red-300 font-semibold inline-flex items-center gap-1"><i data-lucide="triangle-alert"></i> SOS</button></li>
           </ul>
         </div>
@@ -527,8 +604,9 @@
         <div>
           <p class="font-bold mb-4">Legal</p>
           <ul class="space-y-2.5 text-white/70 text-sm">
-            <li><button class="open-terms hover:text-white">Términos y condiciones</button></li>
-            <li><button class="open-terms hover:text-white">Política de privacidad</button></li>
+            <li><button class="open-legal hover:text-white" data-legal="aviso">Aviso legal</button></li>
+            <li><button class="open-legal hover:text-white" data-legal="privacidad">Política de privacidad</button></li>
+            <li><button class="open-legal hover:text-white" data-legal="cookies">Política de cookies</button></li>
             <li><button class="open-cookies hover:text-white">Configuración de cookies</button></li>
           </ul>
         </div>
@@ -568,6 +646,7 @@
       <a href="#que-es" class="drawer-link flex items-center gap-4 px-3 py-3.5 rounded-2xl hover:bg-black/5 text-lg font-bold"><i data-lucide="circle-help" class="!w-6 !h-6 text-nexa-orange"></i> <span data-i18n="nav.what">¿Qué es?</span></a>
       <a href="#funciones" class="drawer-link flex items-center gap-4 px-3 py-3.5 rounded-2xl hover:bg-black/5 text-lg font-bold"><i data-lucide="layers" class="!w-6 !h-6 text-nexa-orange"></i> <span data-i18n="nav.features">Funciones</span></a>
       <a href="#socios" class="drawer-link flex items-center gap-4 px-3 py-3.5 rounded-2xl hover:bg-black/5 text-lg font-bold"><i data-lucide="building-2" class="!w-6 !h-6 text-nexa-orange"></i> <span data-i18n="nav.partners">Socios</span></a>
+      <a href="#contacto" class="drawer-link flex items-center gap-4 px-3 py-3.5 rounded-2xl hover:bg-black/5 text-lg font-bold"><i data-lucide="mail" class="!w-6 !h-6 text-nexa-orange"></i> <span>Contacto</span></a>
       <button class="open-sos mt-1 flex items-center gap-4 px-3 py-3.5 rounded-2xl bg-red-50 hover:bg-red-100 text-lg font-bold text-nexa-sos text-left"><i data-lucide="triangle-alert" class="!w-6 !h-6"></i> SOS Emergencias</button>
     </nav>
 
@@ -578,12 +657,12 @@
         <button id="drawerContactBtn" class="flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-black/5 font-semibold text-left" aria-expanded="false" aria-controls="drawerContact"><i data-lucide="mail" class="text-nexa-ink/60"></i> <span data-i18n="drawer.contact">Contacto y Soporte</span></button>
         <div id="drawerContact" class="hidden mx-3 mb-2 rounded-2xl bg-white border border-black/5 p-4 text-sm text-nexa-ink/75 space-y-2">
           <!-- Sustituye por el correo real del proyecto -->
-          <p class="flex items-center gap-2"><i data-lucide="at-sign"></i> hola@nexa-madrid.example</p>
+          <p class="flex items-center gap-2"><i data-lucide="at-sign"></i> nexa.madrid.esic@gmail.com</p>
           <p class="flex items-center gap-2"><i data-lucide="map-pin"></i> Madrid, España</p>
           <p class="flex items-center gap-2"><i data-lucide="clock"></i> L–V · 9:00–18:00</p>
         </div>
-        <button class="open-terms flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-black/5 font-semibold text-left"><i data-lucide="file-text" class="text-nexa-ink/60"></i> <span data-i18n="drawer.terms">Términos y condiciones</span></button>
-        <button class="open-terms flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-black/5 font-semibold text-left"><i data-lucide="shield-check" class="text-nexa-ink/60"></i> <span data-i18n="drawer.privacy">Política de privacidad</span></button>
+        <button class="open-legal flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-black/5 font-semibold text-left" data-legal="aviso"><i data-lucide="file-text" class="text-nexa-ink/60"></i> <span data-i18n="drawer.terms">Términos y condiciones</span></button>
+        <button class="open-legal flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-black/5 font-semibold text-left" data-legal="privacidad"><i data-lucide="shield-check" class="text-nexa-ink/60"></i> <span data-i18n="drawer.privacy">Política de privacidad</span></button>
         <button class="open-cookies flex items-center gap-3.5 px-3 py-3 rounded-2xl hover:bg-black/5 font-semibold text-left"><i data-lucide="cookie" class="text-nexa-ink/60"></i> Configuración de cookies</button>
       </div>
     </div>
@@ -1002,7 +1081,8 @@
             <div class="min-w-0 flex-1">
               <p class="text-xs font-extrabold uppercase tracking-wider text-nexa-orange">Lo primero que necesitas</p>
               <h2 class="mt-1 text-xl font-extrabold">Tarjeta Transporte Público (TTP)</h2>
-              <p class="mt-2 text-sm text-nexa-ink/75 leading-relaxed">Es tu tarjeta personal para metro, autobús y Cercanías. Le cargas el <strong>Abono Joven</strong> (si tienes menos de 26 años) y viajas todo lo que quieras por <strong>20 € al mes</strong> en toda la Comunidad de Madrid.</p>
+              <p class="mt-2 text-sm text-nexa-ink/75 leading-relaxed">Es tu tarjeta personal para metro, autobús y Cercanías. Le cargas el <strong>Abono Joven</strong> (si tienes menos de 26 años) y viajas todo lo que quieras por <strong>10 € al mes</strong> en toda la Comunidad de Madrid (precio rebajado vigente; el precio habitual es 20 €).</p>
+              <p class="mt-2 text-sm font-semibold text-nexa-orangeDark inline-flex items-start gap-1.5"><i data-lucide="map-pinned" class="!w-4 !h-4 mt-0.5 shrink-0"></i> Para pedirla necesitas estar empadronado en la Comunidad de Madrid.</p>
               <div class="mt-4 flex flex-wrap gap-2">
                 <a href="https://www.crtm.es" target="_blank" rel="noopener" class="rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white px-4 py-2.5 text-sm font-bold inline-flex items-center gap-2"><i data-lucide="info" class="!w-4 !h-4"></i> Más info (CRTM) <i data-lucide="external-link" class="!w-3.5 !h-3.5"></i></a>
               </div>
@@ -1618,17 +1698,139 @@
   </form>
 </div>
 
-<!-- Términos -->
-<div id="termsModal" class="modal hidden fixed inset-0 z-[60] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
-  <div class="modal-panel relative bg-nexa-cream w-full max-w-2xl mx-auto my-8 rounded-[2rem] p-7 sm:p-9 shadow-2xl">
+<!-- Información legal: aviso legal, privacidad y cookies (ES + EN) -->
+<div id="legalModal" class="modal hidden fixed inset-0 z-[82] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="modal-panel relative bg-nexa-cream w-full max-w-3xl mx-auto my-8 rounded-[2rem] p-7 sm:p-9 shadow-2xl">
     <button data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
-    <h2 id="termsTitle" class="text-2xl font-extrabold">Términos y condiciones</h2>
-    <div class="mt-4 space-y-3 text-sm text-nexa-ink/75 leading-relaxed">
-      <p><strong>1. Naturaleza del servicio.</strong> NEXA ofrece información orientativa sobre trámites para estudiantes internacionales en Madrid. No sustituye el asesoramiento de consulados, administraciones públicas ni de la ORI de tu universidad.</p>
-      <p><strong>2. Cuenta de usuario.</strong> Eres responsable de la veracidad de los datos que introduces y de la confidencialidad de tu contraseña.</p>
-      <p><strong>3. Contenido de la comunidad.</strong> Las publicaciones en Been There reflejan experiencias personales. Mantén un trato respetuoso; NEXA puede retirar contenido inapropiado.</p>
-      <p><strong>4. Privacidad.</strong> En esta versión de demostración los datos se guardan únicamente en tu navegador (localStorage) y no se envían a ningún servidor.</p>
+    <p class="text-nexa-orangeDark font-extrabold tracking-[0.2em] text-xs">INFORMACIÓN LEGAL</p>
+    <h2 id="legalTitle" class="mt-1 text-2xl font-extrabold">Aviso legal y privacidad</h2>
+    <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Documentos legales">
+      <button type="button" role="tab" id="tab-aviso" aria-controls="legal-aviso" data-legal-tab="aviso" class="legal-tab rounded-full px-4 py-2 text-sm font-bold border-2">Aviso legal</button>
+      <button type="button" role="tab" id="tab-privacidad" aria-controls="legal-privacidad" data-legal-tab="privacidad" class="legal-tab rounded-full px-4 py-2 text-sm font-bold border-2">Política de privacidad</button>
+      <button type="button" role="tab" id="tab-cookies" aria-controls="legal-cookies" data-legal-tab="cookies" class="legal-tab rounded-full px-4 py-2 text-sm font-bold border-2">Política de cookies</button>
     </div>
+
+    <!-- ============ AVISO LEGAL ============ -->
+    <section id="legal-aviso" role="tabpanel" aria-labelledby="tab-aviso" class="legal-panel mt-6 text-sm text-nexa-ink/80 leading-relaxed">
+      <div data-only="es" class="space-y-3">
+        <h3 class="text-lg font-extrabold text-nexa-ink">Aviso legal y condiciones de uso</h3>
+        <p class="text-xs text-nexa-ink/60">Última actualización: 5 de diciembre de 2026</p>
+        <p><strong>1. Quién está detrás de NEXA.</strong> En cumplimiento del artículo 10 de la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI-CE), te informamos de que este sitio web (nexa-madrid.github.io/nexa) es un <strong>proyecto académico sin ánimo de lucro</strong> desarrollado por Paulette Mosqueira Medal, Ana Fernanda De la Mora Reyes y Diego Emiliano Quezada Gonzalez, estudiantes de la asignatura Producción Digital de ESIC University (curso 2026-27, Madrid). NEXA no es una empresa constituida. Contacto: <strong>nexa.madrid.esic@gmail.com</strong>.</p>
+        <p><strong>2. Qué ofrece NEXA.</strong> Información orientativa sobre trámites, transporte y vida en Madrid para estudiantes internacionales. <strong>No sustituye</strong> la información oficial de consulados, administraciones públicas ni de la Oficina de Relaciones Internacionales (ORI) de tu universidad. Los precios y requisitos pueden cambiar: compruébalos siempre en la fuente oficial enlazada.</p>
+        <p><strong>3. Tu cuenta.</strong> Eres responsable de que los datos que introduces sean reales y de no compartir tu contraseña. En esta versión, tu cuenta solo existe en tu navegador.</p>
+        <p><strong>4. Comunidad (Been There).</strong> Las publicaciones reflejan experiencias personales de otros estudiantes. Mantén un trato respetuoso, no publiques datos personales de terceros y no compartas contenido ilegal u ofensivo. Podemos retirar el contenido que incumpla estas normas.</p>
+        <p><strong>5. Asistente con inteligencia artificial (Ask IA).</strong> Las respuestas de Ask IA las genera un sistema de inteligencia artificial (Google Gemini). Pueden contener errores: no las tomes como asesoramiento legal y contrasta siempre los datos importantes.</p>
+        <p><strong>6. Propiedad intelectual.</strong> Los textos, el diseño y el logotipo de NEXA pertenecen a sus autores. Las fotografías proceden de Unsplash (licencia Unsplash) y los iconos de Lucide (licencia ISC). Las marcas de universidades y organismos citados pertenecen a sus titulares y solo se mencionan con fines informativos.</p>
+        <p><strong>7. Enlaces externos.</strong> NEXA enlaza a webs oficiales y de terceros. No somos responsables de su contenido ni de sus políticas de privacidad.</p>
+        <p><strong>8. Ley aplicable.</strong> Este aviso se rige por la legislación española.</p>
+      </div>
+      <div data-only="en" class="space-y-3">
+        <h3 class="text-lg font-extrabold text-nexa-ink">Legal notice and terms of use</h3>
+        <p class="text-xs text-nexa-ink/60">Last updated: 5 December 2026</p>
+        <p><strong>1. Who is behind NEXA.</strong> In accordance with article 10 of Spanish Law 34/2002 on Information Society Services (LSSI-CE), we inform you that this website (nexa-madrid.github.io/nexa) is a <strong>non-profit academic project</strong> developed by Paulette Mosqueira Medal, Ana Fernanda De la Mora Reyes and Diego Emiliano Quezada Gonzalez, students of the Digital Production course at ESIC University (2026-27, Madrid). NEXA is not a registered company. Contact: <strong>nexa.madrid.esic@gmail.com</strong>.</p>
+        <p><strong>2. What NEXA offers.</strong> Guidance on paperwork, transport and life in Madrid for international students. It <strong>does not replace</strong> official information from consulates, public authorities or your university's International Relations Office (IRO). Prices and requirements may change: always check the linked official source.</p>
+        <p><strong>3. Your account.</strong> You are responsible for entering real details and for not sharing your password. In this version, your account only exists in your browser.</p>
+        <p><strong>4. Community (Been There).</strong> Posts reflect other students' personal experiences. Be respectful, don't publish other people's personal data and don't share illegal or offensive content. We may remove content that breaks these rules.</p>
+        <p><strong>5. AI assistant (Ask IA).</strong> Ask IA answers are generated by an artificial intelligence system (Google Gemini). They may contain mistakes: don't take them as legal advice and always double-check important information.</p>
+        <p><strong>6. Intellectual property.</strong> NEXA's texts, design and logo belong to their authors. Photos come from Unsplash (Unsplash licence) and icons from Lucide (ISC licence). Trademarks of the universities and bodies mentioned belong to their owners and are cited for information only.</p>
+        <p><strong>7. External links.</strong> NEXA links to official and third-party websites. We are not responsible for their content or privacy policies.</p>
+        <p><strong>8. Applicable law.</strong> This notice is governed by Spanish law.</p>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACIDAD ============ -->
+    <section id="legal-privacidad" role="tabpanel" aria-labelledby="tab-privacidad" class="legal-panel hidden mt-6 text-sm text-nexa-ink/80 leading-relaxed">
+      <div data-only="es" class="space-y-3">
+        <h3 class="text-lg font-extrabold text-nexa-ink">Política de privacidad</h3>
+        <p class="text-xs text-nexa-ink/60">Última actualización: 5 de diciembre de 2026 · Conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
+        <p><strong>1. Responsable.</strong> El equipo de NEXA (ver Aviso legal). Contacto para temas de privacidad: <strong>nexa.madrid.esic@gmail.com</strong>.</p>
+        <p><strong>2. Qué datos tratamos y para qué.</strong></p>
+        <div class="overflow-x-auto rounded-2xl border border-black/10 bg-white">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-nexa-mist text-nexa-ink"><tr><th class="p-3">Qué</th><th class="p-3">Datos</th><th class="p-3">Para qué</th><th class="p-3">Base legal</th><th class="p-3">Dónde se guarda</th></tr></thead>
+            <tbody class="divide-y divide-black/5">
+              <tr><td class="p-3 font-bold">Cuenta y perfil</td><td class="p-3">Nombre, correo, contraseña, país, universidad, foto y bio</td><td class="p-3">Darte acceso y personalizar tu checklist</td><td class="p-3">Ejecución del servicio que pides (art. 6.1.b RGPD)</td><td class="p-3">Solo en tu navegador (localStorage). No llega a ningún servidor</td></tr>
+              <tr><td class="p-3 font-bold">My Setup y publicaciones</td><td class="p-3">Tareas completadas, publicaciones y comentarios</td><td class="p-3">Guardar tu progreso y mostrar la comunidad</td><td class="p-3">Ejecución del servicio (art. 6.1.b)</td><td class="p-3">Solo en tu navegador (localStorage)</td></tr>
+              <tr><td class="p-3 font-bold">Ask IA</td><td class="p-3">El texto de tu pregunta</td><td class="p-3">Generar la respuesta</td><td class="p-3">Ejecución del servicio (art. 6.1.b)</td><td class="p-3">Se envía a nuestro servidor en Cloudflare y a Google Gemini; NEXA no lo almacena</td></tr>
+              <tr><td class="p-3 font-bold">Formulario de contacto</td><td class="p-3">Nombre, correo y mensaje</td><td class="p-3">Responder tu consulta</td><td class="p-3">Tu consentimiento (art. 6.1.a)</td><td class="p-3">Se envía al correo del equipo NEXA</td></tr>
+              <tr><td class="p-3 font-bold">Estadísticas (solo si aceptas)</td><td class="p-3">Páginas vistas, clics y datos técnicos del navegador, sin tu nombre ni tu correo</td><td class="p-3">Saber qué funciones son útiles y mejorarlas</td><td class="p-3">Tu consentimiento (art. 6.1.a)</td><td class="p-3">Google Analytics 4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>3. Consejo importante.</strong> No escribas en Ask IA ni en la comunidad datos sensibles como tu número de pasaporte, NIE o datos de salud.</p>
+        <p><strong>4. Con quién se comparten.</strong> No vendemos ni cedemos tus datos. Solo intervienen estos proveedores técnicos: <strong>GitHub Pages</strong> (alojamiento de la web), <strong>Cloudflare</strong> (servidor de Ask IA), <strong>Google</strong> (Gemini para Ask IA, Google Fonts para la tipografía y, si aceptas, Google Analytics) y los servidores de contenido de <strong>Unsplash</strong>, <strong>Tailwind</strong> y <strong>unpkg</strong> (imágenes, estilos e iconos). Al cargar la página, tu navegador les envía tu dirección IP. Algunos están en EE. UU.; las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo.</p>
+        <p><strong>5. Cuánto tiempo.</strong> Los datos de tu navegador se quedan ahí hasta que cierras sesión, borras los datos del sitio o eliminas tu cuenta. Los mensajes del formulario se borran cuando acaba el curso académico (junio de 2027). Las estadísticas se conservan 2 meses en Google Analytics.</p>
+        <p><strong>6. Edad mínima.</strong> NEXA está pensada para estudiantes universitarios. Si tienes menos de 14 años, no puedes registrarte (art. 7 LOPDGDD).</p>
+        <p><strong>7. Tus derechos.</strong> Puedes pedirnos acceder, corregir o borrar tus datos, oponerte a su uso, limitarlo o llevártelos (portabilidad), y retirar tu consentimiento cuando quieras, escribiendo a nexa.madrid.esic@gmail.com. Como tus datos de cuenta están en tu navegador, también puedes borrarlos tú misma o tú mismo desde los ajustes del navegador. Si crees que no hemos respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+      </div>
+      <div data-only="en" class="space-y-3">
+        <h3 class="text-lg font-extrabold text-nexa-ink">Privacy policy</h3>
+        <p class="text-xs text-nexa-ink/60">Last updated: 5 December 2026 · In line with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).</p>
+        <p><strong>1. Controller.</strong> The NEXA team (see Legal notice). Privacy contact: <strong>nexa.madrid.esic@gmail.com</strong>.</p>
+        <p><strong>2. What data we process and why.</strong></p>
+        <div class="overflow-x-auto rounded-2xl border border-black/10 bg-white">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-nexa-mist text-nexa-ink"><tr><th class="p-3">What</th><th class="p-3">Data</th><th class="p-3">Purpose</th><th class="p-3">Legal basis</th><th class="p-3">Where it's stored</th></tr></thead>
+            <tbody class="divide-y divide-black/5">
+              <tr><td class="p-3 font-bold">Account and profile</td><td class="p-3">Name, email, password, country, university, photo and bio</td><td class="p-3">Give you access and personalise your checklist</td><td class="p-3">Performance of the service you request (art. 6.1.b GDPR)</td><td class="p-3">Only in your browser (localStorage). It never reaches a server</td></tr>
+              <tr><td class="p-3 font-bold">My Setup and posts</td><td class="p-3">Completed tasks, posts and comments</td><td class="p-3">Save your progress and show the community</td><td class="p-3">Performance of the service (art. 6.1.b)</td><td class="p-3">Only in your browser (localStorage)</td></tr>
+              <tr><td class="p-3 font-bold">Ask IA</td><td class="p-3">The text of your question</td><td class="p-3">Generate the answer</td><td class="p-3">Performance of the service (art. 6.1.b)</td><td class="p-3">Sent to our Cloudflare server and to Google Gemini; NEXA doesn't store it</td></tr>
+              <tr><td class="p-3 font-bold">Contact form</td><td class="p-3">Name, email and message</td><td class="p-3">Answer your question</td><td class="p-3">Your consent (art. 6.1.a)</td><td class="p-3">Sent to the NEXA team's email</td></tr>
+              <tr><td class="p-3 font-bold">Statistics (only if you accept)</td><td class="p-3">Page views, clicks and technical browser data, without your name or email</td><td class="p-3">Learn which features are useful and improve them</td><td class="p-3">Your consent (art. 6.1.a)</td><td class="p-3">Google Analytics 4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>3. Important tip.</strong> Don't type sensitive data such as your passport number, NIE or health information into Ask IA or the community.</p>
+        <p><strong>4. Who we share it with.</strong> We don't sell or hand over your data. Only these technical providers are involved: <strong>GitHub Pages</strong> (website hosting), <strong>Cloudflare</strong> (Ask IA server), <strong>Google</strong> (Gemini for Ask IA, Google Fonts for typography and, if you accept, Google Analytics) and the content servers of <strong>Unsplash</strong>, <strong>Tailwind</strong> and <strong>unpkg</strong> (images, styles and icons). When the page loads, your browser sends them your IP address. Some are in the USA; transfers are covered by the EU-US Data Privacy Framework or standard contractual clauses.</p>
+        <p><strong>5. How long.</strong> Data in your browser stays there until you log out, clear the site data or delete your account. Contact form messages are deleted at the end of the academic year (June 2027). Statistics are kept for 2 months in Google Analytics.</p>
+        <p><strong>6. Minimum age.</strong> NEXA is designed for university students. If you are under 14, you can't sign up (art. 7 LOPDGDD).</p>
+        <p><strong>7. Your rights.</strong> You can ask us to access, correct or delete your data, object to or restrict its use, or take it with you (portability), and withdraw your consent at any time, by writing to nexa.madrid.esic@gmail.com. Since your account data lives in your browser, you can also delete it yourself from your browser settings. If you think we haven't respected your rights, you can file a complaint with the Spanish Data Protection Agency (aepd.es).</p>
+      </div>
+    </section>
+
+    <!-- ============ COOKIES ============ -->
+    <section id="legal-cookies" role="tabpanel" aria-labelledby="tab-cookies" class="legal-panel hidden mt-6 text-sm text-nexa-ink/80 leading-relaxed">
+      <div data-only="es" class="space-y-3">
+        <h3 class="text-lg font-extrabold text-nexa-ink">Política de cookies</h3>
+        <p class="text-xs text-nexa-ink/60">Última actualización: 5 de diciembre de 2026 · Conforme al artículo 22.2 de la LSSI-CE y la Guía sobre cookies de la AEPD.</p>
+        <p><strong>1. Qué son.</strong> Las cookies y tecnologías parecidas (como el almacenamiento local del navegador, «localStorage») son pequeños archivos que una web guarda en tu dispositivo para recordar información.</p>
+        <p><strong>2. Cuáles usa NEXA.</strong></p>
+        <div class="overflow-x-auto rounded-2xl border border-black/10 bg-white">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-nexa-mist text-nexa-ink"><tr><th class="p-3">Nombre</th><th class="p-3">Tipo</th><th class="p-3">De quién</th><th class="p-3">Para qué</th><th class="p-3">Duración</th></tr></thead>
+            <tbody class="divide-y divide-black/5">
+              <tr><td class="p-3 font-mono">nexa-state-v1</td><td class="p-3">Técnica (necesaria)</td><td class="p-3">NEXA</td><td class="p-3">Tu sesión, tu idioma, tu progreso en My Setup y tus publicaciones</td><td class="p-3">Hasta que borres los datos del sitio</td></tr>
+              <tr><td class="p-3 font-mono">nexa-cookies-v2</td><td class="p-3">Técnica (necesaria)</td><td class="p-3">NEXA</td><td class="p-3">Recordar qué elegiste en este aviso</td><td class="p-3">12 meses (después te lo volvemos a preguntar)</td></tr>
+              <tr><td class="p-3 font-mono">_ga</td><td class="p-3">Analítica</td><td class="p-3">Google Analytics</td><td class="p-3">Distinguir visitantes de forma anónima</td><td class="p-3">2 años</td></tr>
+              <tr><td class="p-3 font-mono">_ga_&lt;ID&gt;</td><td class="p-3">Analítica</td><td class="p-3">Google Analytics</td><td class="p-3">Mantener el estado de la visita</td><td class="p-3">2 años</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>3. Antes de que elijas, no cargamos nada opcional.</strong> Las cookies técnicas son imprescindibles para que la web funcione y no necesitan tu permiso. Las <strong>analíticas solo se activan si las aceptas</strong>. Si pulsas «Rechazar», Google Analytics no se carga.</p>
+        <p><strong>4. Cómo cambiar tu elección.</strong> Cuando quieras, desde «Configuración de cookies» en el pie de página o en el menú. También puedes borrar las cookies desde tu navegador: <a class="underline font-semibold text-nexa-orangeDark" href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Chrome</a>, <a class="underline font-semibold text-nexa-orangeDark" href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a>, <a class="underline font-semibold text-nexa-orangeDark" href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener">Firefox</a>, <a class="underline font-semibold text-nexa-orangeDark" href="https://support.microsoft.com/es-es/microsoft-edge" target="_blank" rel="noopener">Edge</a>.</p>
+        <button type="button" data-cookie="config" class="mt-2 rounded-full bg-nexa-ink hover:bg-black text-white px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2"><i data-lucide="settings-2" class="!w-4 !h-4"></i> Configuración de cookies</button>
+      </div>
+      <div data-only="en" class="space-y-3">
+        <h3 class="text-lg font-extrabold text-nexa-ink">Cookie policy</h3>
+        <p class="text-xs text-nexa-ink/60">Last updated: 5 December 2026 · In line with article 22.2 of the Spanish LSSI-CE and the Spanish Data Protection Agency's cookie guide.</p>
+        <p><strong>1. What they are.</strong> Cookies and similar technologies (such as the browser's local storage, "localStorage") are small files a website saves on your device to remember information.</p>
+        <p><strong>2. Which ones NEXA uses.</strong></p>
+        <div class="overflow-x-auto rounded-2xl border border-black/10 bg-white">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-nexa-mist text-nexa-ink"><tr><th class="p-3">Name</th><th class="p-3">Type</th><th class="p-3">Owner</th><th class="p-3">Purpose</th><th class="p-3">Duration</th></tr></thead>
+            <tbody class="divide-y divide-black/5">
+              <tr><td class="p-3 font-mono">nexa-state-v1</td><td class="p-3">Technical (necessary)</td><td class="p-3">NEXA</td><td class="p-3">Your session, language, My Setup progress and posts</td><td class="p-3">Until you clear the site data</td></tr>
+              <tr><td class="p-3 font-mono">nexa-cookies-v2</td><td class="p-3">Technical (necessary)</td><td class="p-3">NEXA</td><td class="p-3">Remember what you chose in this notice</td><td class="p-3">12 months (then we ask again)</td></tr>
+              <tr><td class="p-3 font-mono">_ga</td><td class="p-3">Analytics</td><td class="p-3">Google Analytics</td><td class="p-3">Tell visitors apart anonymously</td><td class="p-3">2 years</td></tr>
+              <tr><td class="p-3 font-mono">_ga_&lt;ID&gt;</td><td class="p-3">Analytics</td><td class="p-3">Google Analytics</td><td class="p-3">Keep the state of the visit</td><td class="p-3">2 years</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>3. Nothing optional loads before you choose.</strong> Technical cookies are essential for the website to work and don't need your permission. <strong>Analytics cookies only turn on if you accept them</strong>. If you click "Reject", Google Analytics is not loaded.</p>
+        <p><strong>4. How to change your choice.</strong> Any time, from "Cookie settings" in the footer or the menu. You can also delete cookies from your browser: <a class="underline font-semibold text-nexa-orangeDark" href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Chrome</a>, <a class="underline font-semibold text-nexa-orangeDark" href="https://support.apple.com/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a>, <a class="underline font-semibold text-nexa-orangeDark" href="https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox" target="_blank" rel="noopener">Firefox</a>, <a class="underline font-semibold text-nexa-orangeDark" href="https://support.microsoft.com/microsoft-edge" target="_blank" rel="noopener">Edge</a>.</p>
+        <button type="button" data-cookie="config" class="mt-2 rounded-full bg-nexa-ink hover:bg-black text-white px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2"><i data-lucide="settings-2" class="!w-4 !h-4"></i> Cookie settings</button>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -1639,12 +1841,12 @@
       <span class="w-11 h-11 rounded-2xl bg-nexa-orangeSoft text-nexa-orangeDark flex items-center justify-center shrink-0"><i data-lucide="cookie" class="!w-6 !h-6"></i></span>
       <div class="min-w-0">
         <p id="cookieTitle" class="font-extrabold">Tu privacidad importa</p>
-        <p id="cookieText" class="mt-0.5 text-sm text-nexa-ink/70 leading-relaxed">Usamos cookies necesarias para que NEXA funcione y, si nos dejas, otras para recordar tus preferencias y mejorar la plataforma. Puedes cambiar tu elección cuando quieras.</p>
+        <p id="cookieText" class="mt-0.5 text-sm text-nexa-ink/70 leading-relaxed">Usamos cookies técnicas, necesarias para que NEXA funcione, y, solo si aceptas, cookies analíticas (Google Analytics) para saber qué funciones son más útiles. Puedes cambiar tu elección cuando quieras. <button type="button" class="open-legal underline font-semibold text-nexa-orangeDark" data-legal="cookies">Política de cookies</button></p>
       </div>
     </div>
     <div class="grid grid-cols-2 sm:flex gap-2 shrink-0">
-      <button class="rounded-xl bg-nexa-orange hover:bg-nexa-orangeDark text-white px-5 py-2.5 text-sm font-bold" data-cookie="accept">Aceptar</button>
-      <button class="rounded-xl border-2 border-black/10 hover:border-nexa-ink px-5 py-2 text-sm font-bold" data-cookie="reject">Rechazar</button>
+      <button class="rounded-xl bg-nexa-orange hover:bg-nexa-orangeDark text-white px-6 py-2.5 text-sm font-bold" data-cookie="reject">Rechazar</button>
+      <button class="rounded-xl bg-nexa-orange hover:bg-nexa-orangeDark text-white px-6 py-2.5 text-sm font-bold" data-cookie="accept">Aceptar</button>
       <button class="col-span-2 rounded-xl bg-nexa-mist hover:bg-nexa-beige px-5 py-2.5 text-sm font-bold inline-flex items-center justify-center gap-1.5" data-cookie="config"><i data-lucide="settings-2" class="!w-4 !h-4"></i> Configuración</button>
     </div>
   </div>
@@ -1655,32 +1857,23 @@
     <button type="button" data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
     <p class="text-nexa-orange font-extrabold tracking-[0.2em] text-xs">PRIVACIDAD</p>
     <h2 id="cookieModalTitle" class="mt-1 text-2xl font-extrabold">Configuración de cookies</h2>
-    <p class="mt-2 text-sm text-nexa-ink/65">Elige qué cookies aceptas. Las necesarias no se pueden desactivar porque sin ellas NEXA no funciona.</p>
+    <p class="mt-2 text-sm text-nexa-ink/65">Elige qué cookies aceptas. Las necesarias no se pueden desactivar porque sin ellas NEXA no funciona. <button type="button" class="open-legal underline font-semibold text-nexa-orangeDark" data-legal="cookies">Ver la política de cookies</button></p>
 
     <div class="mt-6 space-y-3">
       <div class="bg-white rounded-2xl border border-black/5 p-4 flex items-start justify-between gap-4">
-        <div><p class="font-bold">Necesarias</p><p class="mt-0.5 text-xs text-nexa-ink/60">Inicio de sesión, tu progreso en My Setup y la seguridad de la plataforma.</p></div>
+        <div><p class="font-bold">Necesarias</p><p class="mt-0.5 text-xs text-nexa-ink/60">Tu sesión, tu idioma, tu progreso en My Setup y tu elección de cookies. Se guardan solo en tu navegador.</p></div>
         <span class="shrink-0 text-[11px] font-extrabold uppercase tracking-wide text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">Siempre activas</span>
       </div>
       <label class="bg-white rounded-2xl border border-black/5 p-4 flex items-start justify-between gap-4 cursor-pointer">
-        <span><span class="block font-bold">Preferencias</span><span class="mt-0.5 block text-xs text-nexa-ink/60">Recordar tu idioma y cómo te gusta ver la plataforma.</span></span>
-        <span class="relative inline-flex shrink-0"><input type="checkbox" name="preferences" class="peer sr-only">
-          <span class="w-11 h-6 rounded-full bg-black/15 transition peer-checked:bg-nexa-orange peer-focus-visible:ring-2 peer-focus-visible:ring-nexa-blue after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5"></span></span>
-      </label>
-      <label class="bg-white rounded-2xl border border-black/5 p-4 flex items-start justify-between gap-4 cursor-pointer">
-        <span><span class="block font-bold">Analíticas</span><span class="mt-0.5 block text-xs text-nexa-ink/60">Estadísticas anónimas para saber qué funciones usan más los estudiantes.</span></span>
+        <span><span class="block font-bold">Analíticas</span><span class="mt-0.5 block text-xs text-nexa-ink/60">Google Analytics 4: estadísticas sin tu nombre ni tu correo para saber qué funciones usan más los estudiantes. Desactivadas hasta que las aceptes.</span></span>
         <span class="relative inline-flex shrink-0"><input type="checkbox" name="analytics" class="peer sr-only">
-          <span class="w-11 h-6 rounded-full bg-black/15 transition peer-checked:bg-nexa-orange peer-focus-visible:ring-2 peer-focus-visible:ring-nexa-blue after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5"></span></span>
-      </label>
-      <label class="bg-white rounded-2xl border border-black/5 p-4 flex items-start justify-between gap-4 cursor-pointer">
-        <span><span class="block font-bold">Marketing</span><span class="mt-0.5 block text-xs text-nexa-ink/60">Mostrarte eventos y ofertas para estudiantes de nuestros socios.</span></span>
-        <span class="relative inline-flex shrink-0"><input type="checkbox" name="marketing" class="peer sr-only">
           <span class="w-11 h-6 rounded-full bg-black/15 transition peer-checked:bg-nexa-orange peer-focus-visible:ring-2 peer-focus-visible:ring-nexa-blue after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5"></span></span>
       </label>
     </div>
 
-    <div class="mt-6 grid sm:grid-cols-2 gap-2">
-      <button class="rounded-full border-2 border-black/10 hover:border-nexa-ink bg-white py-3 font-bold">Guardar mi selección</button>
+    <div class="mt-6 grid sm:grid-cols-3 gap-2">
+      <button type="button" class="rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white py-3 font-bold" data-cookie="reject">Rechazar todas</button>
+      <button class="rounded-full border-2 border-nexa-ink bg-white py-3 font-bold">Guardar mi selección</button>
       <button type="button" class="rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white py-3 font-bold" data-cookie="accept">Aceptar todas</button>
     </div>
   </form>
@@ -1743,6 +1936,11 @@
      Modales
   --------------------------------------------------------------- */
   let lastFocus = null;
+  // Pestañas de la información legal (aviso legal, privacidad, cookies)
+  function showLegal(which) {
+    $$('.legal-tab').forEach(t => t.setAttribute('aria-selected', t.dataset.legalTab === which));
+    $$('.legal-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'legal-' + which));
+  }
   function openModal(id) {
     lastFocus = document.activeElement;
     const m = document.getElementById(id);
@@ -1773,12 +1971,15 @@
       if (Store.data.user) login(Store.data.user, true);
       else Auth.show(authBtn.classList.contains('open-register') ? 'registerView' : 'loginView');
     }
-    if (e.target.closest('.open-sos')) { Drawer.close(); openModal('sosModal'); }
+    if (e.target.closest('.open-sos')) { Drawer.close(); openModal('sosModal'); Analytics.event('sos_open'); }
     if (e.target.closest('.open-visa')) {
       Drawer.close(); Visa.toggle(true);
       $('#visaBanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    if (e.target.closest('.open-terms')) { Drawer.close(); openModal('termsModal'); }
+    const legalBtn = e.target.closest('.open-legal');
+    if (legalBtn) { Drawer.close(); showLegal(legalBtn.dataset.legal || 'aviso'); openModal('legalModal'); $('#tab-' + (legalBtn.dataset.legal || 'aviso')).focus(); }
+    const legalTab = e.target.closest('[data-legal-tab]');
+    if (legalTab) showLegal(legalTab.dataset.legalTab);
   });
 
   /* ---------------------------------------------------------------
@@ -1806,9 +2007,9 @@
   --------------------------------------------------------------- */
   const I18N = {
     es: { 'nav.home': 'Inicio', 'nav.what': '¿Qué es?', 'nav.features': 'Funciones', 'nav.partners': 'Socios', 'nav.login': 'Iniciar sesión', 'nav.panel': 'Mi panel',
-          'drawer.contact': 'Contacto y Soporte', 'drawer.terms': 'Términos y condiciones', 'drawer.privacy': 'Política de privacidad' },
+          'drawer.contact': 'Contacto y Soporte', 'drawer.terms': 'Aviso legal', 'drawer.privacy': 'Política de privacidad' },
     en: { 'nav.home': 'Home', 'nav.what': 'What is it?', 'nav.features': 'Features', 'nav.partners': 'Partners', 'nav.login': 'Log in', 'nav.panel': 'My dashboard',
-          'drawer.contact': 'Contact & Support', 'drawer.terms': 'Terms & conditions', 'drawer.privacy': 'Privacy policy' }
+          'drawer.contact': 'Contact & Support', 'drawer.terms': 'Legal notice', 'drawer.privacy': 'Privacy policy' }
   };
   function setLang(lang) {
     Store.data.lang = lang; Store.save();
@@ -1834,6 +2035,7 @@
   $$('.lang-btn').forEach(b => b.addEventListener('click', () => {
     setLang(b.dataset.lang);
     Translator.refreshViews();
+    Analytics.event('language_change', { language: b.dataset.lang });
     toast(b.dataset.lang === 'en' ? 'Language: English' : 'Idioma: Español');
   }));
 
@@ -1990,6 +2192,7 @@
     const known = Store.data.users[email];
     if (known && known.password !== pass) return Auth.error(f, 'La contraseña no coincide con esta cuenta.');
     const user = known || { name: email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), email };
+    Analytics.event('login', { method: 'email' });
     f.reset(); login(user);
   });
 
@@ -2015,6 +2218,7 @@
     if (!f.country.value || !f.destination.value.trim() || !f.university.value) return Auth.error(f, 'Completa país, destino y universidad.');
     const user = { name: f.name.value.trim(), email, password: f.password.value, country: f.country.value, destination: f.destination.value.trim(), university: f.university.value };
     Store.data.users[email] = user; Store.save();
+    Analytics.event('sign_up', { method: 'email', university: user.university, country: user.country });
     f.reset(); login(user);
   });
 
@@ -2096,7 +2300,7 @@
       docs: ['Pasaporte.', 'Carta de admisión con las fechas de tu estancia.', 'Dirección en España (si ya la tienes).', 'Tarjeta o cuenta para el pago.'],
       where: 'Online o en la oficina de la aseguradora. Muchas tienen planes específicos para estudiantes internacionales.',
       steps: ['Compara pólizas para estudiantes con cobertura completa en España.', 'Comprueba que sea sin copagos, sin carencias y con repatriación incluida.',
-        'Contrátala por la duración completa de tu estancia.', 'Descarga el certificado del seguro en español y guárdalo en tu Binder virtual.'],
+        'Contrátala por la duración completa de tu estancia.', 'Descarga el certificado del seguro en español y guárdalo en tu correo o en la nube.'],
       info: 'Pide que el certificado diga literalmente "sin copagos" y "sin carencias": es lo primero que revisa el consulado.' },
     { id: 'alojamiento', stage: 'pre', kind: 'tramite', icon: 'house', title: 'Encontrar alojamiento',
       tag: 'Vivienda', tone: 'gray', summary: 'Reserva en residencia universitaria o busca habitación en piso compartido en barrios bien comunicados (Moncloa, Chamberí, Pozuelo).',
@@ -2117,9 +2321,9 @@
         'Pasa el control de pasaportes con la documentación a mano.', 'Ve a tu alojamiento en Metro (L8), Cercanías o bus Exprés Aeropuerto.'],
       info: 'Revisa la fecha de inicio de validez de tu visado: no puedes entrar a España antes de esa fecha.' },
     { id: 'presupuesto', stage: 'pre', kind: 'vida', icon: 'calculator', title: 'Preparar mi presupuesto',
-      tag: 'Finanzas', tone: 'gray', summary: 'Calcula los gastos fijos mensuales en Madrid (Alojamiento: 550€, Comida: 220€, Abono Joven: 20€, Ocio: 150€).',
+      tag: 'Finanzas', tone: 'gray', summary: 'Calcula los gastos fijos mensuales en Madrid (Alojamiento: 550€, Comida: 220€, Abono Joven: 10€, Ocio: 150€).',
       what: 'Un plan mensual de tus gastos fijos y variables en Madrid. Referencia de un mes típico:',
-      options: ['Alojamiento: 550 €', 'Comida: 220 €', 'Abono Joven: 20 €', 'Ocio: 150 €'],
+      options: ['Alojamiento: 550 €', 'Comida: 220 €', 'Abono Joven: 10 €', 'Ocio: 150 €'],
       know: ['Suma un 10–15 % extra para imprevistos.', 'El primer mes cuesta más: fianza, compras para la casa y la SIM.',
         'Casi todo se paga con tarjeta; lleva algo de efectivo para mercados.', 'Usa una tarjeta sin comisiones por cambio de divisa.'],
       where: 'Explora mercados y planes económicos cerca de tu casa.', map: { cat: 'ocio' },
@@ -2134,7 +2338,7 @@
       where: 'En tu alojamiento, con el propietario, la agencia o la recepción de la residencia.',
       steps: ['Confirma la hora y el lugar de entrega de llaves.', 'Revisa cada estancia y haz fotos y vídeo con fecha.', 'Firma el inventario anotando cualquier daño.',
         'Recibe las llaves y comprueba que funcionan.', 'Envía las fotos por correo al propietario ese mismo día.'],
-      info: 'Guarda el contrato y las fotos en tu Binder virtual: te servirán para el empadronamiento y para recuperar la fianza.' },
+      info: 'Guarda el contrato y las fotos en tu correo o en la nube: te servirán para el empadronamiento y para recuperar la fianza.' },
     { id: 'sim', stage: 'arr', kind: 'vida', icon: 'smartphone', title: 'Comprar/activar eSIM o SIM local',
       tag: 'Conectividad', tone: 'red', summary: 'Ten conexión de datos y llamadas de inmediato con número español (+34) para recibir SMS de bancos y citas.',
       what: 'Un número español (+34) en tarjeta física o eSIM. Opciones principales:',
@@ -2143,15 +2347,6 @@
         'Se paga con tarjeta o en efectivo.', 'Comprueba que tu móvil esté liberado para cualquier compañía.'],
       where: 'Hay tiendas de las principales operadoras en Sol, Gran Vía y los centros comerciales.', map: { cat: 'transporte', place: 'sol' },
       tips: 'Activa la línea el primer día: los códigos del banco y de las citas oficiales llegan por SMS.' },
-    { id: 'transporte', stage: 'arr', kind: 'tramite', icon: 'train-front', title: 'Conseguir tarjeta transporte',
-      tag: 'Ahorro clave', tone: 'red', summary: "Solicita la Tarjeta Transporte Público (TTP) 'Abono Joven' de 20€/mes con viajes ilimitados en toda la Comunidad de Madrid.",
-      what: 'La Tarjeta Transporte Público (TTP) con el Abono Joven: viajes ilimitados por 20 € al mes para menores de 26 años.',
-      why: 'Es la forma más barata de moverte en Metro, EMT, Cercanías e interurbanos de toda la Comunidad de Madrid.',
-      docs: ['Pasaporte o NIE.', 'Fotografía reciente.', 'Correo electrónico.', 'Tarjeta bancaria para el pago.'],
-      where: 'Online, en la web del Consorcio Regional de Transportes de Madrid, o en sus oficinas de gestión de la TTP.',
-      steps: ['Entra en la web del Consorcio de Transportes y solicita la TTP.', 'Sube tu foto y tu documento de identidad.', 'Paga la emisión de la tarjeta.',
-        'Recógela en la oficina elegida o recíbela en casa, según la opción.', 'Carga el Abono Joven en las máquinas del Metro.'],
-      info: 'Mientras llega tu TTP, usa la tarjeta Multi recargable. Con el abono no pagas el suplemento del aeropuerto en Metro.' },
     { id: 'padron', stage: 'arr', kind: 'tramite', icon: 'map-pinned', title: 'Hacer el empadronamiento',
       tag: 'Trámite legal', tone: 'red', summary: 'Inscripción en el padrón municipal del Ayuntamiento de Madrid. Documento obligatorio para tu cita de TIE.',
       what: 'La inscripción en el Padrón Municipal del Ayuntamiento de Madrid, que acredita dónde vives.',
@@ -2161,6 +2356,15 @@
       steps: ['Pide cita previa en madrid.es o llamando al 010.', 'Descarga y rellena la hoja de inscripción padronal.', 'Acude a la oficina con los documentos originales.',
         'Recibe el volante o certificado de empadronamiento.'],
       info: 'Las citas se agotan rápido: busca huecos en varias oficinas y a primera hora. Pide el certificado si lo necesitas para la TIE.' },
+    { id: 'transporte', stage: 'arr', kind: 'tramite', icon: 'train-front', title: 'Conseguir tarjeta transporte',
+      tag: 'Ahorro clave', tone: 'red', summary: "Con tu empadronamiento hecho, solicita la Tarjeta Transporte Público (TTP) con el 'Abono Joven' de 10 €/mes y viajes ilimitados en toda la Comunidad de Madrid.",
+      what: 'La Tarjeta Transporte Público (TTP) con el Abono Joven: viajes ilimitados por 10 € al mes para menores de 26 años (precio rebajado vigente; el habitual es 20 €).',
+      why: 'Es la forma más barata de moverte en Metro, EMT, Cercanías e interurbanos de toda la Comunidad de Madrid.',
+      docs: ['Certificado de empadronamiento en la Comunidad de Madrid (obligatorio).', 'Pasaporte o NIE.', 'Fotografía reciente.', 'Tarjeta bancaria para el pago.'],
+      where: 'Online, en la web del Consorcio Regional de Transportes de Madrid, o en sus oficinas de gestión de la TTP.',
+      steps: ['Empadrónate primero: sin el certificado no puedes pedir la TTP.', 'Entra en la web del Consorcio de Transportes y solicita la TTP.', 'Sube tu foto y tu documento de identidad.', 'Paga la emisión de la tarjeta.',
+        'Recógela en la oficina elegida o recíbela en casa, según la opción.', 'Carga el Abono Joven en las máquinas del Metro.'],
+      info: 'Mientras llega tu TTP, usa la tarjeta Multi recargable. Con el abono no pagas el suplemento del aeropuerto en Metro.' },
     { id: 'universidad', stage: 'arr', kind: 'tramite', icon: 'school', title: 'Conocer tu universidad',
       tag: 'Campus', tone: 'gray', summary: 'Acude a la Oficina de Relaciones Internacionales de tu campus (ESIC Juan XXIII / Pozuelo, Tec Hub, UCM Moncloa) para el Welcome Day.',
       what: 'Tu presentación en la Oficina de Relaciones Internacionales (ORI) y la matrícula en tu universidad de destino.',
@@ -2221,7 +2425,7 @@
       steps: [['search', 'Compara pólizas', 'Busca planes para estudiantes con cobertura completa en España.'],
         ['list-checks', 'Revisa las condiciones', 'Sin copagos, sin carencias y con repatriación incluida.'],
         ['pen-line', 'Contrátala', 'Por la duración completa de tu estancia.'],
-        ['download', 'Descarga el certificado', 'En español, y guárdalo en tu Binder virtual.']]
+        ['download', 'Descarga el certificado', 'En español, y guárdalo en tu correo o en la nube.']]
     },
     alojamiento: {
       quick: [['calendar-clock', 'Cuándo', 'Antes de viajar'], ['map-pin', 'Dónde', 'Residencias o portales verificados'],
@@ -2246,7 +2450,7 @@
       link: ['transport', 'Ver cómo moverte']
     },
     presupuesto: {
-      quick: [['house', 'Alojamiento', '550 €'], ['shopping-basket', 'Comida', '220 €'], ['train-front', 'Abono Joven', '20 €'], ['party-popper', 'Ocio', '150 €']],
+      quick: [['house', 'Alojamiento', '550 €'], ['shopping-basket', 'Comida', '220 €'], ['train-front', 'Abono Joven', '10 €'], ['party-popper', 'Ocio', '150 €']],
       optionsTitle: 'Tu mes típico',
       options: [['calculator', 'Unos 940 € al mes', 'Más un 10–15 % extra para imprevistos.']],
       ...CHECKLIST,
@@ -2272,17 +2476,17 @@
         ['credit-card', 'Tarjeta o efectivo', 'Para pagar en tienda'], ['message-square', 'Línea activa', 'Los códigos del banco llegan por SMS']]
     },
     transporte: {
-      quick: [['banknote', 'Precio', 'Abono Joven: 20 €/mes'], ['user', 'Para', 'Menores de 26 años'],
+      quick: [['banknote', 'Precio', 'Abono Joven: 10 €/mes'], ['user', 'Para', 'Menores de 26 años'],
         ['globe', 'Dónde', 'Web del Consorcio u oficinas'], ['train-front', 'Vale en', 'Metro, bus y Cercanías']],
-      docs: [['book-user', 'Pasaporte o NIE', 'Para la solicitud'], ['camera', 'Foto reciente', 'Tamaño carné'],
-        ['mail', 'Correo electrónico', 'Para recibir avisos'], ['credit-card', 'Tarjeta bancaria', 'Para pagar la emisión']],
+      docs: [['map-pinned', 'Empadronamiento', 'Obligatorio para pedirla'], ['book-user', 'Pasaporte o NIE', 'Para la solicitud'],
+        ['camera', 'Foto reciente', 'Tamaño carné'], ['credit-card', 'Tarjeta bancaria', 'Para pagar la emisión']],
       steps: [['globe', 'Solicita tu TTP', 'En la web del Consorcio de Transportes.'], ['upload', 'Sube tus datos', 'Tu foto y tu documento de identidad.'],
         ['credit-card', 'Paga la emisión', 'Con tarjeta bancaria.'], ['package', 'Recibe tu tarjeta', 'En la oficina elegida o en casa.'],
         ['refresh-cw', 'Carga el Abono Joven', 'En las máquinas del Metro o en la app.']],
       link: ['transport', 'Ver guía de transporte']
     },
     padron: {
-      quick: [['calendar-clock', 'Cuándo', 'Al llegar, antes de la TIE'], ['building-2', 'Dónde', 'Oficina Línea Madrid'],
+      quick: [['calendar-clock', 'Cuándo', 'Al llegar, antes de la TIE y del abono'], ['building-2', 'Dónde', 'Oficina Línea Madrid'],
         ['phone', 'Cita', 'madrid.es o el 010'], ['banknote', 'Costo', 'Gratis']],
       docs: [['book-user', 'Pasaporte', 'El original'], ['file-pen-line', 'Hoja de inscripción', 'Rellena y firmada'],
         ['file-text', 'Contrato o autorización', 'A tu nombre, o firmada por el titular con copia de su DNI']],
@@ -2661,6 +2865,8 @@
     if (e.target.checked) Store.data.done[id] = true; else delete Store.data.done[id];
     Store.save(); Setup.render();
     const unlocked = wasLocked.find(k => !Setup.locked(k));
+    if (e.target.checked) Analytics.event('task_complete', { task_id: id, stage: (Setup.all().find(t => t.id === id) || {}).stage });
+    if (unlocked) Analytics.event('stage_complete', { stage: unlocked });
     if (unlocked) toast(`🎉 ¡Etapa completada! Se desbloqueó «${STAGES[unlocked]}».`);
     const box = $(`.task[data-id="${CSS.escape(id)}"] .task-check`);
     if (box) box.focus();
@@ -3032,7 +3238,7 @@
     { k: ['padron', 'empadron'], a: 'El <strong>empadronamiento</strong> se hace en una Oficina de Atención a la Ciudadanía (Línea Madrid). Pide cita en madrid.es o llamando al <strong>010</strong>. Lleva pasaporte y tu contrato de alquiler (o autorización firmada del propietario).' },
     { k: ['seguro', 'aseguradora', 'poliza'], a: 'Tu <strong>seguro médico</strong> debe ser sin copagos, sin carencias, con cobertura total en España y repatriación. Pide a la aseguradora un certificado en español que lo indique explícitamente: el consulado lo revisa con lupa.' },
     { k: ['visa', 'visado', 'consulado'], a: 'Si vas a estar más de 90 días y no eres ciudadanx de la UE necesitas un <strong>visado de estudios (tipo D)</strong> del Consulado de España en tu país. Puedes ver los requisitos generales en la función pública «Consulta tus requisitos de visa».' },
-    { k: ['abono', 'transporte', 'metro', 'bus', 'tarjeta transporte'], a: 'Si tienes menos de 26 años, solicita el <strong>Abono Joven</strong> en la web del Consorcio de Transportes de Madrid. Cubre Metro, EMT, Cercanías e interurbanos. Mientras llega, usa la tarjeta Multi.' },
+    { k: ['abono', 'transporte', 'metro', 'bus', 'tarjeta transporte'], a: 'Si tienes menos de 26 años, solicita el <strong>Abono Joven</strong> (ahora <strong>10 € al mes</strong>) en la web del Consorcio de Transportes de Madrid. Antes necesitas estar <strong>empadronado</strong>. Cubre Metro, EMT, Cercanías e interurbanos. Mientras llega, usa la tarjeta Multi.' },
     { k: ['banco', 'cuenta', 'iban'], a: 'Para abrir una <strong>cuenta bancaria</strong> normalmente piden pasaporte, NIE/TIE y empadronamiento. Busca cuentas para estudiantes sin comisiones o un neobanco con IBAN español para empezar rápido.' },
     { k: ['sim', 'movil', 'telefono', 'linea'], a: 'Compra una <strong>SIM de prepago</strong> con tu pasaporte en cualquier tienda de operador. Un número español te hará falta para códigos SMS del banco y de trámites.' },
     { k: ['medico', 'hospital', 'salud', 'urgencia', 'enfermo'], a: 'Ante una urgencia llama al <strong>112</strong>. Para consultas normales, usa la red de centros de tu seguro privado. En la pestaña <strong>Student Map</strong> puedes filtrar por «Salud».' },
@@ -3086,6 +3292,7 @@
     history: [],
     async ask(q) {
       q = q.trim(); if (!q || this.busy) return;
+      Analytics.event('ask_ia_question', { question_length: q.length }); // nunca enviamos el texto
       this.busy = true;
       this.add('me', esc(q));
       this.history.push({ role: 'me', text: q });
@@ -3307,7 +3514,7 @@
     { id: 'mateo', author: 'Mateo Londoño', country: 'Colombia', from: 'Universidad de los Andes', to: 'UCM', cat: 'visas', likes: 112, at: daysAgo(5),
       body: "Para la cita de huellas (TIE) en Madrid: las comisarías liberan citas casi siempre los viernes por la mañana sobre las 09:30 o miércoles a primera hora. Ten tus datos en un bloc de notas para hacer 'copy-paste' súper rápido porque se agotan en 3 minutos." },
     { id: 'sofia', author: 'Sofía Martínez', country: 'Argentina', from: 'UADE', to: 'IE University', cat: 'transporte', likes: 89, at: daysAgo(8),
-      body: 'El Abono Joven de 20€ al mes es la maravilla más grande de Madrid. No solo te sirve para metro y autobús urbano; también puedes tomar los trenes de Cercanías para irte a pasar el día a Alcalá de Henares, San Lorenzo de El Escorial o Aranjuez sin pagar ni un céntimo extra.' },
+      body: 'El Abono Joven de 10€ al mes es la maravilla más grande de Madrid. No solo te sirve para metro y autobús urbano; también puedes tomar los trenes de Cercanías para irte a pasar el día a Alcalá de Henares, San Lorenzo de El Escorial o Aranjuez sin pagar ni un céntimo extra.' },
     { id: 'diego', author: 'Diego Valenzuela', country: 'Chile', from: 'PUC Chile', to: 'ESIC Madrid', cat: 'recom', likes: 47, at: daysAgo(12),
       body: 'Para estudiar con calma: la biblioteca María Zambrano en Moncloa abre en época de exámenes 24 horas y tiene un café excelente. Además, guarda tu carnet universitario: el Museo del Prado y el Centro de Arte Reina Sofía son 100% gratuitos para estudiantes.' },
     // Publicaciones del muro de Inicio: video (portada que lleva a TikTok / Instagram / X) o ubicación en el Student Map
@@ -3800,6 +4007,7 @@
       ...(PostPhotos.list.length ? { photos: [...PostPhotos.list] } : {})
     };
     Store.data.forum.unshift(post);
+    Analytics.event('post_create', { category: cat });
     // El navegador guarda ~5 MB: si las fotos no caben, publicamos sin ellas
     let msg = '¡Gracias! Tu publicación ya está en la comunidad.';
     if (JSON.stringify(Store.data).length > 4.5e6) { delete post.photos; msg = 'Publicado, pero sin fotos: ya no hay espacio en este navegador.'; }
@@ -3849,34 +4057,165 @@
   });
 
   /* ---------------------------------------------------------------
+     Formulario de contacto: validación + envío real al correo del
+     equipo con FormSubmit (formsubmit.co, sin servidor propio)
+  --------------------------------------------------------------- */
+  const Contact = {
+    endpoint: 'https://formsubmit.co/ajax/nexa.madrid.esic@gmail.com',
+    form: $('#contactForm'),
+    rules: {
+      name:    v => v.trim().length >= 2 || 'Escribe tu nombre (mínimo 2 letras).',
+      email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Escribe un correo válido, por ejemplo nombre@gmail.com.',
+      topic:   v => !!v || 'Elige un tema.',
+      message: v => v.trim().length >= 20 || 'Tu mensaje es muy corto: escribe al menos 20 caracteres.',
+      consent: (v, el) => el.checked || 'Debes aceptar la política de privacidad para enviar el mensaje.'
+    },
+    check(el) {
+      const ok = this.rules[el.name](el.value, el);
+      const err = $('#' + el.id + '-err');
+      el.setAttribute('aria-invalid', ok !== true);
+      el.classList.toggle('border-nexa-sos', ok !== true);
+      el.classList.toggle('border-black/10', ok === true);
+      err.textContent = ok === true ? '' : ok;
+      err.classList.toggle('hidden', ok === true);
+      return ok === true;
+    },
+    fields() { return Object.keys(this.rules).map(n => this.form.elements[n]); },
+    setSending(on) {
+      $('#cf-submit').disabled = on;
+      $('#cf-submit-label').textContent = on ? 'Enviando...' : 'Enviar mensaje';
+    },
+    async submit(e) {
+      e.preventDefault();
+      $('#cf-error').classList.add('hidden');
+      const bad = this.fields().filter(el => !this.check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      const f = this.form.elements;
+      if (f._honey.value) return; // un bot rellenó la trampa
+      this.setSending(true);
+      try {
+        const res = await fetch(this.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            Nombre: f.name.value.trim(), email: f.email.value.trim(), Tema: f.topic.value,
+            Mensaje: f.message.value.trim(), Consentimiento: 'Acepta la política de privacidad',
+            Idioma: document.documentElement.lang,
+            _subject: 'NEXA · Nuevo mensaje: ' + f.topic.value, _template: 'table', _captcha: 'false'
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.status);
+        Analytics.event('contact_form_submit', { topic: f.topic.value });
+        this.form.reset();
+        this.form.classList.add('hidden');
+        $('#cf-success').classList.remove('hidden');
+        $('#cf-success').focus();
+      } catch (err) {
+        console.warn('Contacto: no se pudo enviar', err);
+        $('#cf-error').classList.remove('hidden');
+      } finally {
+        this.setSending(false);
+      }
+    }
+  };
+  if (Contact.form) {
+    Contact.form.addEventListener('submit', e => Contact.submit(e));
+    // Valida cada campo al salir de él (y al corregirlo, si ya tenía error)
+    Contact.fields().forEach(el => {
+      el.addEventListener('blur', () => { if (el.type !== 'checkbox' && el.value) Contact.check(el); });
+      el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') Contact.check(el);
+      });
+    });
+    $('#cf-again').addEventListener('click', () => {
+      $('#cf-success').classList.add('hidden');
+      Contact.form.classList.remove('hidden');
+      Contact.form.elements.name.focus();
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     Google Analytics 4 — SOLO se carga si la persona acepta las
+     cookies analíticas. Antes de eso no se descarga nada de Google.
+     Eventos personalizados (árbol de KPIs):
+       sign_up / login          → Adquisición y activación
+       task_complete            → Progreso en My Setup (North Star)
+       stage_complete           → Progreso en My Setup (North Star)
+       ask_ia_question / sos_open → Uso del soporte
+       contact_form_submit      → Conversión (contacto / universidades)
+       post_create              → Comunidad
+       language_change          → Uso del selector de idioma
+  --------------------------------------------------------------- */
+  const Analytics = {
+    id: 'G-QW89HQ3LPH', // ID de medición de GA4 de NEXA
+    on: false,
+    ready() { return /^G-[A-Z0-9]{6,}$/.test(this.id) && this.id !== 'G-XXXXXXXXXX'; },
+    enable() {
+      if (this.on || !this.ready()) return;
+      this.on = true;
+      window['ga-disable-' + this.id] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('js', new Date());
+      // ?debug=1 en la URL → los eventos se ven en DebugView (para las capturas)
+      gtag('config', this.id, /[?&]debug=1/.test(location.search) ? { debug_mode: true } : {});
+      const s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + this.id;
+      document.head.appendChild(s);
+    },
+    disable() {
+      window['ga-disable-' + this.id] = true;
+      this.on = false;
+      // Borra las cookies _ga que ya existieran
+      document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n)).forEach(n => {
+        [location.hostname, '.' + location.hostname, ''].forEach(d => {
+          document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    },
+    sync(choice) { choice && choice.analytics ? this.enable() : this.disable(); },
+    event(name, params = {}) { if (this.on && window.gtag) gtag('event', name, params); }
+  };
+
+  /* ---------------------------------------------------------------
      Cookies: aviso al entrar y configuración
   --------------------------------------------------------------- */
   const Cookies = {
     key: 'nexa-cookies-v2', // v2: se vuelve a preguntar una vez con el nuevo aviso
-    load() { try { return JSON.parse(localStorage.getItem(this.key)); } catch (e) { return null; } },
+    load() {
+      try {
+        const c = JSON.parse(localStorage.getItem(this.key));
+        // El consentimiento caduca a los 12 meses: después se vuelve a preguntar
+        if (c && c.date && Date.now() - new Date(c.date).getTime() > 365 * 864e5) return null;
+        return c;
+      } catch (e) { return null; }
+    },
     save(choice) {
       try { localStorage.setItem(this.key, JSON.stringify({ necessary: true, ...choice, date: new Date().toISOString() })); } catch (e) { /* sin almacenamiento */ }
+      Analytics.sync(choice);
       $('#cookieBanner').classList.add('hidden');
       if (!$('#cookieModal').classList.contains('hidden')) closeModal($('#cookieModal'));
     },
     maybeShow() { if (!this.load()) $('#cookieBanner').classList.remove('hidden'); },
     openSettings() {
       const c = this.load() || {}, f = $('#cookieForm');
-      ['preferences', 'analytics', 'marketing'].forEach(k => (f[k].checked = !!c[k]));
+      f.analytics.checked = !!c.analytics;
       openModal('cookieModal');
     }
   };
+  Analytics.sync(Cookies.load()); // si ya aceptó antes, se activa al entrar
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-cookie], .open-cookies'); if (!b) return;
     const act = b.dataset.cookie || 'config';
-    if (act === 'accept') { Cookies.save({ preferences: true, analytics: true, marketing: true }); toast('Cookies aceptadas.'); }
-    if (act === 'reject') { Cookies.save({ preferences: false, analytics: false, marketing: false }); toast('Solo usaremos las cookies necesarias.'); }
+    if (act === 'accept') { Cookies.save({ analytics: true }); toast('Cookies aceptadas.'); }
+    if (act === 'reject') { Cookies.save({ analytics: false }); toast('Solo usaremos las cookies necesarias.'); }
     if (act === 'config') Cookies.openSettings();
   });
   $('#cookieForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target;
-    Cookies.save({ preferences: f.preferences.checked, analytics: f.analytics.checked, marketing: f.marketing.checked });
+    Cookies.save({ analytics: f.analytics.checked });
     toast('Preferencias de cookies guardadas.');
   });
 
@@ -4263,7 +4602,7 @@
     [`Organizador de trámites`, `Paperwork organizer`],
     [`Planificación de pasos, marca tareas completadas y sigue tu progreso por etapas.`, `Plan your steps, check off completed tasks and track your progress by stage.`],
     [`Mapas de estudiantes`, `Student maps`], [`Encuentra puntos clave, universidades y lugares populares en Madrid.`, `Find key spots, universities and popular places in Madrid.`],
-    [`Binder virtual`, `Virtual binder`], [`Organiza y guarda todos tus archivos importantes de forma segura.`, `Organize and safely store all your important files.`],
+    [`Próximamente`, `Coming soon`], [`Binder virtual`, `Virtual binder`], [`Organiza y guarda todos tus archivos importantes de forma segura.`, `Organize and safely store all your important files.`],
     [`Soporte y ayuda`, `Support and help`], [`Acceso rápido a guías, SOS y contacto directo con el equipo.`, `Quick access to guides, SOS and direct contact with the team.`],
     [`Única función pública disponible`, `Only public feature available`], [`Consulta tus requisitos de visa`, `Check your visa requirements`],
     [`Antes de registrarte, conoce qué documentos y pasos necesitas para tu visa de estudio según tu país y duración del programa.`,
@@ -4355,7 +4694,37 @@
     [`En esta versión de demostración los datos se guardan únicamente en tu navegador (localStorage) y no se envían a ningún servidor.`,
       `In this demo version your data is stored only in your browser (localStorage) and isn't sent to any server.`],
 
+    /* Formulario de contacto */
+    [`Contacto`, `Contact`], [`¿Tienes una duda? Escríbenos`, `Got a question? Write to us`],
+    [`Cuéntanos qué trámite te tiene atascado, si quieres que tu universidad se una a NEXA o si encontraste un error. Te respondemos en un máximo de 48 horas laborables.`,
+      `Tell us which paperwork has you stuck, if you want your university to join NEXA or if you found a mistake. We reply within 48 working hours.`],
+    [`Respuesta en 48 h laborables`, `Reply within 48 working hours`], [`¿Es una urgencia? Usa el botón SOS o llama al 112.`, `Is it an emergency? Use the SOS button or call 112.`],
+    [`Los campos con`, `Fields marked with`], [`asterisco`, `asterisk`], [`son obligatorios.`, `are required.`],
+    [`Nombre *`, `Name *`], [`Correo electrónico *`, `Email *`], [`¿Sobre qué nos escribes? *`, `What are you writing about? *`], [`Mensaje *`, `Message *`],
+    [`Nombre y apellidos`, `Full name`], [`Elige una opción`, `Choose an option`], [`Duda sobre un trámite`, `Question about paperwork`],
+    [`Quiero que mi universidad sea socia`, `I want my university to partner with NEXA`], [`Encontré un error en la web`, `I found a mistake on the website`], [`Otro tema`, `Something else`],
+    [`Ej. Ya tengo mi NIE, ¿qué hago primero: padrón o abono?`, `E.g. I already have my NIE, what comes first: padrón or transport pass?`],
+    [`Mínimo 20 caracteres. No incluyas tu número de pasaporte ni datos de salud.`, `At least 20 characters. Don't include your passport number or health data.`],
+    [`He leído y acepto la`, `I have read and accept the`], [`política de privacidad`, `privacy policy`],
+    [`. Usaremos tus datos solo para responder a tu mensaje. *`, `. We'll only use your data to reply to your message. *`],
+    [`Enviar mensaje`, `Send message`], [`Enviando...`, `Sending...`], [`¡Mensaje enviado!`, `Message sent!`],
+    [`Gracias por escribirnos. Te responderemos a tu correo en un máximo de 48 horas laborables.`, `Thanks for writing to us. We'll reply to your email within 48 working hours.`],
+    [`Enviar otro mensaje`, `Send another message`], [`No pudimos enviar tu mensaje.`, `We couldn't send your message.`],
+    [`Revisa tu conexión e inténtalo de nuevo. Si sigue fallando, escríbenos a nexa.madrid.esic@gmail.com.`, `Check your connection and try again. If it keeps failing, email us at nexa.madrid.esic@gmail.com.`],
+    [`Escribe tu nombre (mínimo 2 letras).`, `Enter your name (at least 2 letters).`],
+    [`Escribe un correo válido, por ejemplo nombre@gmail.com.`, `Enter a valid email, for example name@gmail.com.`], [`Elige un tema.`, `Choose a topic.`],
+    [`Tu mensaje es muy corto: escribe al menos 20 caracteres.`, `Your message is too short: write at least 20 characters.`],
+    [`Debes aceptar la política de privacidad para enviar el mensaje.`, `You must accept the privacy policy to send the message.`],
+
     /* Cookies */
+    [`Aviso legal`, `Legal notice`], [`Política de cookies`, `Cookie policy`], [`INFORMACIÓN LEGAL`, `LEGAL INFORMATION`],
+    [`Aviso legal y privacidad`, `Legal notice and privacy`], [`Rechazar todas`, `Reject all`], [`Ver la política de cookies`, `See the cookie policy`],
+    [`Usamos cookies técnicas, necesarias para que NEXA funcione, y, solo si aceptas, cookies analíticas (Google Analytics) para saber qué funciones son más útiles. Puedes cambiar tu elección cuando quieras.`,
+      `We use technical cookies that NEXA needs to work and, only if you accept, analytics cookies (Google Analytics) to learn which features are most useful. You can change your choice at any time.`],
+    [`Google Analytics 4: estadísticas sin tu nombre ni tu correo para saber qué funciones usan más los estudiantes. Desactivadas hasta que las aceptes.`,
+      `Google Analytics 4: statistics without your name or email to learn which features students use most. Off until you accept them.`],
+    [`Tu sesión, tu idioma, tu progreso en My Setup y tu elección de cookies. Se guardan solo en tu navegador.`,
+      `Your session, language, My Setup progress and cookie choice. Stored only in your browser.`],
     [`Tu privacidad importa`, `Your privacy matters`],
     [`Usamos cookies necesarias para que NEXA funcione y, si nos dejas, otras para recordar tus preferencias y mejorar la plataforma. Puedes cambiar tu elección cuando quieras.`,
       `We use necessary cookies to make NEXA work and, if you allow it, others to remember your preferences and improve the platform. You can change your choice at any time.`],
@@ -4434,7 +4803,7 @@
     [`Compara pólizas para estudiantes con cobertura completa en España.`, `Compare student policies with full coverage in Spain.`],
     [`Comprueba que sea sin copagos, sin carencias y con repatriación incluida.`, `Check that it has no co-payments, no waiting periods and includes repatriation.`],
     [`Contrátala por la duración completa de tu estancia.`, `Buy it for the full length of your stay.`],
-    [`Descarga el certificado del seguro en español y guárdalo en tu Binder virtual.`, `Download the insurance certificate in Spanish and save it in your Virtual binder.`],
+    [`Descarga el certificado del seguro en español y guárdalo en tu correo o en la nube.`, `Download the insurance certificate in Spanish and save it in your email or cloud storage.`],
     [`Pide que el certificado diga literalmente "sin copagos" y "sin carencias": es lo primero que revisa el consulado.`,
       `Ask for the certificate to literally say "sin copagos" and "sin carencias" (no co-payments, no waiting periods): it's the first thing the consulate checks.`],
     [`Encontrar alojamiento`, `Find housing`],
@@ -4467,10 +4836,10 @@
     [`Ve a tu alojamiento en Metro (L8), Cercanías o bus Exprés Aeropuerto.`, `Get to your accommodation by Metro (L8), Cercanías train or the Airport Express bus.`],
     [`Revisa la fecha de inicio de validez de tu visado: no puedes entrar a España antes de esa fecha.`, `Check your visa's start date: you can't enter Spain before that date.`],
     [`Preparar mi presupuesto`, `Plan my budget`],
-    [`Calcula los gastos fijos mensuales en Madrid (Alojamiento: 550€, Comida: 220€, Abono Joven: 20€, Ocio: 150€).`,
-      `Work out your fixed monthly costs in Madrid (Housing: €550, Food: €220, Youth Pass: €20, Leisure: €150).`],
+    [`Calcula los gastos fijos mensuales en Madrid (Alojamiento: 550€, Comida: 220€, Abono Joven: 10€, Ocio: 150€).`,
+      `Work out your fixed monthly costs in Madrid (Housing: €550, Food: €220, Youth Pass: €10, Leisure: €150).`],
     [`Un plan mensual de tus gastos fijos y variables en Madrid. Referencia de un mes típico:`, `A monthly plan of your fixed and variable costs in Madrid. A typical month:`],
-    [`Alojamiento: 550 €`, `Housing: €550`], [`Comida: 220 €`, `Food: €220`], [`Abono Joven: 20 €`, `Youth Pass: €20`], [`Ocio: 150 €`, `Leisure: €150`],
+    [`Alojamiento: 550 €`, `Housing: €550`], [`Comida: 220 €`, `Food: €220`], [`Abono Joven: 10 €`, `Youth Pass: €10`], [`Ocio: 150 €`, `Leisure: €150`],
     [`Suma un 10–15 % extra para imprevistos.`, `Add an extra 10–15% for the unexpected.`],
     [`El primer mes cuesta más: fianza, compras para la casa y la SIM.`, `The first month costs more: deposit, things for the flat and your SIM.`],
     [`Casi todo se paga con tarjeta; lleva algo de efectivo para mercados.`, `You can pay by card almost everywhere; carry some cash for markets.`],
@@ -4488,8 +4857,8 @@
     [`Confirma la hora y el lugar de entrega de llaves.`, `Confirm the time and place to collect your keys.`],
     [`Revisa cada estancia y haz fotos y vídeo con fecha.`, `Check every room and take dated photos and video.`], [`Firma el inventario anotando cualquier daño.`, `Sign the inventory, noting any damage.`],
     [`Recibe las llaves y comprueba que funcionan.`, `Get the keys and check they work.`], [`Envía las fotos por correo al propietario ese mismo día.`, `Email the photos to the landlord the same day.`],
-    [`Guarda el contrato y las fotos en tu Binder virtual: te servirán para el empadronamiento y para recuperar la fianza.`,
-      `Save the contract and photos in your Virtual binder: you'll need them for town hall registration and to get your deposit back.`],
+    [`Guarda el contrato y las fotos en tu correo o en la nube: te servirán para el empadronamiento y para recuperar la fianza.`,
+      `Save the contract and photos in your email or cloud storage: you'll need them for town hall registration and to get your deposit back.`],
     [`Comprar/activar eSIM o SIM local`, `Buy/activate an eSIM or local SIM`],
     [`Ten conexión de datos y llamadas de inmediato con número español (+34) para recibir SMS de bancos y citas.`,
       `Get data and calls right away with a Spanish number (+34) to receive texts from banks and appointment systems.`],
@@ -4503,15 +4872,15 @@
     [`Hay tiendas de las principales operadoras en Sol, Gran Vía y los centros comerciales.`, `The main carriers have stores in Sol, Gran Vía and shopping malls.`],
     [`Activa la línea el primer día: los códigos del banco y de las citas oficiales llegan por SMS.`, `Activate your line on day one: bank and official appointment codes arrive by text.`],
     [`Conseguir tarjeta transporte`, `Get your transport card`],
-    [`Solicita la Tarjeta Transporte Público (TTP) 'Abono Joven' de 20€/mes con viajes ilimitados en toda la Comunidad de Madrid.`,
-      `Apply for the Public Transport Card (TTP) 'Abono Joven' for €20/month with unlimited travel across the Madrid region.`],
-    [`La Tarjeta Transporte Público (TTP) con el Abono Joven: viajes ilimitados por 20 € al mes para menores de 26 años.`,
-      `The Public Transport Card (TTP) with the Youth Pass: unlimited travel for €20 a month for under-26s.`],
+    [`Con tu empadronamiento hecho, solicita la Tarjeta Transporte Público (TTP) con el 'Abono Joven' de 10 €/mes y viajes ilimitados en toda la Comunidad de Madrid.`,
+      `Once you've registered your address, apply for the Public Transport Card (TTP) with the 'Abono Joven' Youth Pass for €10/month and unlimited travel across the Madrid region.`],
+    [`La Tarjeta Transporte Público (TTP) con el Abono Joven: viajes ilimitados por 10 € al mes para menores de 26 años (precio rebajado vigente; el habitual es 20 €).`,
+      `The Public Transport Card (TTP) with the Youth Pass: unlimited travel for €10 a month for under-26s (current discounted price; the usual price is €20).`],
     [`Es la forma más barata de moverte en Metro, EMT, Cercanías e interurbanos de toda la Comunidad de Madrid.`,
       `It's the cheapest way to get around by Metro, EMT buses, Cercanías trains and intercity buses across the Madrid region.`],
-    [`Pasaporte o NIE.`, `Passport or NIE.`], [`Fotografía reciente.`, `Recent photo.`], [`Correo electrónico.`, `Email address.`], [`Tarjeta bancaria para el pago.`, `Bank card for payment.`],
+    [`Pasaporte o NIE.`, `Passport or NIE.`], [`Fotografía reciente.`, `Recent photo.`], [`Correo electrónico.`, `Email address.`], [`Certificado de empadronamiento en la Comunidad de Madrid (obligatorio).`, `Address registration certificate in the Madrid region (required).`], [`Tarjeta bancaria para el pago.`, `Bank card for payment.`],
     [`Online, en la web del Consorcio Regional de Transportes de Madrid, o en sus oficinas de gestión de la TTP.`, `Online, on the Madrid Regional Transport Consortium website, or at its TTP offices.`],
-    [`Entra en la web del Consorcio de Transportes y solicita la TTP.`, `Go to the Transport Consortium website and apply for the TTP.`],
+    [`Entra en la web del Consorcio de Transportes y solicita la TTP.`, `Go to the Transport Consortium website and apply for the TTP.`], [`Empadrónate primero: sin el certificado no puedes pedir la TTP.`, `Register your address first: without the certificate you can't apply for the TTP.`],
     [`Sube tu foto y tu documento de identidad.`, `Upload your photo and ID.`], [`Paga la emisión de la tarjeta.`, `Pay the card issuing fee.`],
     [`Recógela en la oficina elegida o recíbela en casa, según la opción.`, `Collect it at your chosen office or get it delivered, depending on the option.`],
     [`Carga el Abono Joven en las máquinas del Metro.`, `Top up the Youth Pass at Metro machines.`],
@@ -4647,7 +5016,7 @@
     [`Estoy en una residencia en Chamberí y busco compañera para habitación doble el segundo semestre. Así se ve la resi 👉`, `I'm in a residence in Chamberí and looking for a roommate for a double room next semester. This is what it looks like 👉`],
     [`¡Cuidado con los pagos por adelantado! No transfieras fianza a propietarios sin contrato firmado con DNI/NIE verificado. Yo reservé los primeros 7 días en un hostel cerca de Gran Vía y visité 4 pisos en persona. Elegí Chamberí y estoy a 15 min en metro de todo.`, `Watch out for upfront payments! Don't transfer a deposit to landlords without a signed contract and a verified DNI/NIE. I booked a hostel near Gran Vía for my first 7 days and visited 4 flats in person. I chose Chamberí and I'm 15 min by metro from everything.`],
     [`Para la cita de huellas (TIE) en Madrid: las comisarías liberan citas casi siempre los viernes por la mañana sobre las 09:30 o miércoles a primera hora. Ten tus datos en un bloc de notas para hacer 'copy-paste' súper rápido porque se agotan en 3 minutos.`, `For the fingerprint appointment (TIE) in Madrid: police stations usually release slots on Friday mornings around 09:30 or first thing on Wednesdays. Keep your details in a notes app to copy-paste super fast, because they're gone in 3 minutes.`],
-    [`El Abono Joven de 20€ al mes es la maravilla más grande de Madrid. No solo te sirve para metro y autobús urbano; también puedes tomar los trenes de Cercanías para irte a pasar el día a Alcalá de Henares, San Lorenzo de El Escorial o Aranjuez sin pagar ni un céntimo extra.`, `The €20-a-month Youth Pass is the best thing in Madrid. It's not just for the metro and city buses; you can also take Cercanías trains for day trips to Alcalá de Henares, San Lorenzo de El Escorial or Aranjuez without paying a cent more.`],
+    [`El Abono Joven de 10€ al mes es la maravilla más grande de Madrid. No solo te sirve para metro y autobús urbano; también puedes tomar los trenes de Cercanías para irte a pasar el día a Alcalá de Henares, San Lorenzo de El Escorial o Aranjuez sin pagar ni un céntimo extra.`, `The €20-a-month Youth Pass is the best thing in Madrid. It's not just for the metro and city buses; you can also take Cercanías trains for day trips to Alcalá de Henares, San Lorenzo de El Escorial or Aranjuez without paying a cent more.`],
     [`Para estudiar con calma: la biblioteca María Zambrano en Moncloa abre en época de exámenes 24 horas y tiene un café excelente. Además, guarda tu carnet universitario: el Museo del Prado y el Centro de Arte Reina Sofía son 100% gratuitos para estudiantes.`, `To study in peace: the María Zambrano library in Moncloa opens 24 hours during exams and has excellent coffee. Also, keep your student card handy: the Prado Museum and the Reina Sofía Art Centre are 100% free for students.`],
 
     /* My Setup: detalle visual de las tareas */
@@ -4668,7 +5037,7 @@
     [`Para contratar la póliza`, `To take out the policy`], [`Con las fechas de tu estancia`, `With the dates of your stay`], [`Dirección en España`, `Address in Spain`], [`Si ya la tienes`, `If you already have it`],
     [`Tarjeta o cuenta`, `Card or account`], [`Para pagar la póliza`, `To pay for the policy`], [`Compara pólizas`, `Compare policies`], [`Busca planes para estudiantes con cobertura completa en España.`, `Look for student plans with full coverage in Spain.`],
     [`Revisa las condiciones`, `Check the conditions`], [`Sin copagos, sin carencias y con repatriación incluida.`, `No co-pays, no waiting periods and repatriation included.`], [`Contrátala`, `Buy it`],
-    [`Por la duración completa de tu estancia.`, `For the full length of your stay.`], [`Descarga el certificado`, `Download the certificate`], [`En español, y guárdalo en tu Binder virtual.`, `In Spanish, and save it in your virtual Binder.`],
+    [`Por la duración completa de tu estancia.`, `For the full length of your stay.`], [`Descarga el certificado`, `Download the certificate`], [`En español, y guárdalo en tu correo o en la nube.`, `In Spanish, and save it in your email or cloud storage.`],
     [`Antes de viajar`, `Before you travel`], [`Residencias o portales verificados`, `Residences or verified websites`], [`Para qué`, `What for`], [`Empadronarte y pedir la TIE`, `Registering your address and getting your TIE`],
     [`Ojo`, `Watch out`], [`Nunca pagues sin contrato`, `Never pay without a contract`], [`Te lo pedirán al firmar`, `They'll ask for it when you sign`], [`O tu matrícula`, `Or your enrolment`],
     [`Contrato o reserva`, `Contract or booking`], [`Firmado por ambas partes`, `Signed by both parties`], [`Pago de la fianza`, `Deposit payment`], [`Siempre con recibo`, `Always with a receipt`],
@@ -4697,13 +5066,13 @@
     [`Se activa desde el móvil, sin pasar por tienda.`, `Activated from your phone, no store visit needed.`], [`Móvil liberado`, `Unlocked phone`], [`Que acepte cualquier compañía`, `That works with any carrier`],
     [`Lleva tu pasaporte`, `Bring your passport`], [`Para dar de alta la línea`, `To register the line`], [`Tarjeta o efectivo`, `Card or cash`], [`Para pagar en tienda`, `To pay in store`], [`Línea activa`, `Active line`],
     [`Los códigos del banco llegan por SMS`, `Bank codes arrive by SMS`],
-    [`Precio`, `Price`], [`Abono Joven: 20 €/mes`, `Youth Pass: €20/month`], [`Para`, `For`], [`Menores de 26 años`, `Under-26s`], [`Web del Consorcio u oficinas`, `Consortium website or offices`], [`Vale en`, `Valid on`],
+    [`Precio`, `Price`], [`Abono Joven: 10 €/mes`, `Youth Pass: €10/month`], [`Para`, `For`], [`Menores de 26 años`, `Under-26s`], [`Web del Consorcio u oficinas`, `Consortium website or offices`], [`Vale en`, `Valid on`],
     [`Metro, bus y Cercanías`, `Metro, bus and Cercanías`], [`Pasaporte o NIE`, `Passport or NIE`], [`Para la solicitud`, `For the application`], [`Foto reciente`, `Recent photo`], [`Tamaño carné`, `ID-photo size`],
-    [`Correo electrónico`, `Email address`], [`Para recibir avisos`, `To get notifications`], [`Tarjeta bancaria`, `Bank card`], [`Para pagar la emisión`, `To pay the issuing fee`], [`Solicita tu TTP`, `Apply for your TTP`],
+    [`Correo electrónico`, `Email address`], [`Para recibir avisos`, `To get notifications`], [`Obligatorio para pedirla`, `Required to apply`], [`Tarjeta bancaria`, `Bank card`], [`Para pagar la emisión`, `To pay the issuing fee`], [`Solicita tu TTP`, `Apply for your TTP`],
     [`En la web del Consorcio de Transportes.`, `On the Transport Consortium website.`], [`Sube tus datos`, `Upload your details`], [`Tu foto y tu documento de identidad.`, `Your photo and your ID document.`],
     [`Paga la emisión`, `Pay the issuing fee`], [`Con tarjeta bancaria.`, `With a bank card.`], [`Recibe tu tarjeta`, `Get your card`], [`En la oficina elegida o en casa.`, `At the office you chose or at home.`],
     [`Carga el Abono Joven`, `Load the Youth Pass`], [`En las máquinas del Metro o en la app.`, `At the Metro machines or in the app.`], [`Ver guía de transporte`, `See transport guide`],
-    [`Al llegar, antes de la TIE`, `When you arrive, before the TIE`], [`Oficina Línea Madrid`, `Línea Madrid office`], [`Cita`, `Appointment`], [`madrid.es o el 010`, `madrid.es or 010`], [`Gratis`, `Free`],
+    [`Al llegar, antes de la TIE y del abono`, `When you arrive, before the TIE and the travel pass`], [`Oficina Línea Madrid`, `Línea Madrid office`], [`Cita`, `Appointment`], [`madrid.es o el 010`, `madrid.es or 010`], [`Gratis`, `Free`],
     [`El original`, `The original`], [`Hoja de inscripción`, `Registration form`], [`Rellena y firmada`, `Filled in and signed`], [`Contrato o autorización`, `Contract or authorisation`],
     [`A tu nombre, o firmada por el titular con copia de su DNI`, `In your name, or signed by the holder with a copy of their DNI`], [`En madrid.es o llamando al 010.`, `At madrid.es or by calling 010.`],
     [`Rellena la hoja`, `Fill in the form`], [`La hoja de inscripción padronal.`, `The address registration form.`], [`Ve a la oficina`, `Go to the office`], [`Con tus documentos originales.`, `With your original documents.`],
@@ -4739,7 +5108,7 @@
     [`Muévete por Madrid`, `Get around Madrid`], [`Las apps y tarjetas que vas a usar todos los días, explicadas en corto.`, `The apps and cards you'll use every day, explained in short.`],
     [`Tarjeta`, `Public`], [`Transporte Público`, `Transport Card`], [`Abono Joven · hasta 26 años`, `Youth Pass · up to age 26`], [`Lo primero que necesitas`, `The first thing you need`],
     [`Tarjeta Transporte Público (TTP)`, `Public Transport Card (TTP)`], [`Es tu tarjeta personal para metro, autobús y Cercanías. Le cargas el`, `Your personal card for the metro, buses and Cercanías trains. Load the`],
-    [`Abono Joven`, `Youth Pass`], [`(si tienes menos de 26 años) y viajas todo lo que quieras por`, `(if you're under 26) and travel as much as you want for`], [`20 € al mes`, `€20 a month`],
+    [`Abono Joven`, `Youth Pass`], [`(si tienes menos de 26 años) y viajas todo lo que quieras por`, `(if you're under 26) and travel as much as you want for`], [`10 € al mes`, `€10 a month`], [`en toda la Comunidad de Madrid (precio rebajado vigente; el precio habitual es 20 €).`, `across the Madrid region (current discounted price; the usual price is €20).`], [`Para pedirla necesitas estar empadronado en la Comunidad de Madrid.`, `To apply, you must be registered at an address in the Madrid region (empadronamiento).`],
     [`en toda la Comunidad de Madrid.`, `across the whole Madrid region.`], [`Más info (CRTM)`, `More info (CRTM)`], [`Recarga desde tu móvil`, `Top up from your phone`],
     [`App Tarjeta Transporte (CRTM)`, `Tarjeta Transporte app (CRTM)`], [`La app oficial del Consorcio para`, `The Consortium's official app to`], [`recargar cualquier Tarjeta Transporte Público`, `top up any Public Transport Card`],
     [`: acercas la tarjeta a tu móvil (necesita NFC), eliges tu abono y pagas. También ves cuántos viajes o días te quedan.`, `: hold the card to your phone (NFC needed), choose your pass and pay. You can also see how many trips or days you have left.`],
@@ -4837,8 +5206,8 @@
       `"Watch out for upfront payments! Don't send a deposit to landlords without a signed contract and a verified DNI/NIE. I booked my first 7 days in a hostel near Gran Vía and visited 4 flats in person. I chose Chamberí and I'm 15 minutes by metro from everything."`],
     [`"Para la cita de huellas (TIE) en Madrid: las comisarías liberan citas casi siempre los viernes por la mañana sobre las 09:30 o miércoles a primera hora. Ten tus datos en un bloc de notas para hacer 'copy-paste' súper rápido porque se agotan en 3 minutos."`,
       `"For the fingerprint (TIE) appointment in Madrid: police stations almost always release slots on Friday mornings around 09:30 or first thing on Wednesdays. Keep your details in a notes app to copy-paste super fast, because they're gone in 3 minutes."`],
-    [`"El Abono Joven de 20€ al mes es la maravilla más grande de Madrid. No solo te sirve para metro y autobús urbano; también puedes tomar los trenes de Cercanías para irte a pasar el día a Alcalá de Henares, San Lorenzo de El Escorial o Aranjuez sin pagar ni un céntimo extra."`,
-      `"The €20 a month Youth Pass is the best thing in Madrid. It's not just for the metro and city buses; you can also take Cercanías trains for day trips to Alcalá de Henares, San Lorenzo de El Escorial or Aranjuez without paying a cent more."`],
+    [`"El Abono Joven de 10€ al mes es la maravilla más grande de Madrid. No solo te sirve para metro y autobús urbano; también puedes tomar los trenes de Cercanías para irte a pasar el día a Alcalá de Henares, San Lorenzo de El Escorial o Aranjuez sin pagar ni un céntimo extra."`,
+      `"The €10 a month Youth Pass is the best thing in Madrid. It's not just for the metro and city buses; you can also take Cercanías trains for day trips to Alcalá de Henares, San Lorenzo de El Escorial or Aranjuez without paying a cent more."`],
     [`"Para estudiar con calma: la biblioteca María Zambrano en Moncloa abre en época de exámenes 24 horas y tiene un café excelente. Además, guarda tu carnet universitario: el Museo del Prado y el Centro de Arte Reina Sofía son 100% gratuitos para estudiantes."`,
       `"For quiet study: the María Zambrano library in Moncloa opens 24 hours during exam season and has excellent coffee. Also, keep your student card: the Prado Museum and the Reina Sofía Art Center are 100% free for students."`],
 
@@ -5022,7 +5391,7 @@
     { k: ['register', 'registration', 'town hall', 'address'], a: '<strong>Town hall registration (empadronamiento)</strong> is done at a Línea Madrid Citizen Service Office. Book at madrid.es or call <strong>010</strong>. Bring your passport and rental contract (or the owner\'s signed authorization).' },
     { k: ['insurance', 'insurer', 'policy'], a: 'Your <strong>health insurance</strong> must have no co-payments, no waiting periods, full coverage in Spain and repatriation. Ask the insurer for a certificate in Spanish that says so explicitly: the consulate checks it closely.' },
     { k: ['visa', 'consulate'], a: 'If you\'re staying more than 90 days and aren\'t an EU citizen, you need a <strong>student visa (type D)</strong> from the Spanish Consulate in your country. You can see the general requirements in the public "Check your visa requirements" feature.' },
-    { k: ['pass', 'transport', 'metro', 'bus', 'travel card'], a: 'If you\'re under 26, apply for the <strong>Youth Pass (Abono Joven)</strong> on the Madrid Transport Consortium website. It covers Metro, EMT buses, Cercanías trains and intercity buses. Until it arrives, use the Multi card.' },
+    { k: ['pass', 'transport', 'metro', 'bus', 'travel card'], a: 'If you\'re under 26, apply for the <strong>Youth Pass (Abono Joven)</strong> (now <strong>€10 a month</strong>) on the Madrid Transport Consortium website. You must be <strong>registered at your address (empadronamiento)</strong> first. It covers Metro, EMT buses, Cercanías trains and intercity buses. Until it arrives, use the Multi card.' },
     { k: ['bank', 'account', 'iban'], a: 'To open a <strong>bank account</strong> you\'ll usually need your passport, NIE/TIE and town hall registration. Look for fee-free student accounts or a neobank with a Spanish IBAN to get started quickly.' },
     { k: ['sim', 'phone', 'mobile', 'line'], a: 'Buy a <strong>prepaid SIM</strong> with your passport at any carrier store. You\'ll need a Spanish number for text codes from the bank and official appointments.' },
     { k: ['doctor', 'hospital', 'health', 'emergency', 'sick'], a: 'In an emergency call <strong>112</strong>. For regular visits, use your private insurer\'s network. On the <strong>Student Map</strong> tab you can filter by "Health centers".' },
@@ -5041,5 +5410,3 @@
 </script>
 </body>
 </html>
-
-
