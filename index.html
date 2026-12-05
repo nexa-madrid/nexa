@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXA</title>
+  <title>NEXA · Plataforma para estudiantes internacionales en Madrid</title>
   <meta name="description" content="NEXA: la plataforma para estudiantes internacionales en Madrid. Trámites, mapa, comunidad y soporte en un solo lugar." />
+  <!-- Idiomas: cada versión enlaza a la otra (hreflang recíproco) -->
+  <link rel="canonical" href="https://nexa-madrid.github.io/nexa/" />
+  <link rel="alternate" hreflang="es" href="https://nexa-madrid.github.io/nexa/" />
+  <link rel="alternate" hreflang="en" href="https://nexa-madrid.github.io/nexa/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://nexa-madrid.github.io/nexa/" />
 
   <!-- Tailwind CSS (Play CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -2014,6 +2019,9 @@
     en: { 'nav.home': 'Home', 'nav.what': 'What is it?', 'nav.features': 'Features', 'nav.partners': 'Partners', 'nav.login': 'Log in', 'nav.panel': 'My dashboard',
           'drawer.contact': 'Contact & Support', 'drawer.terms': 'Legal notice', 'drawer.privacy': 'Privacy policy' }
   };
+  // Idioma de esta página según su URL (<html lang> lo fija cada versión)
+  const PAGE_LANG = document.documentElement.lang === 'en' ? 'en' : 'es';
+  const LANG_URL = { es: PAGE_LANG === 'en' ? '../' : './', en: PAGE_LANG === 'en' ? './' : 'en/' };
   function setLang(lang) {
     Store.data.lang = lang; Store.save();
     document.documentElement.lang = lang;
@@ -2036,6 +2044,13 @@
     });
   }
   $$('.lang-btn').forEach(b => b.addEventListener('click', () => {
+    // En la web pública, cambiar de idioma lleva a la otra dirección (/nexa/ o /nexa/en/)
+    if (!$('#publicSite').classList.contains('hidden') && b.dataset.lang !== PAGE_LANG) {
+      Analytics.event('language_change', { language: b.dataset.lang });
+      Store.data.lang = b.dataset.lang; Store.save();
+      setTimeout(() => { location.href = LANG_URL[b.dataset.lang] + location.hash; }, 150);
+      return;
+    }
     setLang(b.dataset.lang);
     Translator.refreshViews();
     Analytics.event('language_change', { language: b.dataset.lang });
@@ -4553,7 +4568,7 @@
     [`¿Estás listx?`, `Ready to go?`], [`Pregúntame sobre trámites en Madrid. Te respondo con pasos claros y orientativos.`, `Ask me about paperwork in Madrid. I'll answer with clear, guidance-only steps.`],
     [`Preguntas frecuentes`, `Frequent questions`], [`¿Necesito visa?`, `Do I need a visa?`], [`Comprar una SIM`, `Get a SIM card`], [`¿Es una emergencia?`, `Is it an emergency?`],
     [`No esperes respuesta del chat: llama al 112.`, `Don't wait for the chat: call 112.`], [`Abrir SOS`, `Open SOS`], [`Conversación`, `Conversation`], [`En línea`, `Online`], [`Vista desde tu asiento`, `View from your seat`], [`Tu ciudad`, `Your city`], [`Estudiantes riendo juntos alrededor de una mesa`, `Students laughing together around a table`], [`Edificio universitario con jardín`, `University building with a lawn`], [`Atardecer en Madrid`, `Sunset in Madrid`],
-    [`Vista de la Gran Vía de Madrid`, `View of Madrid's Gran Vía`], [`Edificio Metrópolis en Madrid`, `Metrópolis building in Madrid`], [`Atardecer sobre los tejados de Madrid`, `Sunset over Madrid's rooftops`], [`TARJETA DE EMBARQUE`, `BOARDING PASS`], [`DESDE`, `FROM`], [`Mi etapa actual`, `My current stage`], [`Siguiente etapa`, `Next stage`], [`Saltar al contenido`, `Skip to content`], [`HACIA`, `TO`], [`PASAJERX`, `PASSENGER`], [`Tú`, `You`],
+    [`Vista de la Gran Vía de Madrid`, `View of Madrid's Gran Vía`], [`Edificio Metrópolis en Madrid`, `Metrópolis building in Madrid`], [`Atardecer sobre los tejados de Madrid`, `Sunset over Madrid's rooftops`], [`TARJETA DE EMBARQUE`, `BOARDING PASS`], [`DESDE`, `FROM`], [`Tarjeta de embarque de NEXA`, `NEXA boarding pass`], [`tu@email.com`, `you@email.com`], [`Mapa de Google con el lugar seleccionado`, `Google map with the selected place`], [`Subir foto de portada`, `Upload cover photo`], [`Cambiar foto de perfil`, `Change profile photo`], [`No rellenar este campo`, `Leave this field empty`], [`Mi etapa actual`, `My current stage`], [`Siguiente etapa`, `Next stage`], [`Saltar al contenido`, `Skip to content`], [`HACIA`, `TO`], [`PASAJERX`, `PASSENGER`], [`Tú`, `You`],
     [`PUERTA`, `GATE`], [`EMBARQUE`, `BOARDING`], [`Ahora`, `Now`], [`Embarcar`, `Board now`], [`NEXA te espera`, `NEXA is waiting`],
     [`ASIENTO`, `SEAT`], [`¡Bienvenidx`, `Welcome`], [`a Madrid!`, `to Madrid!`], [`Tu gente`, `Your people`], [`Tu campus`, `Your campus`],
     [`Atardeceres`, `Sunsets`], [`Bienvenida a NEXA`, `Welcome to NEXA`], [`Saltar intro`, `Skip intro`], [`Inicio`, `Home`], [`¿Qué es?`, `What is it?`],
@@ -5406,7 +5421,7 @@
      Arranque
   --------------------------------------------------------------- */
   $('#year').textContent = $('#drawerYear').textContent = new Date().getFullYear();
-  setLang('es'); // la página siempre abre en español; EN se elige con el botón
+  setLang(PAGE_LANG); // el idioma lo decide la dirección: /nexa/ = español, /nexa/en/ = inglés
   icons();
   startHero();
 })();
