@@ -924,6 +924,7 @@
     </nav>
     <div class="my-3 mx-1 border-t border-black/10"></div>
     <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="tour"><i data-lucide="graduation-cap" class="!w-6 !h-6 text-nexa-ink/70"></i> Ver tutorial</button>
+    <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="contact"><i data-lucide="mail" class="!w-6 !h-6 text-nexa-ink/70"></i> Contacto</button>
     <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="settings"><i data-lucide="settings" class="!w-6 !h-6 text-nexa-ink/70"></i> Ajustes</button>
     <div class="mt-1 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-nexa-mist">
       <span class="flex items-center gap-4 font-semibold"><i data-lucide="globe" class="!w-6 !h-6 text-nexa-orange"></i> Idioma</span>
@@ -1461,6 +1462,16 @@
 ====================================================================== -->
 
 <!-- 4. AUTENTICACIÓN -->
+<!-- Contacto dentro del panel: usa el mismo formulario de la web pública -->
+<div id="contactModal" class="modal hidden fixed inset-0 z-[60] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+  <div class="modal-panel relative bg-nexa-cream w-full max-w-2xl mx-auto my-8 rounded-[2rem] p-6 sm:p-9 shadow-2xl">
+    <button type="button" data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    <p class="text-nexa-orange font-extrabold tracking-[0.2em] text-xs">CONTACTO</p>
+    <h2 id="contactModalTitle" class="mt-1 text-2xl sm:text-3xl font-extrabold">¿Tienes una duda? Escríbenos</h2>
+    <p class="mt-2 text-sm text-nexa-ink/70">Te respondemos en un máximo de 48 horas laborables. ¿Es una urgencia? Usa el botón SOS o llama al 112.</p>
+    <div id="contactSlot" class="mt-5"></div>
+  </div>
+</div>
 <!-- Mini tutorial: se muestra la primera vez que entras (y desde el menú "Ver tutorial") -->
 <div id="tourModal" class="modal hidden fixed inset-0 z-[60] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
   <div class="modal-panel relative bg-nexa-cream w-full max-w-2xl mx-auto my-8 rounded-[2rem] p-6 sm:p-9 shadow-2xl">
@@ -2179,6 +2190,7 @@
   }
   function closeModal(m) {
     m.classList.add('hidden');
+    if (m.id === 'contactModal') ContactModal.restore();
     if (!$$('.modal').some(x => !x.classList.contains('hidden')) && !$('.side-drawer.open')) document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
@@ -3306,6 +3318,7 @@
     else if (go === 'alojamiento') App.show('housing');
     else if (go === 'settings') Settings.open();
     else if (go === 'tour') Tour.open();
+    else if (go === 'contact') ContactModal.open();
     else if (go === 'logout') $('#logoutBtn').click();
     else App.show(go);
   });
@@ -3830,6 +3843,13 @@
     transporte: { label: 'Transporte y Abono', short: 'Transporte', tag: 'Transporte & Abono', icon: 'bus' },
     roomies: { label: 'Busco roomie', short: 'Busco roomie', tag: 'Busco roomie', icon: 'users' }
   };
+  // Guías de NEXA que se ofrecen al filtrar el muro por tema
+  const FEED_GUIDES = {
+    alojamiento: { icon: 'house', view: 'housing', btn: 'Ver guía de alojamiento',
+      title: '¿Buscas dónde vivir?', text: 'Compara residencias, colivings y pisos compartidos según tu zona y tu presupuesto.' },
+    transporte: { icon: 'tram-front', view: 'transport', btn: 'Ver guía de transporte',
+      title: '¿Cómo te mueves por Madrid?', text: 'Metro, buses, Cercanías, el Abono Joven de 10 € y las apps que vas a usar todos los días.' }
+  };
   const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   // "2026-09-01" → "1 sep 2026"
   const fmtDate = s => { const [y, m, d] = String(s).split('-').map(Number); return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : ''; };
@@ -4149,12 +4169,24 @@
         return `<button class="feed-cat shrink-0 px-4 py-2 rounded-full text-sm font-bold inline-flex items-center gap-1.5 transition ${on ? 'bg-nexa-ink text-white' : 'bg-nexa-mist text-nexa-ink/75 hover:bg-nexa-beige'}" data-cat="${k}" role="tab" aria-selected="${on}"><i data-lucide="${c.icon}" class="!w-4 !h-4"></i>${c.short || c.label}</button>`;
       }).join('');
       const posts = Store.data.forum.filter(p => this.cat === 'all' || p.cat === this.cat).sort((a, b) => b.at - a.at);
-      $('#feedList').innerHTML = posts.map((p, i) => this.postHTML(p, i)).join('')
-        || '<p class="bg-white rounded-3xl p-8 text-center text-nexa-ink/70 border-2 border-dashed border-black/10">Aún no hay publicaciones en este tema. ¡Sé la primera persona en compartir!</p>';
+      // Al filtrar por un tema, arriba aparece un acceso a la guía de NEXA sobre ese tema
+      const g = FEED_GUIDES[this.cat];
+      const guide = g ? `
+        <div class="feed-guide-card rounded-3xl bg-nexa-ink text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+          <span class="w-12 h-12 rounded-2xl bg-nexa-orange flex items-center justify-center shrink-0"><i data-lucide="${g.icon}" class="!w-6 !h-6"></i></span>
+          <div class="flex-1 min-w-0">
+            <p class="font-extrabold text-lg leading-tight">${g.title}</p>
+            <p class="mt-1 text-sm text-white/75 leading-relaxed">${g.text}</p>
+          </div>
+          <button class="feed-guide shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white px-5 py-3 text-sm font-bold transition" data-view="${g.view}">${g.btn} <i data-lucide="arrow-right" class="!w-4 !h-4"></i></button>
+        </div>` : '';
+      $('#feedList').innerHTML = guide + (posts.map((p, i) => this.postHTML(p, i)).join('')
+        || '<p class="bg-white rounded-3xl p-8 text-center text-nexa-ink/70 border-2 border-dashed border-black/10">Aún no hay publicaciones en este tema. ¡Sé la primera persona en compartir!</p>');
       icons();
     }
   };
   $('#feedFilters').addEventListener('click', e => { const b = e.target.closest('.feed-cat'); if (b) { Home.cat = b.dataset.cat; Home.renderFeed(); } });
+  $('#feedList').addEventListener('click', e => { const b = e.target.closest('.feed-guide'); if (b) App.show(b.dataset.view); });
   // Al publicar desde Inicio, el tema empieza en el filtro que estás viendo
   $('#feedCompose').addEventListener('click', () => {
     if (Home.cat !== 'all') $('#postForm').cat.value = Home.cat;
@@ -4454,6 +4486,20 @@
         this.setSending(false);
       }
     }
+  };
+  // Contacto desde el panel: movemos la tarjeta del formulario a la ventana y la devolvemos al cerrar
+  const ContactModal = {
+    card: Contact.form && Contact.form.parentElement,
+    home: Contact.form && Contact.form.parentElement.parentElement,
+    open() {
+      if (!this.card) return;
+      $('#contactSlot').appendChild(this.card);
+      const u = Store.data.user || {}, f = Contact.form.elements;
+      if (!f.name.value && u.name) f.name.value = u.name;
+      if (!f.email.value && u.email && !/@nexa\.mx$/.test(u.email)) f.email.value = u.email;
+      openModal('contactModal');
+    },
+    restore() { if (this.card && this.card.parentElement !== this.home) this.home.appendChild(this.card); }
   };
   if (Contact.form) {
     Contact.form.addEventListener('submit', e => Contact.submit(e));
@@ -5470,6 +5516,10 @@
     [`¿Cómo pido cita para la TIE?`, `How do I book my TIE appointment?`], [`Entra en la sede de Extranjería, elige «Toma de huellas» y lleva tu pasaporte y tu empadronamiento. 😊`, `Go to the Immigration e-office, choose "Fingerprinting" and bring your passport and registration certificate. 😊`],
     [`Residencia`, `Residence`], [`2 opciones en tu presupuesto`, `2 options in your budget`], [`Camila`, `Camila`], [`¡No pagues fianza sin contrato firmado!`, `Don't pay a deposit without a signed contract!`],
     [`Alojamiento y Transporte están en el menú ☰ · la Comunidad, en Inicio`, `Housing and Transport are in the ☰ menu · the Community is on Home`], [`Atrás`, `Back`], [`Alojamiento y Comunidad`, `Housing and Community`],
+    [`CONTACTO`, `CONTACT`], [`Te respondemos en un máximo de 48 horas laborables. ¿Es una urgencia? Usa el botón SOS o llama al 112.`, `We reply within 48 working hours. Is it urgent? Use the SOS button or call 112.`], [`Ver guía de alojamiento`, `See housing guide`], [`¿Buscas dónde vivir?`, `Looking for a place to live?`], [`Compara residencias, colivings y pisos compartidos según tu zona y tu presupuesto.`, `Compare residences, co-livings and shared flats by area and budget.`],
+    [`¿Todavía no tienes piso?`, `Still no flat?`], [`Mira cuánto cuesta cada tipo de alojamiento y qué opciones caben en tu presupuesto.`, `See what each type of housing costs and which options fit your budget.`],
+    [`Ver guía de transporte`, `See transport guide`], [`¿Cómo te mueves por Madrid?`, `How do you get around Madrid?`], [`Metro, buses, Cercanías, el Abono Joven de 10 € y las apps que vas a usar todos los días.`, `Metro, buses, Cercanías, the €10 Youth Pass and the apps you'll use every day.`],
+    [`¿Buscas planes en Madrid?`, `Looking for plans in Madrid?`], [`Encuentra restaurantes, cafés, museos y lugares útiles cerca de ti en el Mapa de NEXA.`, `Find restaurants, cafés, museums and useful places near you on the NEXA Student Map.`], [`Ir a Mis trámites`, `Go to My Setup`], [`Tus trámites, paso a paso`, `Your paperwork, step by step`], [`Visado, TIE, empadronamiento y más: marca cada tarea y mira cuánto te falta.`, `Visa, TIE, town hall registration and more: tick each task and see how much is left.`],
     [`Así funciona NEXA`, `How NEXA works`], [`Cerrar tutorial`, `Close tutorial`], [`1. Mis trámites`, `1. My Setup`], [`2. Mapa`, `2. Student Map`], [`3. Asistente IA`, `3. Ask AI`], [`4. Alojamiento y Comunidad`, `4. Housing and Community`],
     [`Tu lista de pasos para instalarte en Madrid: visado, TIE, empadronamiento, abono… Marca cada tarea al terminarla y verás cuánto te falta.`, `Your step-by-step list to settle in Madrid: visa, TIE, town hall registration, travel pass… Tick each task when you finish it and see how much is left.`],
     [`Encuentra la oficina de Extranjería, centros de salud, transporte y otros lugares útiles cerca de ti.`, `Find the Immigration Office, health centers, transport and other useful places near you.`],
