@@ -97,6 +97,7 @@
     @media (max-width: 480px) { .tv { height: 13rem; } .tv-two { gap: .6rem; padding: .8rem; } .tv-pin em { font-size: .6rem; } }
     @media (prefers-reduced-motion: reduce) { .tv-blink, .tv-pin-main b, .tv-typing span { animation: none; } }
     #tourSkip { margin-right: auto; }
+    .coord-new { margin-left: .35rem; vertical-align: middle; }
     /* La pestaña activa lleva su propio fondo oscuro (cuando llega la cápsula) para que WAVE mida bien el contraste */
     .nav-link[aria-current], .app-tab[aria-current] { background-color: #1A1A1A; transition: color .3s, background-color 0s .5s; }
     html[lang="en"] [data-only="es"], html:not([lang="en"]) [data-only="en"] { display: none !important; }
@@ -861,9 +862,12 @@
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 class="text-xl font-extrabold">Seguimiento de estudiantes</h2>
-            <p class="mt-1 text-xs text-nexa-ink/70">Perfiles ficticios de ejemplo</p>
+            <p class="mt-1 text-xs text-nexa-ink/70">Perfiles de ejemplo y cuentas registradas en NEXA</p>
           </div>
-          <button id="coordExport" class="rounded-2xl bg-nexa-ink hover:bg-black text-white px-4 py-2.5 text-sm font-bold inline-flex items-center gap-2"><i data-lucide="file-spreadsheet"></i> Descargar Excel</button>
+          <div class="flex flex-wrap gap-2">
+            <button id="coordAnnounce" class="rounded-2xl bg-nexa-orange hover:bg-nexa-orangeDark text-white px-4 py-2.5 text-sm font-bold inline-flex items-center gap-2"><i data-lucide="megaphone"></i> Nuevo anuncio</button>
+            <button id="coordExport" class="rounded-2xl bg-nexa-ink hover:bg-black text-white px-4 py-2.5 text-sm font-bold inline-flex items-center gap-2"><i data-lucide="file-spreadsheet"></i> Descargar Excel</button>
+          </div>
         </div>
 
         <div class="mt-5 flex flex-col 2xl:flex-row 2xl:items-center gap-3">
@@ -1825,7 +1829,10 @@
     <button type="button" data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
     <p class="text-nexa-orange font-extrabold tracking-[0.2em] text-xs">COORDINACIÓN</p>
     <h2 id="msgTitle" class="text-2xl font-extrabold">Enviar mensaje</h2>
-    <p id="msgTo" class="text-sm text-nexa-ink/70"></p>
+    <label id="msgAudienceWrap" class="hidden block text-sm font-bold">¿A quién se lo envías?
+      <select id="msgAudience" class="mt-1.5 w-full rounded-2xl bg-white border border-black/10 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-nexa-orange"></select>
+    </label>
+    <p id="msgTo" class="text-sm text-nexa-ink/70 line-clamp-2"></p>
     <div>
       <p class="text-sm font-bold">Plantillas rápidas</p>
       <div id="msgTemplates" class="mt-2 flex flex-wrap gap-2"></div>
@@ -2444,6 +2451,7 @@
     const known = Store.data.users[email];
     if (known && known.password !== pass) return Auth.error(f, 'La contraseña no coincide con esta cuenta.');
     const user = known || { name: email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), email };
+    if (!known) { Store.data.users[email] = { ...user, password: pass }; Store.save(); } // así también aparece en el panel de coordinación
     Analytics.event('login', { method: 'email' });
     f.reset(); login(user);
   });
@@ -2482,8 +2490,21 @@
     $('#greetMeta').textContent = [user.university, user.country && `desde ${user.country}`, user.destination && `→ ${user.destination}`].filter(Boolean).join(' · ') || 'Tu checklist para instalarte en Madrid.';
     return nick;
   }
+  // Cada cuenta tiene su propio progreso en Mis trámites (tareas hechas y pasos marcados)
+  function linkProgress(email) {
+    const d = Store.data;
+    d.doneBy = d.doneBy || {}; d.progressBy = d.progressBy || {};
+    if (!d.progressMigrated) { // el progreso guardado antes de este cambio era de la cuenta demo
+      d.doneBy['fer@nexa.mx'] = d.doneBy['fer@nexa.mx'] || d.done || {};
+      d.progressBy['fer@nexa.mx'] = d.progressBy['fer@nexa.mx'] || d.taskProgress || {};
+      d.progressMigrated = true;
+    }
+    d.done = d.doneBy[email] || (d.doneBy[email] = {});
+    d.taskProgress = d.progressBy[email] || (d.progressBy[email] = {});
+  }
   function login(user, quiet) {
     Store.data.user = { name: user.name, nick: user.nick, origin: user.origin, email: user.email, country: user.country, destination: user.destination, university: user.university, role: user.role };
+    if (user.role !== 'coordinador') linkProgress(user.email);
     Store.save();
     if (user.role === 'coordinador') { Coord.enter(); if (!quiet) toast('Bienvenidx al panel de coordinación.'); return; }
     closeModal($('#authModal'));
@@ -3540,7 +3561,7 @@
   });
   $('#resetProgress').addEventListener('click', () => {
     if (!Settings.armed) return Settings.armReset(true);
-    Store.data.done = {}; Store.save();
+    Object.keys(Store.data.done).forEach(k => delete Store.data.done[k]); Store.save();
     Settings.armReset(false);
     closeModal($('#settingsModal'));
     App.show('setup');
@@ -4628,12 +4649,14 @@
   const MSG_TEMPLATES = [
     ['Documentos pendientes', 'Hola {nombre}, te escribimos desde la Oficina de Movilidad. Vemos en NEXA que aún tienes pendiente: {pendientes}. ¿Necesitas ayuda? Puedes responder a este correo o pasar por la ORI.'],
     ['Cita de visado', 'Hola {nombre}, recuerda pedir cuanto antes tu cita en el consulado para el visado de estudios. Si te falta algún documento de la universidad, avísanos y te lo enviamos.'],
-    ['Bienvenida', 'Hola {nombre}, ¡bienvenidx a Madrid! Te esperamos en el Welcome Day. Trae tu pasaporte y tu Learning Agreement para completar el registro en la ORI.']
+    ['Bienvenida', 'Hola {nombre}, ¡bienvenidx a Madrid! Te esperamos en el Welcome Day. Trae tu pasaporte y tu Learning Agreement para completar el registro en la ORI.'],
+    ['Aviso general', 'Hola, te escribimos desde la Oficina de Movilidad con un aviso importante: ']
   ];
   const MSG_TEMPLATES_EN = [
     ['Pending documents', 'Hi {nombre}, this is the Mobility Office. We can see in NEXA that you still have pending: {pendientes}. Need help? Reply to this email or drop by the IRO.'],
     ['Visa appointment', "Hi {nombre}, remember to book your consulate appointment for your student visa as soon as possible. If you're missing any document from the university, let us know and we'll send it."],
-    ['Welcome', 'Hi {nombre}, welcome to Madrid! See you at Welcome Day. Bring your passport and Learning Agreement to complete your IRO registration.']
+    ['Welcome', 'Hi {nombre}, welcome to Madrid! See you at Welcome Day. Bring your passport and Learning Agreement to complete your IRO registration.'],
+    ['General notice', 'Hi, this is the Mobility Office with an important notice: ']
   ];
   if (!Store.data.uni) Store.data.uni = {
     email: 'movilidad@universidad.example', phone: '',
@@ -4648,9 +4671,18 @@
   const Coord = {
     filter: 'all', query: '',
     // Estado calculado de cada estudiante a partir de sus tareas hechas
+    // Estudiantes: los perfiles de ejemplo + todas las cuentas reales que se registraron en NEXA
+    students() {
+      const real = Object.values(Store.data.users)
+        .filter(u => u.email && u.role !== 'coordinador' && !STUDENTS.some(s => s.email === u.email))
+        .map(u => ({ id: 'u-' + u.email, name: u.name || u.email, country: u.country || '', origin: u.origin || '', university: u.university || '', email: u.email, travel: null, live: true, registered: true }));
+      // "ESIC Madrid" y "ESIC Business & Marketing School" son la misma universidad
+      const uni = u => (/^ESIC/i.test(u || 'ESIC') ? 'ESIC Business & Marketing School' : u);
+      return [...STUDENTS, ...real].map(s => ({ ...s, university: uni(s.university) }));
+    },
     rows() {
-      return STUDENTS.map(s => {
-        const done = new Set(s.live ? Object.keys(Store.data.done) : s.done);
+      return this.students().map(s => {
+        const done = new Set(s.live ? Object.keys((Store.data.doneBy || {})[s.email] || (s.email === (Store.data.user || {}).email ? Store.data.done : {})) : s.done);
         const doneCount = TASKS.filter(t => done.has(t.id)).length;
         const pct = Math.round(doneCount / TASKS.length * 100);
         const pending = TASKS.filter(t => t.kind === 'tramite' && !done.has(t.id))
@@ -4658,12 +4690,13 @@
         const preCritical = TASKS.filter(t => t.stage === 'pre' && t.tone === 'red' && !done.has(t.id));
         const arrCritical = TASKS.filter(t => t.stage === 'arr' && t.tone === 'red' && t.kind === 'tramite' && !done.has(t.id));
         let status = 'aldia';
-        if (s.travel > 0) {
+        if (s.travel == null) status = pct < 50 ? 'seguimiento' : 'aldia'; // sin fecha de viaje
+        else if (s.travel > 0) {
           if (preCritical.length && s.travel <= 30) status = 'riesgo';
           else if (pct < 50 || preCritical.length) status = 'seguimiento';
         } else if (arrCritical.length) status = s.travel <= -15 ? 'riesgo' : 'seguimiento';
         return { ...s, pct, pending, status };
-      }).sort((a, b) => ['riesgo', 'seguimiento', 'aldia'].indexOf(a.status) - ['riesgo', 'seguimiento', 'aldia'].indexOf(b.status) || a.travel - b.travel);
+      }).sort((a, b) => ['riesgo', 'seguimiento', 'aldia'].indexOf(a.status) - ['riesgo', 'seguimiento', 'aldia'].indexOf(b.status) || (a.travel ?? 999) - (b.travel ?? 999));
     },
     visible(rows) {
       const q = normalize(this.query.trim());
@@ -4672,6 +4705,7 @@
         (!q || normalize([r.name, r.country, r.origin, r.email].join(' ')).includes(q)));
     },
     travelText(days) {
+      if (days == null) return { date: Translator.lang === 'en' ? 'No date' : 'Sin fecha', rel: Translator.lang === 'en' ? 'Not provided yet' : 'Aún no la indica' };
       const date = new Date(Date.now() + days * DAY).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
       const rel = days > 1 ? `en ${days} días` : days === 1 ? 'mañana' : days === 0 ? 'hoy' : `llegó hace ${-days} ${days === -1 ? 'día' : 'días'}`;
       return { date, rel };
@@ -4730,8 +4764,8 @@
           <div class="flex items-center gap-3 min-w-0">
             <span class="w-10 h-10 rounded-full ${r.live ? 'bg-nexa-orangeSoft text-nexa-orangeDark' : 'bg-nexa-mist text-nexa-ink/80'} text-sm font-extrabold flex items-center justify-center shrink-0">${esc(r.name.split(' ').slice(0, 2).map(w => w[0]).join(''))}</span>
             <div class="min-w-0">
-              <p class="font-bold truncate">${esc(r.name)}</p>
-              <p class="text-xs text-nexa-ink/70 truncate">${FLAGS[r.country] || ''} ${esc(r.country)} · ${esc(r.origin)}</p>
+              <p class="font-bold truncate">${esc(r.name)}${r.registered ? ' <span class="coord-new text-[10px] font-extrabold uppercase tracking-wide bg-sky-100 text-nexa-blue px-2 py-0.5 rounded-full">Nueva cuenta</span>' : ''}</p>
+              <p class="text-xs text-nexa-ink/70 truncate">${[r.country && `${FLAGS[r.country] || ''} ${esc(r.country)}`, r.origin && esc(r.origin), r.university && esc(r.university)].filter(Boolean).join(' · ')}</p>
               <span class="mt-1 inline-flex items-center gap-1 text-[11px] font-extrabold px-2 py-0.5 rounded-full ${st.cls}"><i data-lucide="${st.icon}" class="!w-3 !h-3"></i> ${st.label}</span>
             </div>
           </div>
@@ -4770,10 +4804,11 @@
         </li>`).join('') || '<li class="text-sm text-nexa-ink/70">Aún no hay enlaces.</li>';
     },
     renderSent() {
-      const sent = Store.data.messages.slice(0, 4);
+      // Un anuncio a varios estudiantes se muestra una sola vez
+      const seen = new Set(), sent = Store.data.messages.filter(m => !m.batch || (!seen.has(m.batch) && seen.add(m.batch))).slice(0, 4);
       $('#coordSent').innerHTML = sent.map(m => `
         <li class="rounded-2xl bg-nexa-mist px-4 py-3">
-          <p class="font-bold">Para ${esc(m.toName)}</p>
+          <p class="font-bold">${m.batch ? `<i data-lucide="megaphone" class="!w-4 !h-4 inline text-nexa-orange"></i> ${esc(m.batchName)} · ${m.batchSize}` : `Para ${esc(m.toName)}`}</p>
           <p class="mt-0.5 text-xs text-nexa-ink/70 line-clamp-2">${esc(m.text)}</p>
         </li>`).join('') || '<li class="text-nexa-ink/70">Todavía no has enviado mensajes.</li>';
     },
@@ -4786,7 +4821,7 @@
         : ['Nombre', 'País', 'Universidad de origen', 'Email', 'Fecha de viaje', '% Avance', 'Estado', 'Trámites pendientes'];
       const cell = v => `"${String(v).replace(/"/g, '""')}"`;
       const lines = [head, ...rows.map(r => [r.name, r.country, r.origin, r.email,
-        new Date(Date.now() + r.travel * DAY).toLocaleDateString(locale()), r.pct + '%', Translator.t(STATUS[r.status].label),
+        r.travel == null ? '' : new Date(Date.now() + r.travel * DAY).toLocaleDateString(locale()), r.pct + '%', Translator.t(STATUS[r.status].label),
         r.pending.map(t => Translator.t(TASK_SHORT[t.id] || t.title)).join(', ')])].map(r => r.map(cell).join(';'));
       const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
@@ -4799,7 +4834,8 @@
     // Mensajes a uno o varios estudiantes
     compose(ids) {
       const rows = this.rows().filter(r => ids.includes(r.id));
-      this.to = rows;
+      this.to = rows; this.batch = null;
+      $('#msgAudienceWrap').classList.add('hidden');
       $('#msgTitle').textContent = rows.length === 1 ? `Mensaje para ${rows[0].name.split(' ')[0]}` : `Mensaje para ${rows.length} estudiantes`;
       $('#msgTo').textContent = 'Para: ' + rows.map(r => `${r.name} <${r.email}>`).join(', ');
       $('#msgTemplates').innerHTML = MSG_TEMPLATES.map(([label], i) =>
@@ -4809,6 +4845,35 @@
       f.querySelector('.form-error').classList.add('hidden');
       this.fillTemplate(0);
       openModal('msgModal');
+    },
+    // Anuncio para varios estudiantes a la vez: todos, por universidad o por estado
+    audiences() {
+      const rows = this.rows(), en = Translator.lang === 'en', uniq = k => [...new Set(rows.map(r => r[k]).filter(Boolean))];
+      return [
+        ['all', en ? 'All students' : 'Todos los estudiantes', rows],
+        ...uniq('university').map(u => ['d:' + u, (en ? 'Going to ' : 'Van a ') + u, rows.filter(r => r.university === u)]),
+        ...uniq('origin').map(u => ['o:' + u, (en ? 'Coming from ' : 'Vienen de ') + u, rows.filter(r => r.origin === u)]),
+        ['riesgo', en ? 'At risk' : 'En riesgo', rows.filter(r => r.status === 'riesgo')],
+        ['low', en ? 'Progress under 50%' : 'Avance menor al 50 %', rows.filter(r => r.pct < 50)]
+      ].filter(a => a[2].length);
+    },
+    announce() {
+      const sel = $('#msgAudience');
+      sel.innerHTML = this.audiences().map(([k, label, rs]) => `<option value="${esc(k)}">${esc(label)} (${rs.length})</option>`).join('');
+      $('#msgAudienceWrap').classList.remove('hidden');
+      $('#msgTemplates').innerHTML = MSG_TEMPLATES.map(([label], i) =>
+        `<button type="button" class="msg-tpl rounded-full bg-white border border-black/10 hover:border-nexa-orange px-3 py-1.5 text-xs font-bold" data-i="${i}">${label}</button>`).join('');
+      $('#msgForm .form-error').classList.add('hidden');
+      this.pickAudience('all');
+      this.fillTemplate(MSG_TEMPLATES.length - 1);
+      openModal('msgModal');
+    },
+    pickAudience(k) {
+      const a = this.audiences().find(x => x[0] === k) || this.audiences()[0];
+      this.to = a[2]; this.batch = a[1];
+      const en = Translator.lang === 'en';
+      $('#msgTitle').textContent = en ? 'New announcement' : 'Nuevo anuncio';
+      $('#msgTo').textContent = (en ? `To ${a[2].length} students: ` : `Para ${a[2].length} ${a[2].length === 1 ? 'estudiante' : 'estudiantes'}: `) + a[2].map(r => r.name).join(', ');
     },
     fillTemplate(i) {
       const r = this.to[0], many = this.to.length > 1;
@@ -4822,7 +4887,8 @@
       const f = $('#msgForm'), text = f.text.value.trim();
       if (!text) { const e = f.querySelector('.form-error'); e.textContent = 'Escribe un mensaje antes de enviarlo.'; e.classList.remove('hidden'); return; }
       const from = `Coordinación de Movilidad · ${(Store.data.user && Store.data.user.university) || 'ESIC Madrid'}`;
-      this.to.forEach(r => Store.data.messages.unshift({ id: 'm' + Date.now() + r.id, to: r.email, toName: r.name, from, text, at: Date.now(), read: false }));
+      const batch = this.to.length > 1 ? { batch: 'b' + Date.now(), batchName: this.batch || `${this.to.length} estudiantes`, batchSize: this.to.length } : {};
+      this.to.forEach(r => Store.data.messages.unshift({ id: 'm' + Date.now() + r.id, to: r.email, toName: r.name, from, text, at: Date.now(), read: false, ...batch }));
       Store.save();
       closeModal($('#msgModal'));
       this.render();
@@ -4834,6 +4900,7 @@
       this.saved = Store.data.user;
       const fer = Store.data.users['fer@nexa.mx'];
       Store.data.user = { name: fer.name, nick: fer.nick, origin: fer.origin, email: fer.email, country: fer.country, destination: fer.destination, university: fer.university };
+      linkProgress(fer.email);
       $('#coordShell').classList.add('hidden');
       $('#appShell').classList.remove('hidden');
       $('#previewBar').classList.remove('hidden');
@@ -4870,6 +4937,8 @@
   $('#coordFilters').addEventListener('click', e => { const b = e.target.closest('.coord-filter'); if (b) { Coord.filter = b.dataset.f; Coord.render(); } });
   $('#coordSearch').addEventListener('input', e => { Coord.query = e.target.value; Coord.render(); });
   $('#coordExport').addEventListener('click', () => Coord.exportCsv());
+  $('#coordAnnounce').addEventListener('click', () => Coord.announce());
+  $('#msgAudience').addEventListener('change', e => Coord.pickAudience(e.target.value));
   $('#coordList').addEventListener('click', e => { const b = e.target.closest('.coord-msg'); if (b) Coord.compose([b.dataset.id]); });
   $('#coordAlert').addEventListener('click', e => { if (e.target.closest('.coord-msg-risk')) Coord.compose(Coord.rows().filter(r => r.status === 'riesgo').map(r => r.id)); });
   $('#coordBell').addEventListener('click', () => { Coord.filter = 'riesgo'; Coord.render(); $('#coordTrack').scrollIntoView({ behavior: 'smooth' }); });
@@ -5520,6 +5589,7 @@
     [`¿Todavía no tienes piso?`, `Still no flat?`], [`Mira cuánto cuesta cada tipo de alojamiento y qué opciones caben en tu presupuesto.`, `See what each type of housing costs and which options fit your budget.`],
     [`Ver guía de transporte`, `See transport guide`], [`¿Cómo te mueves por Madrid?`, `How do you get around Madrid?`], [`Metro, buses, Cercanías, el Abono Joven de 10 € y las apps que vas a usar todos los días.`, `Metro, buses, Cercanías, the €10 Youth Pass and the apps you'll use every day.`],
     [`¿Buscas planes en Madrid?`, `Looking for plans in Madrid?`], [`Encuentra restaurantes, cafés, museos y lugares útiles cerca de ti en el Mapa de NEXA.`, `Find restaurants, cafés, museums and useful places near you on the NEXA Student Map.`], [`Ir a Mis trámites`, `Go to My Setup`], [`Tus trámites, paso a paso`, `Your paperwork, step by step`], [`Visado, TIE, empadronamiento y más: marca cada tarea y mira cuánto te falta.`, `Visa, TIE, town hall registration and more: tick each task and see how much is left.`],
+    [`Nueva cuenta`, `New account`], [`Perfiles de ejemplo y cuentas registradas en NEXA`, `Sample profiles and accounts registered on NEXA`], [`Nuevo anuncio`, `New announcement`], [`¿A quién se lo envías?`, `Who are you sending it to?`], [`Aviso general`, `General notice`],
     [`Así funciona NEXA`, `How NEXA works`], [`Cerrar tutorial`, `Close tutorial`], [`1. Mis trámites`, `1. My Setup`], [`2. Mapa`, `2. Student Map`], [`3. Asistente IA`, `3. Ask AI`], [`4. Alojamiento y Comunidad`, `4. Housing and Community`],
     [`Tu lista de pasos para instalarte en Madrid: visado, TIE, empadronamiento, abono… Marca cada tarea al terminarla y verás cuánto te falta.`, `Your step-by-step list to settle in Madrid: visa, TIE, town hall registration, travel pass… Tick each task when you finish it and see how much is left.`],
     [`Encuentra la oficina de Extranjería, centros de salud, transporte y otros lugares útiles cerca de ti.`, `Find the Immigration Office, health centers, transport and other useful places near you.`],
