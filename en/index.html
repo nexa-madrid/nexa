@@ -24,6 +24,8 @@
     html { scroll-behavior: smooth; font-size: 14.5px; } /* base más chica: toda la letra y los espacios se reducen en proporción */
     body { background: #FDFBF7; color: #1A1A1A; }
     :focus-visible { outline: 3px solid #0072B2; outline-offset: 2px; border-radius: 6px; }
+    .tour-dot { width: .5rem; height: .5rem; border-radius: 9999px; background: rgba(26,26,26,.15); transition: width .3s, background-color .3s; }
+    .tour-dot.on { width: 1.5rem; background: #C2410C; }
     /* La pestaña activa lleva su propio fondo oscuro (cuando llega la cápsula) para que WAVE mida bien el contraste */
     .nav-link[aria-current], .app-tab[aria-current] { background-color: #1A1A1A; transition: color .3s, background-color 0s .5s; }
     html[lang="en"] [data-only="es"], html:not([lang="en"]) [data-only="en"] { display: none !important; }
@@ -406,7 +408,7 @@
           <span class="w-14 h-14 rounded-2xl bg-nexa-orangeSoft text-nexa-orangeDark flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="!w-6 !h-6"></i></span>
           <div class="flex-1">
             <p class="text-lg font-extrabold">¿Quieres acceder a todas las funciones y guardar tu progreso?</p>
-            <p class="mt-1 text-sm text-nexa-ink/65">Crea tu cuenta gratuita o inicia sesión para desbloquear tu My Setup personalizado, el Student Map interactivo y el foro de experiencias.</p>
+            <p class="mt-1 text-sm text-nexa-ink/65">Crea tu cuenta gratuita o inicia sesión para desbloquear tu lista de trámites personalizada, el Mapa interactivo y el foro de experiencias.</p>
           </div>
           <button class="open-auth shrink-0 border-2 border-black/10 hover:border-nexa-ink rounded-2xl px-6 py-3 font-bold inline-flex items-center justify-center gap-2 transition"><i data-lucide="log-in"></i> Iniciar sesión</button>
         </div>
@@ -742,7 +744,7 @@
         <form id="uniForm" class="bg-white rounded-3xl border border-black/5 p-6 space-y-4">
           <div>
             <h2 class="text-xl font-extrabold">Configuración de universidad</h2>
-            <p class="mt-1 text-sm text-nexa-ink/70">Tus estudiantes ven estos datos en su My Setup.</p>
+            <p class="mt-1 text-sm text-nexa-ink/70">Tus estudiantes ven estos datos en su sección Mis trámites.</p>
           </div>
           <label class="block text-sm font-bold">Email de contacto
             <input name="email" type="email" class="mt-1.5 w-full rounded-2xl bg-nexa-mist border border-black/10 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-nexa-orange" placeholder="movilidad@universidad.edu" />
@@ -840,14 +842,15 @@
   <div class="flex-1 overflow-y-auto px-4 py-4">
     <nav class="grid gap-1" aria-label="Panel">
       <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="home"><i data-lucide="messages-square" class="!w-6 !h-6 text-nexa-orange"></i> Inicio</button>
-      <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="setup"><i data-lucide="circle-check" class="!w-6 !h-6 text-nexa-orange"></i> My Setup</button>
+      <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="setup"><i data-lucide="circle-check" class="!w-6 !h-6 text-nexa-orange"></i> Mis trámites</button>
       <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="transporte"><i data-lucide="tram-front" class="!w-6 !h-6 text-nexa-orange"></i> Transporte</button>
-      <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="map"><i data-lucide="map" class="!w-6 !h-6 text-nexa-orange"></i> Student Map</button>
+      <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="map"><i data-lucide="map" class="!w-6 !h-6 text-nexa-orange"></i> Mapa</button>
       <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="alojamiento"><i data-lucide="house" class="!w-6 !h-6 text-nexa-orange"></i> Alojamiento</button>
-      <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="ask"><i data-lucide="bot" class="!w-6 !h-6 text-nexa-orange"></i> Ask IA</button>
+      <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="ask"><i data-lucide="bot" class="!w-6 !h-6 text-nexa-orange"></i> Asistente IA</button>
       <button class="open-sos flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl bg-red-50 hover:bg-red-100 font-extrabold text-nexa-sos"><i data-lucide="shield-alert" class="!w-6 !h-6"></i> SOS</button>
     </nav>
     <div class="my-3 mx-1 border-t border-black/10"></div>
+    <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="tour"><i data-lucide="graduation-cap" class="!w-6 !h-6 text-nexa-ink/70"></i> Ver tutorial</button>
     <button class="ad-item flex items-center gap-4 w-full text-left px-4 py-3.5 rounded-2xl hover:bg-nexa-mist font-bold" data-go="settings"><i data-lucide="settings" class="!w-6 !h-6 text-nexa-ink/70"></i> Ajustes</button>
     <div class="mt-1 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-nexa-mist">
       <span class="flex items-center gap-4 font-semibold"><i data-lucide="globe" class="!w-6 !h-6 text-nexa-orange"></i> Idioma</span>
@@ -891,9 +894,9 @@
           <!-- Cápsula oscura que se desliza a la pestaña activa -->
           <span id="appNavIndicator" class="absolute top-1.5 bottom-1.5 left-0 w-0 rounded-full bg-nexa-ink shadow-md transition-all duration-500 ease-[cubic-bezier(.65,0,.35,1)]" aria-hidden="true"></span>
           <button class="app-tab relative z-10 px-4 xl:px-5 py-2 rounded-full text-sm font-bold transition-colors duration-300" data-view="home">Inicio</button>
-          <button class="app-tab relative z-10 px-4 xl:px-5 py-2 rounded-full text-sm font-bold transition-colors duration-300" data-view="setup">My Setup</button>
-          <button class="app-tab relative z-10 px-4 xl:px-5 py-2 rounded-full text-sm font-bold transition-colors duration-300" data-view="map">Student Map</button>
-          <button class="app-tab relative z-10 px-4 xl:px-5 py-2 rounded-full text-sm font-bold transition-colors duration-300" data-view="ask">Ask IA</button>
+          <button class="app-tab relative z-10 px-4 xl:px-5 py-2 rounded-full text-sm font-bold transition-colors duration-300" data-view="setup">Mis trámites</button>
+          <button class="app-tab relative z-10 px-4 xl:px-5 py-2 rounded-full text-sm font-bold transition-colors duration-300" data-view="map">Mapa</button>
+          <button class="app-tab relative z-10 px-4 xl:px-5 py-2 rounded-full text-sm font-bold transition-colors duration-300" data-view="ask">Asistente IA</button>
           <button class="app-tab relative z-10 px-4 xl:px-5 py-2 rounded-full text-sm font-bold transition-colors duration-300" data-view="profile">Mi perfil</button>
           <button class="open-sos relative z-10 px-4 xl:px-5 py-2 rounded-full text-[15px] font-black tracking-wide text-nexa-sos flex items-center gap-1.5 hover:bg-red-50"><i data-lucide="triangle-alert" class="!w-[18px] !h-[18px]"></i> SOS</button>
         </div>
@@ -1165,12 +1168,27 @@
     <section id="view-housing" class="app-view hidden">
       <span class="inline-flex items-center gap-2 bg-nexa-orangeSoft text-nexa-orangeDark text-xs font-extrabold tracking-wide uppercase px-3.5 py-1.5 rounded-full"><i data-lucide="house"></i> Alojamiento</span>
       <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">¿Aún buscando dónde vivir?</h1>
-      <p class="mt-2 sm:text-lg text-nexa-ink/65">Elige tu zona y compara las tres opciones más comunes para estudiantes.</p>
+      <p class="mt-2 sm:text-lg text-nexa-ink/65">Elige tu zona y tu presupuesto: te mostramos qué opciones encajan contigo.</p>
 
-      <div class="mt-6 max-w-5xl bg-white rounded-3xl border border-black/5 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-        <label for="housingZone" class="inline-flex items-center gap-2 font-extrabold shrink-0"><i data-lucide="map-pin" class="text-nexa-orange"></i> Ubicación</label>
-        <select id="housingZone" class="flex-1 rounded-2xl bg-nexa-mist border border-black/10 px-4 py-3 font-bold outline-none focus:ring-2 focus:ring-nexa-orange"></select>
-        <p id="housingTip" class="sm:max-w-xs text-sm text-nexa-ink/65"></p>
+      <div class="mt-6 max-w-5xl bg-white rounded-3xl border border-black/5 p-4 sm:p-5">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="housingZone" class="inline-flex items-center gap-2 font-extrabold"><i data-lucide="map-pin" class="text-nexa-orange"></i> 1. Ubicación</label>
+            <select id="housingZone" class="mt-1.5 w-full rounded-2xl bg-nexa-mist border border-black/10 px-4 py-3 font-bold outline-none focus:ring-2 focus:ring-nexa-orange"></select>
+          </div>
+          <div>
+            <label for="housingBudget" class="inline-flex items-center gap-2 font-extrabold"><i data-lucide="wallet" class="text-nexa-orange"></i> 2. Presupuesto al mes</label>
+            <select id="housingBudget" class="mt-1.5 w-full rounded-2xl bg-nexa-mist border border-black/10 px-4 py-3 font-bold outline-none focus:ring-2 focus:ring-nexa-orange">
+              <option value="0">Sin límite</option>
+              <option value="400">Hasta 400 €/mes</option>
+              <option value="500">Hasta 500 €/mes</option>
+              <option value="600">Hasta 600 €/mes</option>
+              <option value="800">Hasta 800 €/mes</option>
+              <option value="1000">Hasta 1000 €/mes</option>
+            </select>
+          </div>
+        </div>
+        <p id="housingTip" class="mt-3 text-sm text-nexa-ink/70 inline-flex items-start gap-2"></p>
       </div>
 
       <div id="housingCards" class="mt-5 space-y-5 max-w-5xl"></div>
@@ -1199,7 +1217,7 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
           <span class="inline-flex items-center gap-2 bg-nexa-orangeSoft text-nexa-orangeDark text-xs font-extrabold tracking-wide uppercase px-3.5 py-1.5 rounded-full"><i data-lucide="circle-check"></i> Checklist</span>
-          <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">MY SETUP - Tu llegada, paso a paso.<span id="greetName" hidden></span></h1>
+          <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">MIS TRÁMITES - Tu llegada, paso a paso.<span id="greetName" hidden></span></h1>
           <p id="greetMeta" class="mt-2 sm:text-lg text-nexa-ink/65"></p>
         </div>
         <div class="flex flex-wrap gap-2" aria-hidden="true">
@@ -1260,7 +1278,7 @@
         <aside class="bg-white rounded-3xl border border-black/5 p-6 flex flex-col gap-5">
           <div class="flex items-center gap-3">
             <span class="w-12 h-12 rounded-2xl bg-nexa-orange text-white flex items-center justify-center"><i data-lucide="bot" class="!w-6 !h-6"></i></span>
-            <div><p class="text-xl font-extrabold">Ask NEXA</p><p class="text-xs text-nexa-ink/70">Asistente de trámites en Madrid · respuestas orientativas</p></div>
+            <div><p class="text-xl font-extrabold">Asistente NEXA</p><p class="text-xs text-nexa-ink/70">Asistente de trámites en Madrid · respuestas orientativas</p></div>
           </div>
           <p class="text-sm text-nexa-ink/70 leading-relaxed">Pregúntame sobre trámites en Madrid. Te respondo con pasos claros y orientativos.</p>
           <div>
@@ -1280,7 +1298,7 @@
             <p class="mt-1 text-nexa-ink/75">No esperes respuesta del chat: llama al 112.</p>
             <button class="open-sos mt-3 rounded-full bg-nexa-sos hover:brightness-110 text-white px-4 py-2 text-sm font-bold">Abrir SOS</button>
           </div>
-          <button class="back-setup text-sm font-bold rounded-full px-4 py-2.5 bg-nexa-mist hover:bg-nexa-beige inline-flex items-center justify-center gap-1.5"><i data-lucide="arrow-left"></i> My Setup</button>
+          <button class="back-setup text-sm font-bold rounded-full px-4 py-2.5 bg-nexa-mist hover:bg-nexa-beige inline-flex items-center justify-center gap-1.5"><i data-lucide="arrow-left"></i> Mis trámites</button>
         </aside>
 
         <!-- Conversación -->
@@ -1304,10 +1322,10 @@
       <div class="flex items-end justify-between gap-4 flex-wrap">
         <div>
           <span class="inline-flex items-center gap-2 bg-nexa-orangeSoft text-nexa-orangeDark text-xs font-extrabold tracking-wide uppercase px-3.5 py-1.5 rounded-full"><i data-lucide="map-pin"></i> Geolocalización oficial</span>
-          <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">STUDENT MAP - Tu ciudad, más clara.</h1>
+          <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">MAPA - Tu ciudad, más clara.</h1>
           <p class="mt-2 sm:text-lg text-nexa-ink/65">Con Google Maps: toca un lugar de la lista para verlo en el mapa y saber cómo llegar.</p>
         </div>
-        <button class="back-setup text-sm font-bold rounded-full px-4 py-2 bg-white hover:bg-nexa-beige inline-flex items-center gap-1.5 border border-black/5"><i data-lucide="arrow-left"></i> My Setup</button>
+        <button class="back-setup text-sm font-bold rounded-full px-4 py-2 bg-white hover:bg-nexa-beige inline-flex items-center gap-1.5 border border-black/5"><i data-lucide="arrow-left"></i> Mis trámites</button>
       </div>
 
       <div class="mt-8 grid lg:grid-cols-[1fr_420px] gap-6 items-start">
@@ -1348,7 +1366,7 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
           <span class="inline-flex items-center gap-2 bg-nexa-orangeSoft text-nexa-orangeDark text-xs font-extrabold tracking-wide uppercase px-3.5 py-1.5 rounded-full"><i data-lucide="heart-handshake"></i> Comunidad verificada</span>
-          <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">BEEN THERE - Alguien ya pasó por esto.</h1>
+          <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight">COMUNIDAD - Alguien ya pasó por esto.</h1>
           <p class="mt-2 sm:text-lg text-nexa-ink/65">Consejos y experiencias reales de otros estudiantes sobre alojamiento, visados y vida en la ciudad.</p>
         </div>
         <button id="openShare" class="self-start lg:self-auto shrink-0 bg-nexa-orange hover:bg-nexa-orangeDark text-white rounded-2xl px-6 py-3.5 font-bold inline-flex items-center gap-2 shadow-lg shadow-orange-900/15 transition"><i data-lucide="circle-plus"></i> Compartir mi experiencia</button>
@@ -1365,6 +1383,44 @@
 ====================================================================== -->
 
 <!-- 4. AUTENTICACIÓN -->
+<!-- Mini tutorial: se muestra la primera vez que entras (y desde el menú "Ver tutorial") -->
+<div id="tourModal" class="modal hidden fixed inset-0 z-[60] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="modal-panel relative bg-nexa-cream w-full max-w-md mx-auto my-8 rounded-[2rem] p-7 sm:p-9 shadow-2xl">
+    <button data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar tutorial"><i data-lucide="x"></i></button>
+    <p class="text-nexa-orange font-extrabold tracking-[0.25em] text-sm">TUTORIAL · <span id="tourNum">1</span>/4</p>
+    <h2 id="tourTitle" class="mt-2 text-3xl font-extrabold">Así funciona NEXA</h2>
+    <div class="mt-6" aria-live="polite">
+      <div class="tour-step">
+        <span class="w-14 h-14 rounded-2xl bg-nexa-orangeSoft text-nexa-orange flex items-center justify-center"><i data-lucide="circle-check" class="!w-7 !h-7"></i></span>
+        <h3 class="mt-4 text-xl font-extrabold">1. Mis trámites</h3>
+        <p class="mt-2 text-nexa-ink/70 leading-relaxed">Tu lista de pasos para instalarte en Madrid: visado, TIE, empadronamiento, abono… Marca cada tarea al terminarla y verás cuánto te falta.</p>
+      </div>
+      <div class="tour-step hidden">
+        <span class="w-14 h-14 rounded-2xl bg-nexa-orangeSoft text-nexa-orange flex items-center justify-center"><i data-lucide="map" class="!w-7 !h-7"></i></span>
+        <h3 class="mt-4 text-xl font-extrabold">2. Mapa</h3>
+        <p class="mt-2 text-nexa-ink/70 leading-relaxed">Encuentra la oficina de Extranjería, centros de salud, transporte y otros lugares útiles cerca de ti.</p>
+      </div>
+      <div class="tour-step hidden">
+        <span class="w-14 h-14 rounded-2xl bg-nexa-orangeSoft text-nexa-orange flex items-center justify-center"><i data-lucide="bot" class="!w-7 !h-7"></i></span>
+        <h3 class="mt-4 text-xl font-extrabold">3. Asistente IA</h3>
+        <p class="mt-2 text-nexa-ink/70 leading-relaxed">Pregúntale cualquier duda sobre trámites en Madrid y te responde al momento. Recuerda: no escribas datos personales.</p>
+      </div>
+      <div class="tour-step hidden">
+        <span class="w-14 h-14 rounded-2xl bg-nexa-orangeSoft text-nexa-orange flex items-center justify-center"><i data-lucide="house" class="!w-7 !h-7"></i></span>
+        <h3 class="mt-4 text-xl font-extrabold">4. Alojamiento y Comunidad</h3>
+        <p class="mt-2 text-nexa-ink/70 leading-relaxed">Compara dónde vivir según tu zona y tu presupuesto, y lee lo que cuentan estudiantes que ya pasaron por esto. ¿Una urgencia? Usa el botón SOS.</p>
+      </div>
+    </div>
+    <div class="mt-6 flex items-center gap-2" aria-hidden="true">
+      <span class="tour-dot"></span><span class="tour-dot"></span><span class="tour-dot"></span><span class="tour-dot"></span>
+    </div>
+    <div class="mt-6 grid grid-cols-2 gap-2">
+      <button type="button" id="tourSkip" class="rounded-full border-2 border-nexa-ink bg-white py-3 font-bold">Saltar</button>
+      <button type="button" id="tourNext" class="rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white py-3 font-bold">Siguiente</button>
+    </div>
+  </div>
+</div>
+
 <div id="authModal" class="modal hidden fixed inset-0 z-[60] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="modal-panel relative bg-nexa-cream w-full max-w-md mx-auto my-8 rounded-[2rem] p-7 sm:p-9 shadow-2xl">
     <button data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
@@ -1386,6 +1442,7 @@
         <input id="loginPass" type="password" name="password" required placeholder="••••••••" value="123" class="mt-1.5 w-full rounded-2xl bg-white border border-black/10 px-4 py-3 outline-none focus:ring-2 focus:ring-nexa-orange" />
       </div>
       <p class="mt-3 text-xs font-semibold text-nexa-ink/70 flex items-center gap-1.5"><i data-lucide="sparkles" class="text-nexa-orange"></i> Cuenta demo: fer@nexa.mx · 123</p>
+      <p class="mt-1.5 text-xs text-nexa-ink/70">La primera vez que entres te enseñamos NEXA en 4 pasos.</p>
       <button type="button" id="useCoordDemo" class="mt-1.5 text-xs font-bold text-nexa-orange hover:underline inline-flex items-center gap-1.5"><i data-lucide="briefcase"></i> Entrar como coordinador (coordinador@nexa.mx · 123)</button>
       <p class="form-error hidden mt-3 text-sm font-semibold text-nexa-sos flex items-center gap-1.5"></p>
       <button class="mt-6 w-full bg-nexa-orange hover:bg-nexa-orangeDark text-white rounded-full py-3.5 font-bold transition">Entrar a NEXA</button>
@@ -1476,7 +1533,7 @@
   </div>
 </div>
 
-<!-- Compartir experiencia (Been There) -->
+<!-- Compartir experiencia (Comunidad) -->
 <div id="shareModal" class="modal hidden fixed inset-0 z-[60] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
   <form id="postForm" class="modal-panel relative bg-nexa-cream w-full max-w-lg mx-auto my-8 rounded-[2rem] p-7 sm:p-9 shadow-2xl space-y-4">
     <button type="button" data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
@@ -1618,7 +1675,7 @@
     </div>
     <button class="w-full bg-nexa-orange hover:bg-nexa-orangeDark text-white rounded-full py-3.5 font-bold">Guardar cambios</button>
     <div class="pt-4 border-t border-black/10">
-      <p class="text-sm font-bold">Progreso de My Setup</p>
+      <p class="text-sm font-bold">Progreso de Mis trámites</p>
       <p class="mt-1 text-xs text-nexa-ink/70">Desmarca todas las tareas y empieza de cero. Tus tareas propias se conservan.</p>
       <button type="button" id="resetProgress" class="mt-3 text-sm font-bold text-nexa-sos inline-flex items-center gap-1.5 hover:underline"><i data-lucide="rotate-ccw"></i> <span>Reiniciar mi progreso</span></button>
     </div>
@@ -1701,8 +1758,8 @@
         <p><strong>1. Quién está detrás de NEXA.</strong> En cumplimiento del artículo 10 de la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI-CE), te informamos de que este sitio web (nexa-madrid.github.io/nexa) es un <strong>proyecto académico sin ánimo de lucro</strong> desarrollado por Paulette Mosqueira Medal, Ana Fernanda De la Mora Reyes y Diego Emiliano Quezada Gonzalez, estudiantes de la asignatura Producción Digital de ESIC University (curso 2026-27, Madrid). NEXA no es una empresa constituida. Contacto: <strong>nexa.madrid.esic@gmail.com</strong>.</p>
         <p><strong>2. Qué ofrece NEXA.</strong> Información orientativa sobre trámites, transporte y vida en Madrid para estudiantes internacionales. <strong>No sustituye</strong> la información oficial de consulados, administraciones públicas ni de la Oficina de Relaciones Internacionales (ORI) de tu universidad. Los precios y requisitos pueden cambiar: compruébalos siempre en la fuente oficial enlazada.</p>
         <p><strong>3. Tu cuenta.</strong> Eres responsable de que los datos que introduces sean reales y de no compartir tu contraseña. En esta versión, tu cuenta solo existe en tu navegador.</p>
-        <p><strong>4. Comunidad (Been There).</strong> Las publicaciones reflejan experiencias personales de otros estudiantes. Mantén un trato respetuoso, no publiques datos personales de terceros y no compartas contenido ilegal u ofensivo. Podemos retirar el contenido que incumpla estas normas.</p>
-        <p><strong>5. Asistente con inteligencia artificial (Ask IA).</strong> Las respuestas de Ask IA las genera un sistema de inteligencia artificial (Google Gemini). Pueden contener errores: no las tomes como asesoramiento legal y contrasta siempre los datos importantes.</p>
+        <p><strong>4. Comunidad.</strong> Las publicaciones reflejan experiencias personales de otros estudiantes. Mantén un trato respetuoso, no publiques datos personales de terceros y no compartas contenido ilegal u ofensivo. Podemos retirar el contenido que incumpla estas normas.</p>
+        <p><strong>5. Asistente con inteligencia artificial.</strong> Las respuestas del Asistente IA las genera un sistema de inteligencia artificial (Google Gemini). Pueden contener errores: no las tomes como asesoramiento legal y contrasta siempre los datos importantes.</p>
         <p><strong>6. Propiedad intelectual.</strong> Los textos, el diseño y el logotipo de NEXA pertenecen a sus autores. Las fotografías proceden de Unsplash (licencia Unsplash) y los iconos de Lucide (licencia ISC). Las marcas de universidades y organismos citados pertenecen a sus titulares y solo se mencionan con fines informativos.</p>
         <p><strong>7. Enlaces externos.</strong> NEXA enlaza a webs oficiales y de terceros. No somos responsables de su contenido ni de sus políticas de privacidad.</p>
         <p><strong>8. Ley aplicable.</strong> Este aviso se rige por la legislación española.</p>
@@ -1733,15 +1790,15 @@
             <thead class="bg-nexa-mist text-nexa-ink"><tr><th class="p-3">Qué</th><th class="p-3">Datos</th><th class="p-3">Para qué</th><th class="p-3">Base legal</th><th class="p-3">Dónde se guarda</th></tr></thead>
             <tbody class="divide-y divide-black/5">
               <tr><td class="p-3 font-bold">Cuenta y perfil</td><td class="p-3">Nombre, correo, contraseña, país, universidad, foto y bio</td><td class="p-3">Darte acceso y personalizar tu checklist</td><td class="p-3">Ejecución del servicio que pides (art. 6.1.b RGPD)</td><td class="p-3">Solo en tu navegador (localStorage). No llega a ningún servidor</td></tr>
-              <tr><td class="p-3 font-bold">My Setup y publicaciones</td><td class="p-3">Tareas completadas, publicaciones y comentarios</td><td class="p-3">Guardar tu progreso y mostrar la comunidad</td><td class="p-3">Ejecución del servicio (art. 6.1.b)</td><td class="p-3">Solo en tu navegador (localStorage)</td></tr>
-              <tr><td class="p-3 font-bold">Ask IA</td><td class="p-3">El texto de tu pregunta</td><td class="p-3">Generar la respuesta</td><td class="p-3">Ejecución del servicio (art. 6.1.b)</td><td class="p-3">Se envía a nuestro servidor en Cloudflare y a Google Gemini; NEXA no lo almacena</td></tr>
+              <tr><td class="p-3 font-bold">Mis trámites y publicaciones</td><td class="p-3">Tareas completadas, publicaciones y comentarios</td><td class="p-3">Guardar tu progreso y mostrar la comunidad</td><td class="p-3">Ejecución del servicio (art. 6.1.b)</td><td class="p-3">Solo en tu navegador (localStorage)</td></tr>
+              <tr><td class="p-3 font-bold">Asistente IA</td><td class="p-3">El texto de tu pregunta</td><td class="p-3">Generar la respuesta</td><td class="p-3">Ejecución del servicio (art. 6.1.b)</td><td class="p-3">Se envía a nuestro servidor en Cloudflare y a Google Gemini; NEXA no lo almacena</td></tr>
               <tr><td class="p-3 font-bold">Formulario de contacto</td><td class="p-3">Nombre, correo y mensaje</td><td class="p-3">Responder tu consulta</td><td class="p-3">Tu consentimiento (art. 6.1.a)</td><td class="p-3">Se envía al correo del equipo NEXA</td></tr>
               <tr><td class="p-3 font-bold">Estadísticas (solo si aceptas)</td><td class="p-3">Páginas vistas, clics y datos técnicos del navegador, sin tu nombre ni tu correo</td><td class="p-3">Saber qué funciones son útiles y mejorarlas</td><td class="p-3">Tu consentimiento (art. 6.1.a)</td><td class="p-3">Google Analytics 4</td></tr>
             </tbody>
           </table>
         </div>
-        <p><strong>3. Consejo importante.</strong> No escribas en Ask IA ni en la comunidad datos sensibles como tu número de pasaporte, NIE o datos de salud.</p>
-        <p><strong>4. Con quién se comparten.</strong> No vendemos ni cedemos tus datos. Solo intervienen estos proveedores técnicos: <strong>GitHub Pages</strong> (alojamiento de la web), <strong>Cloudflare</strong> (servidor de Ask IA), <strong>Google</strong> (Gemini para Ask IA, Google Fonts para la tipografía y, si aceptas, Google Analytics) y los servidores de contenido de <strong>Unsplash</strong> y <strong>unpkg</strong> (imágenes e iconos). Al cargar la página, tu navegador les envía tu dirección IP. Algunos están en EE. UU.; las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo.</p>
+        <p><strong>3. Consejo importante.</strong> No escribas en el Asistente IA ni en la comunidad datos sensibles como tu número de pasaporte, NIE o datos de salud.</p>
+        <p><strong>4. Con quién se comparten.</strong> No vendemos ni cedemos tus datos. Solo intervienen estos proveedores técnicos: <strong>GitHub Pages</strong> (alojamiento de la web), <strong>Cloudflare</strong> (servidor del Asistente IA), <strong>Google</strong> (Gemini para el Asistente IA, Google Fonts para la tipografía y, si aceptas, Google Analytics) y los servidores de contenido de <strong>Unsplash</strong> y <strong>unpkg</strong> (imágenes e iconos). Al cargar la página, tu navegador les envía tu dirección IP. Algunos están en EE. UU.; las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo.</p>
         <p><strong>5. Cuánto tiempo.</strong> Los datos de tu navegador se quedan ahí hasta que cierras sesión, borras los datos del sitio o eliminas tu cuenta. Los mensajes del formulario se borran cuando acaba el curso académico (junio de 2027). Las estadísticas se conservan 2 meses en Google Analytics.</p>
         <p><strong>6. Edad mínima.</strong> NEXA está pensada para estudiantes universitarios. Si tienes menos de 14 años, no puedes registrarte (art. 7 LOPDGDD).</p>
         <p><strong>7. Tus derechos.</strong> Puedes pedirnos acceder, corregir o borrar tus datos, oponerte a su uso, limitarlo o llevártelos (portabilidad), y retirar tu consentimiento cuando quieras, escribiendo a nexa.madrid.esic@gmail.com. Como tus datos de cuenta están en tu navegador, también puedes borrarlos tú misma o tú mismo desde los ajustes del navegador. Si crees que no hemos respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
@@ -1782,7 +1839,7 @@
           <table class="w-full text-left text-xs">
             <thead class="bg-nexa-mist text-nexa-ink"><tr><th class="p-3">Nombre</th><th class="p-3">Tipo</th><th class="p-3">De quién</th><th class="p-3">Para qué</th><th class="p-3">Duración</th></tr></thead>
             <tbody class="divide-y divide-black/5">
-              <tr><td class="p-3 font-mono">nexa-state-v1</td><td class="p-3">Técnica (necesaria)</td><td class="p-3">NEXA</td><td class="p-3">Tu sesión, tu idioma, tu progreso en My Setup y tus publicaciones</td><td class="p-3">Hasta que borres los datos del sitio</td></tr>
+              <tr><td class="p-3 font-mono">nexa-state-v1</td><td class="p-3">Técnica (necesaria)</td><td class="p-3">NEXA</td><td class="p-3">Tu sesión, tu idioma, tu progreso en Mis trámites y tus publicaciones</td><td class="p-3">Hasta que borres los datos del sitio</td></tr>
               <tr><td class="p-3 font-mono">nexa-cookies-v2</td><td class="p-3">Técnica (necesaria)</td><td class="p-3">NEXA</td><td class="p-3">Recordar qué elegiste en este aviso</td><td class="p-3">12 meses (después te lo volvemos a preguntar)</td></tr>
               <tr><td class="p-3 font-mono">_ga</td><td class="p-3">Analítica</td><td class="p-3">Google Analytics</td><td class="p-3">Distinguir visitantes de forma anónima</td><td class="p-3">2 años</td></tr>
               <tr><td class="p-3 font-mono">_ga_&lt;ID&gt;</td><td class="p-3">Analítica</td><td class="p-3">Google Analytics</td><td class="p-3">Mantener el estado de la visita</td><td class="p-3">2 años</td></tr>
@@ -1844,7 +1901,7 @@
 
     <div class="mt-6 space-y-3">
       <div class="bg-white rounded-2xl border border-black/5 p-4 flex items-start justify-between gap-4">
-        <div><p class="font-bold">Necesarias</p><p class="mt-0.5 text-xs text-nexa-ink/70">Tu sesión, tu idioma, tu progreso en My Setup y tu elección de cookies. Se guardan solo en tu navegador.</p></div>
+        <div><p class="font-bold">Necesarias</p><p class="mt-0.5 text-xs text-nexa-ink/70">Tu sesión, tu idioma, tu progreso en Mis trámites y tu elección de cookies. Se guardan solo en tu navegador.</p></div>
         <span class="shrink-0 text-[11px] font-extrabold uppercase tracking-wide text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">Siempre activas</span>
       </div>
       <label class="bg-white rounded-2xl border border-black/5 p-4 flex items-start justify-between gap-4 cursor-pointer">
@@ -2145,7 +2202,7 @@
         <div class="${tone} rounded-3xl p-6 border border-black/5">
           <p class="font-extrabold text-lg flex items-center gap-2"><i data-lucide="clipboard-check" class="text-nexa-orange"></i> ${esc(title)}</p>
           <ul class="mt-4 space-y-2.5 text-sm">${items.map(t => `<li class="flex gap-2"><i data-lucide="check" class="text-nexa-green mt-0.5"></i><span>${esc(t)}</span></li>`).join('')}</ul>
-          <button class="open-register mt-5 text-sm font-bold text-nexa-orange inline-flex items-center gap-1 hover:underline">Crea tu cuenta para seguir estos pasos en My Setup <i data-lucide="arrow-right"></i></button>
+          <button class="open-register mt-5 text-sm font-bold text-nexa-orange inline-flex items-center gap-1 hover:underline">Crea tu cuenta para seguir estos pasos en Mis trámites <i data-lucide="arrow-right"></i></button>
         </div>`;
       icons();
     },
@@ -2237,6 +2294,12 @@
     App.show(App.view || 'home');
     window.scrollTo(0, 0);
     if (!quiet) toast(`¡Bienvenidx, ${nick}!`);
+    // Primera vez con esta cuenta: mini tutorial
+    Store.data.tourSeen = Store.data.tourSeen || {};
+    if (!quiet && !Store.data.tourSeen[user.email]) {
+      Store.data.tourSeen[user.email] = true; Store.save();
+      setTimeout(() => Tour.open(), 500);
+    }
   }
   $('#logoutBtn').addEventListener('click', () => {
     Store.data.user = null; Store.save();
@@ -2253,11 +2316,11 @@
   });
 
   /* ---------------------------------------------------------------
-     5. My Setup — datos de tareas
+     5. Mis trámites — datos de tareas
   --------------------------------------------------------------- */
   const STAGES = { pre: 'Pre-viaje', arr: 'Llegada', set: 'Ya estoy instalado' };
   /* kind: 'tramite' → ¿Qué es? · ¿Por qué lo necesito? · ¿Qué documentos ocupo? · ¿Cómo y dónde se tramita? (pasos) · Información práctica
-     kind: 'vida'    → ¿Qué es? / Opciones · ¿Qué necesitas saber? · ¿Dónde lo encuentro? (Student Map) · Tips y consejos */
+     kind: 'vida'    → ¿Qué es? / Opciones · ¿Qué necesitas saber? · ¿Dónde lo encuentro? (Mapa) · Tips y consejos */
   const TASKS = [
     /* ---------- 1. Pre-viaje ---------- */
     { id: 'visa', stage: 'pre', kind: 'tramite', icon: 'stamp', title: 'Consultar y tramitar visa de estudiante',
@@ -2407,7 +2470,7 @@
   ];
 
   /* ---------------------------------------------------------------
-     5. My Setup — lógica
+     5. Mis trámites — lógica
   --------------------------------------------------------------- */
   // Versión visual del detalle de cada tarea: datos rápidos, opciones, checklist para palomear y línea de tiempo
   const CHECKLIST = { docsTitle: 'Tu checklist', docsIcon: 'list-checks', docsHint: 'Toca lo que ya hiciste.', doneWord: 'hechos' };
@@ -2675,7 +2738,7 @@
         <div class="rounded-2xl bg-white border border-black/5 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
           <span class="w-10 h-10 rounded-xl bg-emerald-50 text-nexa-green flex items-center justify-center shrink-0"><i data-lucide="${t.map ? 'map-pin' : 'arrow-up-right'}" class="!w-5 !h-5"></i></span>
           <p class="flex-1 text-sm text-nexa-ink/75">${esc(t.where)}</p>
-          ${t.map ? `<button class="task-map shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white px-4 py-2.5 text-sm font-bold" data-cat="${esc(t.map.cat || 'all')}" data-place="${esc(t.map.place || '')}"><i data-lucide="map-pin" class="!w-4 !h-4"></i> Ver en Student Map</button>`
+          ${t.map ? `<button class="task-map shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white px-4 py-2.5 text-sm font-bold" data-cat="${esc(t.map.cat || 'all')}" data-place="${esc(t.map.place || '')}"><i data-lucide="map-pin" class="!w-4 !h-4"></i> Ver en el Mapa</button>`
             : `<button class="task-go shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white px-4 py-2.5 text-sm font-bold" data-view="${v.link[0]}">${v.link[1]} <i data-lucide="arrow-right" class="!w-4 !h-4"></i></button>`}
         </div>` : ''}
 
@@ -2708,7 +2771,7 @@
           box('info', '¿Qué necesitas saber?', t.know),
           block('¿Dónde lo encuentro?', para(t.where) + `
             <button class="task-map mt-3 inline-flex items-center gap-2 rounded-full bg-nexa-orange hover:bg-nexa-orangeDark text-white px-4 py-2.5 text-sm font-bold" data-cat="${esc(m.cat || 'all')}" data-place="${esc(m.place || '')}">
-              <i data-lucide="map-pin"></i> Ver en Student Map
+              <i data-lucide="map-pin"></i> Ver en el Mapa
             </button>`),
           note('lightbulb', 'Tips y consejos', t.tips)
         ].join('');
@@ -2999,8 +3062,8 @@
       return [
         ...msgs,
         next && { icon: 'list-checks', title: 'Tu siguiente paso', text: next.title, go: () => { App.show('setup'); Setup.reveal(next.id); } },
-        latest && { icon: 'messages-square', title: 'Nueva experiencia en Been There', text: `${latest.author}: ${FORUM_CATS[latest.cat].label}`, go: () => App.show('forum') },
-        { icon: 'map-pin', title: 'Trámites cerca de ti', text: 'Consulta Extranjería y Línea Madrid en el Student Map', go: () => { App.show('map'); StudentMap.cat = 'tramites'; StudentMap.update(); } }
+        latest && { icon: 'messages-square', title: 'Nueva experiencia en la Comunidad', text: `${latest.author}: ${FORUM_CATS[latest.cat].label}`, go: () => App.show('forum') },
+        { icon: 'map-pin', title: 'Trámites cerca de ti', text: 'Consulta Extranjería y Línea Madrid en el Mapa', go: () => { App.show('map'); StudentMap.cat = 'tramites'; StudentMap.update(); } }
       ].filter(Boolean);
     },
     toggle(force) {
@@ -3044,10 +3107,11 @@
     if (go === 'transporte') App.show('transport');
     else if (go === 'alojamiento') App.show('housing');
     else if (go === 'settings') Settings.open();
+    else if (go === 'tour') Tour.open();
     else if (go === 'logout') $('#logoutBtn').click();
     else App.show(go);
   });
-  // Transporte: "¿Dónde la consigo?" abre el Student Map en los intercambiadores
+  // Transporte: "¿Dónde la consigo?" abre el Mapa en los intercambiadores
   $('.tr-map').addEventListener('click', () => {
     App.show('map'); StudentMap.cat = 'transporte'; StudentMap.update();
     setTimeout(() => StudentMap.select('moncloa'), 200);
@@ -3109,13 +3173,16 @@
   };
   const euros = n => n.toLocaleString('es-ES');
   const Housing = {
-    zone: null, type: null,
+    zone: null, type: null, budget: 0,
+    // ¿Entra este precio en el presupuesto elegido? (0 = sin límite)
+    fits(price) { return !this.budget || price <= this.budget; },
     render() {
       const zones = Object.keys(HOUSING_ZONES);
       // Por defecto, la zona de destino del perfil
       if (!this.zone) this.zone = zones.includes((Store.data.user || {}).destination) ? Store.data.user.destination : zones[0];
       $('#housingZone').innerHTML = zones.map(z => `<option ${z === this.zone ? 'selected' : ''}>${esc(z)}</option>`).join('');
       const zd = HOUSING_ZONES[this.zone];
+      $('#housingBudget').value = String(this.budget);
       $('#housingTip').textContent = zd.tip;
       $('#housingCards').innerHTML = this.type ? this.listHTML(zd) : this.overviewHTML(zd);
       icons();
@@ -3134,6 +3201,8 @@
           </span>
           <span class="p-5 flex flex-col flex-1">
             <span class="text-sm text-nexa-ink/75 leading-relaxed flex-1">${t.text}</span>
+            ${(() => { const n = HOUSING_OPTIONS[t.key].filter(o => this.fits(priceAt(zd.prices[i], o.at))).length;
+              return this.budget ? `<span class="mt-3 inline-flex items-center gap-1.5 self-start rounded-full px-3 py-1 text-xs font-bold ${n ? 'bg-emerald-50 text-nexa-green' : 'bg-nexa-mist text-nexa-ink/70'}"><i data-lucide="${n ? 'check' : 'circle-alert'}" class="!w-3.5 !h-3.5"></i>${n ? `${n} ${n === 1 ? 'opción' : 'opciones'} en tu presupuesto` : 'Fuera de tu presupuesto'}</span>` : ''; })()}
             <span class="mt-4 flex items-center justify-between gap-3">
               <span class="text-sm"><span class="text-nexa-ink/70">Desde</span> <strong class="text-nexa-orangeDark">${euros(priceAt(zd.prices[i], 0))} €</strong><span class="text-nexa-ink/70">/mes</span></span>
               <span class="rounded-full bg-nexa-orange group-hover:bg-nexa-orangeDark text-white px-4 py-2 text-sm font-bold inline-flex items-center gap-1.5">Ver opciones <i data-lucide="arrow-right" class="!w-4 !h-4"></i></span>
@@ -3160,7 +3229,9 @@
           </div>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          ${HOUSING_OPTIONS[t.key].map(o => `
+          ${HOUSING_OPTIONS[t.key].filter(o => this.fits(priceAt(zd.prices[i], o.at))).length ? '' : `<p class="sm:col-span-2 lg:col-span-3 bg-white rounded-3xl border border-black/5 p-5 text-sm text-nexa-ink/70">Ninguna opción de este tipo entra en tu presupuesto en esta zona. Prueba otra zona o sube tu presupuesto.</p>`}
+          ${HOUSING_OPTIONS[t.key].filter(o => this.fits(priceAt(zd.prices[i], o.at))).map(o => `
+
             <article class="bg-white rounded-3xl border border-black/5 overflow-hidden flex flex-col">
               <div class="relative aspect-[16/10] bg-nexa-beige">
                 <img src="${HOUSING_PHOTOS[o.photo]}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.remove()">
@@ -3182,12 +3253,40 @@
     }
   };
   $('#housingZone').addEventListener('change', e => { Housing.zone = e.target.value; Housing.render(); });
+  $('#housingBudget').addEventListener('change', e => { Housing.budget = +e.target.value; Housing.render(); });
   $('#housingCards').addEventListener('click', e => {
     const card = e.target.closest('.housing-type');
     if (card) { Housing.type = card.dataset.type; Housing.render(); $('#view-housing').scrollIntoView({ block: 'start' }); }
     if (e.target.closest('.housing-back')) { Housing.type = null; Housing.render(); }
   });
   $('.housing-roomies').addEventListener('click', () => { Home.cat = 'roomies'; App.show('home'); });
+
+  /* ---------------------------------------------------------------
+     Mini tutorial (4 pasos) la primera vez que entras al panel
+  --------------------------------------------------------------- */
+  const Tour = {
+    i: 0,
+    steps() { return $$('#tourModal .tour-step'); },
+    open() {
+      this.i = 0; this.paint();
+      openModal('tourModal');
+      Analytics.event('tutorial_begin');
+    },
+    paint() {
+      const s = this.steps(), last = this.i === s.length - 1;
+      s.forEach((el, k) => el.classList.toggle('hidden', k !== this.i));
+      $$('#tourModal .tour-dot').forEach((d, k) => d.classList.toggle('on', k === this.i));
+      $('#tourNum').textContent = this.i + 1;
+      $('#tourNext').textContent = Translator.t(last ? '¡Empezar!' : 'Siguiente');
+    },
+    next() {
+      if (this.i < this.steps().length - 1) { this.i++; this.paint(); $('#tourNext').focus(); return; }
+      Analytics.event('tutorial_complete');
+      closeModal($('#tourModal'));
+    }
+  };
+  $('#tourNext').addEventListener('click', () => Tour.next());
+  $('#tourSkip').addEventListener('click', () => closeModal($('#tourModal')));
 
   /* ---------------------------------------------------------------
      Ajustes del perfil
@@ -3236,7 +3335,7 @@
     { k: ['abono', 'transporte', 'metro', 'bus', 'tarjeta transporte'], a: 'Si tienes menos de 26 años, solicita el <strong>Abono Joven</strong> (ahora <strong>10 € al mes</strong>) en la web del Consorcio de Transportes de Madrid. Antes necesitas estar <strong>empadronado</strong>. Cubre Metro, EMT, Cercanías e interurbanos. Mientras llega, usa la tarjeta Multi.' },
     { k: ['banco', 'cuenta', 'iban'], a: 'Para abrir una <strong>cuenta bancaria</strong> normalmente piden pasaporte, NIE/TIE y empadronamiento. Busca cuentas para estudiantes sin comisiones o un neobanco con IBAN español para empezar rápido.' },
     { k: ['sim', 'movil', 'telefono', 'linea'], a: 'Compra una <strong>SIM de prepago</strong> con tu pasaporte en cualquier tienda de operador. Un número español te hará falta para códigos SMS del banco y de trámites.' },
-    { k: ['medico', 'hospital', 'salud', 'urgencia', 'enfermo'], a: 'Ante una urgencia llama al <strong>112</strong>. Para consultas normales, usa la red de centros de tu seguro privado. En la pestaña <strong>Student Map</strong> puedes filtrar por «Salud».' },
+    { k: ['medico', 'hospital', 'salud', 'urgencia', 'enfermo'], a: 'Ante una urgencia llama al <strong>112</strong>. Para consultas normales, usa la red de centros de tu seguro privado. En la pestaña <strong>Mapa</strong> puedes filtrar por «Salud».' },
     { k: ['piso', 'alojamiento', 'alquiler', 'residencia'], a: 'Para el <strong>alojamiento</strong>: no pagues nunca sin contrato o sin ver el piso (aunque sea por videollamada), pide recibo de la fianza y confirma que te dejarán empadronarte.' },
     { k: ['hola', 'buenas', 'hey'], a: '¡Hola! 👋 Pregúntame lo que necesites sobre trámites en Madrid: visa, TIE, padrón, seguro, transporte, banco...' }
   ];
@@ -3248,7 +3347,7 @@
       const n = (Store.data.user && Store.data.user.name.split(' ')[0]) || '';
       this.add('bot', Translator.lang === 'en'
         ? `Hi${n ? ', ' + esc(n) : ''}! I'm <strong>Ask NEXA</strong>, your Madrid paperwork assistant. How can I help you today?`
-        : `¡Hola${n ? ', ' + esc(n) : ''}! Soy <strong>Ask NEXA</strong>, tu asistente para trámites en Madrid. ¿En qué te ayudo hoy?`);
+        : `¡Hola${n ? ', ' + esc(n) : ''}! Soy <strong>Asistente NEXA</strong>, tu asistente para trámites en Madrid. ¿En qué te ayudo hoy?`);
     },
     add(who, html) {
       const row = document.createElement('div');
@@ -3261,19 +3360,30 @@
       $('#chatLog').scrollTop = $('#chatLog').scrollHeight;
       return row;
     },
-    reply(q) {
+    // ¿En qué idioma escribió la persona? Cuenta palabras típicas de cada idioma
+    detectLang(q) {
+      const n = ' ' + normalize(q) + ' ';
+      const count = re => (n.match(re) || []).length;
+      const en = count(/\b(the|is|are|what|how|where|who|do|does|did|can|could|need|get|my|your|it|in|of|to|for|when|which|should|would|have|has|i|you|and|with|about|hello|hi|please|thanks)\b/g);
+      const es = count(/\b(el|la|los|las|que|como|donde|quien|es|son|de|del|en|un|una|para|mi|tu|necesito|puedo|cuando|tengo|por|con|se|hola|gracias|y|lo|me|hay)\b/g);
+      return en > es ? 'en' : es > en ? 'es' : Translator.lang;
+    },
+    reply(q, lang = Translator.lang) {
       const n = normalize(q);
-      // Entiende preguntas en español o inglés y responde en el idioma de la página
+      // Entiende preguntas en español o inglés y responde en el idioma en que le escriben
       const i = ANSWERS.findIndex((x, idx) => x.k.some(k => new RegExp(`\\b${k}`).test(n)) || ANSWERS_EN[idx].k.some(k => new RegExp(`\\b${k}\\b`).test(n)));
-      if (Translator.lang === 'en') return i >= 0 ? ANSWERS_EN[i].a : 'Good question. I don\'t have a verified answer about that yet 🤔. Try asking your university\'s IRO or check <strong>Been There</strong>, where alumni share their experiences. I can help with visas, TIE, town hall registration, insurance, transport, banking or SIM cards.';
+      if (lang === 'en') return i >= 0 ? ANSWERS_EN[i].a : 'Good question. I don\'t have a verified answer about that yet 🤔. Try asking your university\'s IRO or check <strong>Been There</strong>, where alumni share their experiences. I can help with visas, TIE, town hall registration, insurance, transport, banking or SIM cards.';
       const hit = ANSWERS[i];
-      return hit ? hit.a : 'Buena pregunta. Aún no tengo una respuesta verificada sobre eso 🤔. Te recomiendo consultarlo con la ORI de tu universidad o en <strong>Been There</strong>, donde exalumnos comparten su experiencia. Puedo ayudarte con visa, TIE, padrón, seguro, transporte, banco o SIM.';
+      return hit ? hit.a : 'Buena pregunta. Aún no tengo una respuesta verificada sobre eso 🤔. Te recomiendo consultarlo con la ORI de tu universidad o en la <strong>Comunidad</strong>, donde exalumnos comparten su experiencia. Puedo ayudarte con visa, TIE, padrón, seguro, transporte, banco o SIM.';
     },
     // Respuesta de la IA (Gemini vía Cloudflare Worker) en texto simple → HTML seguro
     format(text) {
       const lines = esc(text)
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener" class="underline font-semibold">$1</a>')
+        .replace(/(^|[^*])\*(?!\s)([^*\n]+?)\*/g, '$1<em>$2</em>')
+        // Enlaces con formato [texto](https://...) y direcciones sueltas
+        .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" class="underline font-semibold">$1</a>')
+        .replace(/(?<!["\w>])(https?:\/\/[^\s<)"]+)/g, '<a href="$1" target="_blank" rel="noopener" class="underline font-semibold">$1</a>')
         .split('\n');
       let html = '', list = false;
       lines.forEach(l => {
@@ -3288,6 +3398,7 @@
     async ask(q) {
       q = q.trim(); if (!q || this.busy) return;
       Analytics.event('ask_ia_question', { question_length: q.length }); // nunca enviamos el texto
+      const lang = this.detectLang(q); // responde en el idioma de la pregunta
       this.busy = true;
       this.add('me', esc(q));
       this.history.push({ role: 'me', text: q });
@@ -3297,7 +3408,9 @@
       const askAI = async () => {
         const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 20000);
         const res = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: this.history.slice(-10) }), signal: ctrl.signal });
+          body: JSON.stringify({ messages: this.history.slice(-10).map((m, k, all) =>
+            // A la última pregunta le añadimos en qué idioma queremos la respuesta
+            k === all.length - 1 && m.role === 'me' ? { ...m, text: m.text + (lang === 'en' ? '\n\n(Reply in English.)' : '\n\n(Responde en español. Si te presentas, di que eres el Asistente NEXA.)') } : m) }), signal: ctrl.signal });
         clearTimeout(timer);
         const data = await res.json();
         if (!res.ok || !data.text) throw new Error(data.detail || data.error || res.status);
@@ -3314,11 +3427,11 @@
         this.history.push({ role: 'bot', text });
         html = this.format(text);
       } catch (err) {
-        console.warn('Ask IA no respondió:', err);
+        console.warn('Asistente IA no respondió:', err);
         // Sin IA: usamos una respuesta guardada si la hay; si no, avisamos que reintente
         const i = ANSWERS.findIndex(x => x.k.some(k => new RegExp(`\\b${k}`).test(normalize(q))));
-        html = i >= 0 ? this.reply(q)
-          : (Translator.lang === 'en'
+        html = i >= 0 ? this.reply(q, lang)
+          : (lang === 'en'
             ? '⚠️ The AI is very busy right now. Please ask me again in a few seconds.'
             : '⚠️ La IA está muy ocupada en este momento. Vuelve a preguntarme en unos segundos.');
       }
@@ -3330,7 +3443,7 @@
   $$('.chat-chip').forEach(c => c.addEventListener('click', () => Ask.ask(c.textContent)));
 
   /* ---------------------------------------------------------------
-     6b. Student Map (Leaflet + OpenStreetMap)
+     6b. Mapa (Leaflet + OpenStreetMap)
   --------------------------------------------------------------- */
   const MAP_CATS = {
     salud: 'Centros de salud / Farmacias',
@@ -3394,7 +3507,7 @@
       tip: 'Para el empadronamiento: pide cita en madrid.es o llamando al 010.', lat: 40.4190, lng: -3.6930 }
   ];
 
-  // Student Map con Google Maps insertado (sin clave): el mapa muestra el lugar elegido
+  // Mapa con Google Maps insertado (sin clave): el mapa muestra el lugar elegido
   // o, si no hay ninguno, una búsqueda de la categoría
   const MAP_SEARCH = { all: 'Puerta del Sol, Madrid', salud: 'hospitales y farmacias en Madrid', uni: 'universidades en Madrid',
     transporte: 'intercambiadores de transporte en Madrid', ocio: 'mercados y parques en Madrid', tramites: 'oficina de extranjería Madrid' };
@@ -3484,7 +3597,7 @@
   });
 
   /* ---------------------------------------------------------------
-     6c. Been There (foro)
+     6c. Comunidad (foro)
   --------------------------------------------------------------- */
   const FORUM_CATS = {
     recom: { label: 'Recomendaciones', short: 'Recomendaciones', tag: 'Recomendación', icon: 'sparkles' },
@@ -3512,8 +3625,8 @@
       body: 'El Abono Joven de 10€ al mes es la maravilla más grande de Madrid. No solo te sirve para metro y autobús urbano; también puedes tomar los trenes de Cercanías para irte a pasar el día a Alcalá de Henares, San Lorenzo de El Escorial o Aranjuez sin pagar ni un céntimo extra.' },
     { id: 'diego', author: 'Diego Valenzuela', country: 'Chile', from: 'PUC Chile', to: 'ESIC Madrid', cat: 'recom', likes: 47, at: daysAgo(12),
       body: 'Para estudiar con calma: la biblioteca María Zambrano en Moncloa abre en época de exámenes 24 horas y tiene un café excelente. Además, guarda tu carnet universitario: el Museo del Prado y el Centro de Arte Reina Sofía son 100% gratuitos para estudiantes.' },
-    // Publicaciones del muro de Inicio: video (portada que lleva a TikTok / Instagram / X) o ubicación en el Student Map
-    // Recomendaciones: video (portada que lleva a TikTok / Instagram) + lugar en el Student Map
+    // Publicaciones del muro de Inicio: video (portada que lleva a TikTok / Instagram / X) o ubicación en el Mapa
+    // Recomendaciones: video (portada que lleva a TikTok / Instagram) + lugar en el Mapa
     { id: 'carolina', author: 'Carolina Paredes', country: 'Perú', from: 'PUCP', to: 'UCM', cat: 'recom', likes: 136, at: daysAgo(1),
       body: 'Mi lugar favorito para comer rico y barato: el Mercado de San Ildefonso. Tiene puestos de todo el mundo y una terraza arriba. Hice un video con lo que pedí 👉',
       media: { platform: 'tiktok', url: 'https://www.tiktok.com/search?q=mercado%20san%20ildefonso%20madrid', cover: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=70', title: 'Comer barato en Malasaña' },
@@ -3690,7 +3803,7 @@
       return [pr.ig && `<a href="https://www.instagram.com/${handle(pr.ig)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold rounded-full bg-[#A4467F] text-white px-3.5 py-2"><i data-lucide="instagram" class="!w-4 !h-4"></i>@${handle(pr.ig)}</a>`,
         pr.tt && `<a href="https://www.tiktok.com/@${handle(pr.tt)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold rounded-full bg-nexa-ink text-white px-3.5 py-2"><i data-lucide="music-2" class="!w-4 !h-4"></i>@${handle(pr.tt)}</a>`].filter(Boolean).join('');
     },
-    // Etapa actual: la primera de My Setup que aún tiene tareas pendientes
+    // Etapa actual: la primera de Mis trámites que aún tiene tareas pendientes
     paintStage(el) {
       const all = Setup.all();
       const k = STAGE_ORDER.slice(0, 3).find(s => all.some(t => t.stage === s && !Store.data.done[t.id]));
@@ -3751,7 +3864,7 @@
           <span class="absolute inset-0 flex items-center justify-center"><span class="w-14 h-14 rounded-full bg-white/90 text-nexa-ink flex items-center justify-center shadow-xl group-hover:scale-110 transition"><i data-lucide="play" class="!w-6 !h-6 ml-0.5 fill-current"></i></span></span>
           <span class="absolute left-3 right-3 bottom-3 text-white text-sm font-extrabold leading-tight">${esc(m.title || 'Video')}</span>
         </a>` : '';
-      // Enlace al lugar: abre el Student Map en ese punto
+      // Enlace al lugar: abre el Mapa en ese punto
       const place = p.place ? `
         <button class="feed-place mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-nexa-green px-3.5 py-2 text-sm font-bold text-left transition" data-place="${esc(p.place.id)}" data-cat="${esc(p.place.cat)}">
           <i data-lucide="map-pin" class="!w-4 !h-4 shrink-0"></i><span>${esc(p.place.name)}</span><span class="font-semibold text-nexa-ink/70">· Ver en el mapa</span>
@@ -4135,8 +4248,8 @@
      cookies analíticas. Antes de eso no se descarga nada de Google.
      Eventos personalizados (árbol de KPIs):
        sign_up / login          → Adquisición y activación
-       task_complete            → Progreso en My Setup (North Star)
-       stage_complete           → Progreso en My Setup (North Star)
+       task_complete            → Progreso en Mis trámites (North Star)
+       stage_complete           → Progreso en Mis trámites (North Star)
        ask_ia_question / sos_open → Uso del soporte
        contact_form_submit      → Conversión (contacto / universidades)
        post_create              → Comunidad
@@ -4314,7 +4427,7 @@
       $('#coordKpis').innerHTML =
         kpi('users', 'Estudiantes de intercambio', rows.length, 'bg-nexa-mist text-nexa-ink') +
         kpi('triangle-alert', 'En riesgo antes de viajar', risk.length, 'bg-red-50 text-nexa-sos') +
-        kpi('trending-up', 'Avance medio en My Setup', avg + '%', 'bg-nexa-orangeSoft text-nexa-orangeDark') +
+        kpi('trending-up', 'Avance medio en Mis trámites', avg + '%', 'bg-nexa-orangeSoft text-nexa-orangeDark') +
         kpi('plane-takeoff', 'Viajan en los próximos 30 días', soon.length, 'bg-sky-100 text-nexa-blue');
 
       const filters = [['all', 'Todos', rows.length], ['riesgo', 'En riesgo', risk.length],
@@ -4462,7 +4575,7 @@
       this.render();
       window.scrollTo(0, 0);
     },
-    // Tarjeta "Tu universidad" que ve el estudiante en My Setup (ID 7)
+    // Tarjeta "Tu universidad" que ve el estudiante en Mis trámites (ID 7)
     renderUniCard() {
       const u = Store.data.uni, el = $('#uniCard');
       if (!el) return;
@@ -4494,7 +4607,7 @@
     Store.data.uni.email = e.target.email.value.trim();
     Store.data.uni.phone = e.target.phone.value.trim();
     Store.save(); Coord.render();
-    toast('Contacto guardado. Tus estudiantes ya lo ven en My Setup.');
+    toast('Contacto guardado. Tus estudiantes ya lo ven en Mis trámites.');
   });
   $('#uniAddToggle').addEventListener('click', () => { $('#uniLinkForm').classList.remove('hidden'); $('#uniAddToggle').classList.add('hidden'); $('#uniLinkForm').linkTitle.focus(); });
   $('#uniAddCancel').addEventListener('click', () => { $('#uniLinkForm').reset(); $('#uniLinkForm').classList.add('hidden'); $('#uniAddToggle').classList.remove('hidden'); });
@@ -4509,7 +4622,7 @@
     f.reset(); err.classList.add('hidden');
     f.classList.add('hidden'); $('#uniAddToggle').classList.remove('hidden');
     Coord.render();
-    toast('Enlace añadido. Ya aparece en el My Setup de tus estudiantes.');
+    toast('Enlace añadido. Ya aparece en Mis trámites de tus estudiantes.');
   });
   $('#uniLinks').addEventListener('click', e => {
     const b = e.target.closest('.uni-del'); if (!b) return;
@@ -4609,7 +4722,7 @@
     [`Información orientativa. Los requisitos pueden variar por consulado: confírmalos siempre en el Consulado de España de tu país y en la web de Extranjería.`,
       `Guidance only. Requirements may vary by consulate: always confirm them with the Spanish Consulate in your country and on the Immigration Office website.`],
     [`¿Quieres acceder a todas las funciones y guardar tu progreso?`, `Want to access every feature and save your progress?`],
-    [`Crea tu cuenta gratuita o inicia sesión para desbloquear tu My Setup personalizado, el Student Map interactivo y el foro de experiencias.`,
+    [`Crea tu cuenta gratuita o inicia sesión para desbloquear tu lista de trámites personalizada, el Mapa interactivo y el foro de experiencias.`,
       `Create your free account or log in to unlock your personalized My Setup, the interactive Student Map and the experiences forum.`],
 
     /* Resultado de visa */
@@ -4619,7 +4732,7 @@
       `If you stay more than 3 months, apply for the EU Citizen Registration Certificate (by appointment at the Immigration Office/Police).`],
     [`Tarjeta Sanitaria Europea (TSE) o seguro médico privado.`, `European Health Insurance Card (EHIC) or private health insurance.`],
     [`Carta de admisión o acuerdo de movilidad (Erasmus / Learning Agreement).`, `Admission letter or mobility agreement (Erasmus / Learning Agreement).`],
-    [`Crea tu cuenta para seguir estos pasos en My Setup`, `Create your account to follow these steps in My Setup`],
+    [`Crea tu cuenta para seguir estos pasos en Mis trámites`, `Create your account to follow these steps in My Setup`],
     [`Normalmente no necesitas visado (estancia de hasta 90 días)`, `You usually don't need a visa (stay of up to 90 days)`],
     [`Puede que necesites un visado Schengen (tipo C)`, `You may need a Schengen visa (type C)`],
     [`Pasaporte vigente al menos 3 meses después de tu salida.`, `Passport valid for at least 3 months after you leave.`],
@@ -4683,7 +4796,7 @@
     [`2. Cuenta de usuario.`, `2. User account.`],
     [`Eres responsable de la veracidad de los datos que introduces y de la confidencialidad de tu contraseña.`, `You're responsible for the accuracy of the details you enter and for keeping your password private.`],
     [`3. Contenido de la comunidad.`, `3. Community content.`],
-    [`Las publicaciones en Been There reflejan experiencias personales. Mantén un trato respetuoso; NEXA puede retirar contenido inapropiado.`,
+    [`Las publicaciones en la Comunidad reflejan experiencias personales. Mantén un trato respetuoso; NEXA puede retirar contenido inapropiado.`,
       `Posts on Been There reflect personal experiences. Be respectful; NEXA may remove inappropriate content.`],
     [`4. Privacidad.`, `4. Privacy.`],
     [`En esta versión de demostración los datos se guardan únicamente en tu navegador (localStorage) y no se envían a ningún servidor.`,
@@ -4718,14 +4831,14 @@
       `We use technical cookies that NEXA needs to work and, only if you accept, analytics cookies (Google Analytics) to learn which features are most useful. You can change your choice at any time.`],
     [`Google Analytics 4: estadísticas sin tu nombre ni tu correo para saber qué funciones usan más los estudiantes. Desactivadas hasta que las aceptes.`,
       `Google Analytics 4: statistics without your name or email to learn which features students use most. Off until you accept them.`],
-    [`Tu sesión, tu idioma, tu progreso en My Setup y tu elección de cookies. Se guardan solo en tu navegador.`,
+    [`Tu sesión, tu idioma, tu progreso en Mis trámites y tu elección de cookies. Se guardan solo en tu navegador.`,
       `Your session, language, My Setup progress and cookie choice. Stored only in your browser.`],
     [`Tu privacidad importa`, `Your privacy matters`],
     [`Usamos cookies necesarias para que NEXA funcione y, si nos dejas, otras para recordar tus preferencias y mejorar la plataforma. Puedes cambiar tu elección cuando quieras.`,
       `We use necessary cookies to make NEXA work and, if you allow it, others to remember your preferences and improve the platform. You can change your choice at any time.`],
     [`Rechazar`, `Reject`], [`Aceptar todas`, `Accept all`], [`Configurar cookies`, `Cookie settings`], [`PRIVACIDAD`, `PRIVACY`],
     [`Elige qué cookies aceptas. Las necesarias no se pueden desactivar porque sin ellas NEXA no funciona.`, `Choose which cookies you accept. Necessary ones can't be turned off because NEXA doesn't work without them.`],
-    [`Necesarias`, `Necessary`], [`Inicio de sesión, tu progreso en My Setup y la seguridad de la plataforma.`, `Login, your My Setup progress and platform security.`],
+    [`Necesarias`, `Necessary`], [`Inicio de sesión, tu progreso en Mis trámites y la seguridad de la plataforma.`, `Login, your My Setup progress and platform security.`],
     [`Siempre activas`, `Always on`], [`Preferencias`, `Preferences`], [`Recordar tu idioma y cómo te gusta ver la plataforma.`, `Remember your language and how you like to see the platform.`],
     [`Analíticas`, `Analytics`], [`Estadísticas anónimas para saber qué funciones usan más los estudiantes.`, `Anonymous statistics about which features students use most.`],
     [`Marketing`, `Marketing`], [`Mostrarte eventos y ofertas para estudiantes de nuestros socios.`, `Show you student events and offers from our partners.`],
@@ -4735,11 +4848,11 @@
     /* Panel del estudiante: barra, menú, notificaciones */
     [`Menú privado`, `Private menu`], [`Menú del panel`, `Dashboard menu`], [`Panel`, `Dashboard`], [`Notificaciones`, `Notifications`], [`salir`, `log out`],
     [`Ask (IA)`, `Ask (AI)`], [`Transporte`, `Transport`], [`Ajustes`, `Settings`], [`Cerrar sesión`, `Log out`], [`Cerrar`, `Close`],
-    [`Tu siguiente paso`, `Your next step`], [`Nueva experiencia en Been There`, `New experience on Been There`], [`Trámites cerca de ti`, `Offices near you`],
-    [`Consulta Extranjería y Línea Madrid en el Student Map`, `Find the Immigration Office and Línea Madrid on the Student Map`],
+    [`Tu siguiente paso`, `Your next step`], [`Nueva experiencia en la Comunidad`, `New experience on Been There`], [`Trámites cerca de ti`, `Offices near you`],
+    [`Consulta Extranjería y Línea Madrid en el Mapa`, `Find the Immigration Office and Línea Madrid on the Student Map`],
     [`Mensaje de tu coordinación`, `Message from your coordinator`], [`Sesión cerrada.`, `Logged out.`],
 
-    /* My Setup */
+    /* Mis trámites */
     [`Hola,`, `Hi,`], [`estudiante`, `student`], [`Progreso global`, `Overall progress`], [`Ver siguiente tarea pendiente`, `See next pending task`],
     [`Añadir mi propia tarea`, `Add my own task`], [`Filtro por etapa`, `Filter by stage`], [`Filtrar por etapa`, `Filter by stage`], [`Anterior`, `Previous`],
     [`Siguiente`, `Next`], [`Siguiente:`, `Next:`], [`Ver todas`, `See all`], [`Mostrando: TODAS LAS ETAPAS`, `Showing: ALL STAGES`], [`Progreso de etapa:`, `Stage progress:`],
@@ -4748,7 +4861,7 @@
     [`¡Setup completo!`, `Setup complete!`], [`Ya estás instaladx en Madrid.`, `You're all settled in Madrid.`], [`No hay tareas en esta etapa.`, `There are no tasks in this stage.`],
     [`¿Por qué lo necesito?`, `Why do I need it?`], [`¿Qué documentos ocupo?`, `Which documents do I need?`], [`¿Cómo y dónde se tramita?`, `How and where do I do it?`],
     [`Información práctica & consejos`, `Practical info and tips`], [`¿Qué es? / Opciones principales`, `What is it? / Main options`], [`¿Qué necesitas saber?`, `What you need to know`],
-    [`¿Dónde lo encuentro?`, `Where do I find it?`], [`Ver en Student Map`, `See on Student Map`], [`Tips y consejos`, `Tips and advice`], [`Eliminar tarea`, `Delete task`],
+    [`¿Dónde lo encuentro?`, `Where do I find it?`], [`Ver en el Mapa`, `See on Student Map`], [`Tips y consejos`, `Tips and advice`], [`Eliminar tarea`, `Delete task`],
     [`Tu universidad`, `Your university`], [`TU UNIVERSIDAD`, `YOUR UNIVERSITY`], [`Documentos y enlaces oficiales`, `Official documents and links`],
     [`NEXA te acompaña junto con tu universidad, no la sustituye.`, `NEXA supports you alongside your university, it doesn't replace it.`],
     [`Tarea añadida a tu Setup.`, `Task added to your Setup.`], [`Tarea eliminada.`, `Task deleted.`],
@@ -5014,7 +5127,7 @@
     [`El Abono Joven de 10€ al mes es la maravilla más grande de Madrid. No solo te sirve para metro y autobús urbano; también puedes tomar los trenes de Cercanías para irte a pasar el día a Alcalá de Henares, San Lorenzo de El Escorial o Aranjuez sin pagar ni un céntimo extra.`, `The €20-a-month Youth Pass is the best thing in Madrid. It's not just for the metro and city buses; you can also take Cercanías trains for day trips to Alcalá de Henares, San Lorenzo de El Escorial or Aranjuez without paying a cent more.`],
     [`Para estudiar con calma: la biblioteca María Zambrano en Moncloa abre en época de exámenes 24 horas y tiene un café excelente. Además, guarda tu carnet universitario: el Museo del Prado y el Centro de Arte Reina Sofía son 100% gratuitos para estudiantes.`, `To study in peace: the María Zambrano library in Moncloa opens 24 hours during exams and has excellent coffee. Also, keep your student card handy: the Prado Museum and the Reina Sofía Art Centre are 100% free for students.`],
 
-    /* My Setup: detalle visual de las tareas */
+    /* Mis trámites: detalle visual de las tareas */
     [`Checklist`, `Checklist`], [`Cuándo`, `When`], [`Dónde`, `Where`], [`Respuesta`, `Answer`], [`Costo`, `Cost`], [`Tus documentos`, `Your documents`],
     [`Toca cada documento cuando ya lo tengas.`, `Tap each document once you have it.`], [`Paso a paso`, `Step by step`], [`Toca un paso para marcar hasta dónde vas.`, `Tap a step to mark how far you've got.`],
     [`hecho`, `done`], [`Tus opciones`, `Your options`], [`Tu checklist`, `Your checklist`], [`Toca lo que ya hiciste.`, `Tap what you've already done.`],
@@ -5121,6 +5234,16 @@
     [`¿Dónde la consigo?`, `Where do I get it?`],
     [`Estas apps y servicios pertenecen a organismos públicos (Consorcio Regional de Transportes de Madrid, Metro de Madrid, EMT y Renfe) y a Google. NEXA no está afiliado a ellos; solo te dirige a sus webs oficiales. Precios y horarios pueden cambiar: confírmalos siempre en la fuente oficial.`, `These apps and services belong to public bodies (Madrid Regional Transport Consortium, Madrid Metro, EMT and Renfe) and to Google. NEXA isn't affiliated with them; it just points you to their official websites. Prices and timetables may change: always confirm with the official source.`],
     [`Logo de Metro de Madrid`, `Madrid Metro logo`], [`Logo de Cercanías Renfe`, `Renfe Cercanías logo`], [`Logo de Google Maps`, `Google Maps logo`],
+    [`Así funciona NEXA`, `How NEXA works`], [`Cerrar tutorial`, `Close tutorial`], [`1. Mis trámites`, `1. My Setup`], [`2. Mapa`, `2. Student Map`], [`3. Asistente IA`, `3. Ask AI`], [`4. Alojamiento y Comunidad`, `4. Housing and Community`],
+    [`Tu lista de pasos para instalarte en Madrid: visado, TIE, empadronamiento, abono… Marca cada tarea al terminarla y verás cuánto te falta.`, `Your step-by-step list to settle in Madrid: visa, TIE, town hall registration, travel pass… Tick each task when you finish it and see how much is left.`],
+    [`Encuentra la oficina de Extranjería, centros de salud, transporte y otros lugares útiles cerca de ti.`, `Find the Immigration Office, health centers, transport and other useful places near you.`],
+    [`Pregúntale cualquier duda sobre trámites en Madrid y te responde al momento. Recuerda: no escribas datos personales.`, `Ask any question about paperwork in Madrid and get an instant answer. Remember: don't type personal data.`],
+    [`Compara dónde vivir según tu zona y tu presupuesto, y lee lo que cuentan estudiantes que ya pasaron por esto. ¿Una urgencia? Usa el botón SOS.`, `Compare where to live by area and budget, and read what students who've been there say. An emergency? Use the SOS button.`],
+    [`Saltar`, `Skip`], [`Siguiente`, `Next`], [`¡Empezar!`, `Let's go!`], [`Ver tutorial`, `View tutorial`],
+    [`La primera vez que entres te enseñamos NEXA en 4 pasos.`, `The first time you log in, we'll show you NEXA in 4 steps.`],
+    [`1. Ubicación`, `1. Location`], [`2. Presupuesto al mes`, `2. Monthly budget`], [`Sin límite`, `No limit`], [`Fuera de tu presupuesto`, `Over your budget`],
+    [`Ninguna opción de este tipo entra en tu presupuesto en esta zona. Prueba otra zona o sube tu presupuesto.`, `No option of this type fits your budget in this area. Try another area or raise your budget.`],
+    [`Elige tu zona y tu presupuesto: te mostramos qué opciones encajan contigo.`, `Choose your area and budget: we'll show you the options that fit.`],
     [`Alojamiento`, `Housing`], [`¿Aún buscando dónde vivir?`, `Still looking for a place to live?`], [`Elige tu zona y compara las tres opciones más comunes para estudiantes.`, `Pick your area and compare the three most common options for students.`],
     [`Ubicación`, `Location`], [`Lo tienes todo a pie, pero es la zona más cara.`, `Everything is within walking distance, but it's the most expensive area.`],
     [`Tranquilo y cerca de campus como ESIC. Te mueves en bus interurbano o Metro Ligero.`, `Quiet and close to campuses like ESIC. You get around by intercity bus or Metro Ligero.`],
@@ -5150,13 +5273,13 @@
     [`Habitación con baño propio`, `Room with en-suite bathroom`], [`Cama doble`, `Double bed`],
     [`Comunidad`, `Community`], [`Mi perfil`, `My profile`], [`Cambiar portada`, `Change cover`], [`Portada`, `Cover`], [`Comparte recomendaciones, encuentra roomie y aprende de quienes ya vivieron Madrid.`, `Share recommendations, find a roommate and learn from people who already lived in Madrid.`],
     [`Tu tarjeta, el metro, los buses y las apps que usarás cada día, explicados en corto.`, `Your card, the metro, buses and the apps you'll use every day, explained in short.`],
-    [`MY SETUP - Tu llegada, paso a paso.`, `MY SETUP - Your arrival, step by step.`], [`Ask IA`, `Ask AI`], [`Ask NEXA`, `Ask NEXA`],[`Asistente de trámites en Madrid · respuestas orientativas`, `Madrid paperwork assistant · guidance only`],
+    [`MIS TRÁMITES - Tu llegada, paso a paso.`, `MY SETUP - Your arrival, step by step.`], [`Asistente IA`, `Ask AI`], [`Mis trámites`, `My Setup`], [`Mapa`, `Student Map`], [`Asistente NEXA`, `Ask NEXA`],[`Asistente de trámites en Madrid · respuestas orientativas`, `Madrid paperwork assistant · guidance only`],
     [`¿Cómo pido la TIE?`, `How do I get my TIE?`], [`¿Dónde me empadrono?`, `Where do I register my address?`], [`¿Qué seguro necesito?`, `What insurance do I need?`],
     [`Abono de transporte`, `Transport pass`], [`Abrir cuenta bancaria`, `Open a bank account`], [`Escribe tu pregunta`, `Type your question`],
     [`Pregunta sobre visa, TIE, padrón, seguro...`, `Ask about visas, TIE, registration, insurance...`], [`Enviar`, `Send`],
 
-    /* Student Map */
-    [`Geolocalización oficial`, `Official geolocation`], [`STUDENT MAP - Tu ciudad, más clara.`, `STUDENT MAP - Your city, made clear.`],
+    /* Mapa */
+    [`Geolocalización oficial`, `Official geolocation`], [`MAPA - Tu ciudad, más clara.`, `STUDENT MAP - Your city, made clear.`],
     [`Con Google Maps: toca un lugar de la lista para verlo en el mapa y saber cómo llegar.`, `With Google Maps: tap a place on the list to see it on the map and get directions.`],
     [`Explora Madrid`, `Explore Madrid`], [`Buscar lugares`, `Search places`], [`Busca cualquier lugar de Madrid...`, `Search any place in Madrid...`],
     [`Filtrar lugares`, `Filter places`], [`Todos`, `All`], [`Centros de salud / Farmacias`, `Health centers / Pharmacies`], [`Universidades`, `Universities`],
@@ -5188,14 +5311,14 @@
     [`Aquí se hace la toma de huellas. Pide la cita en la sede electrónica en cuanto te empadrones.`, `This is where fingerprinting happens. Book your appointment online as soon as you've registered your address.`],
     [`Para el empadronamiento: pide cita en madrid.es o llamando al 010.`, `For town hall registration: book at madrid.es or call 010.`],
 
-    /* Been There */
-    [`Comunidad verificada`, `Verified community`], [`BEEN THERE - Alguien ya pasó por esto.`, `BEEN THERE - Someone's already been through this.`],
+    /* Comunidad */
+    [`Comunidad verificada`, `Verified community`], [`COMUNIDAD - Alguien ya pasó por esto.`, `BEEN THERE - Someone's already been through this.`],
     [`Consejos y experiencias reales de otros estudiantes sobre alojamiento, visados y vida en la ciudad.`, `Real tips and experiences from other students about housing, visas and life in the city.`],
     [`Compartir mi experiencia`, `Share my experience`], [`Filtrar por tema`, `Filter by topic`], [`Todos los temas`, `All topics`], [`Alojamiento`, `Housing`],
     [`Visas y Trámites`, `Visas and paperwork`], [`Transporte y Abono`, `Transport and pass`], [`Vida en Madrid`, `Life in Madrid`], [`Visas & Trámites`, `Visas & paperwork`],
     [`Transporte & Abono`, `Transport & pass`], [`Actualizado hoy`, `Updated today`], [`Tema`, `Topic`], [`Universidad de origen`, `Home university`], [`Tu experiencia`, `Your experience`],
     [`Publicar experiencia`, `Post experience`], [`Ej. Tec de Monterrey`, `E.g. Tec de Monterrey`], [`Cuéntanos qué te funcionó y qué evitarías...`, `Tell us what worked for you and what you'd avoid...`],
-    [`¡Gracias! Tu experiencia ya está en Been There.`, `Thanks! Your experience is now on Been There.`],
+    [`¡Gracias! Tu experiencia ya está en la Comunidad.`, `Thanks! Your experience is now on Been There.`],
     [`Aún no hay experiencias en este tema. ¡Sé la primera persona en compartir!`, `No experiences on this topic yet. Be the first to share!`],
     [`"¡Cuidado con los pagos por adelantado! No transfieras fianza a propietarios sin contrato firmado con DNI/NIE verificado. Yo reservé los primeros 7 días en un hostel cerca de Gran Vía y visité 4 pisos en persona. Elegí Chamberí y estoy a 15 min en metro de todo."`,
       `"Watch out for upfront payments! Don't send a deposit to landlords without a signed contract and a verified DNI/NIE. I booked my first 7 days in a hostel near Gran Vía and visited 4 flats in person. I chose Chamberí and I'm 15 minutes by metro from everything."`],
@@ -5208,7 +5331,7 @@
 
     /* Ajustes y perfil */
     [`AJUSTES`, `SETTINGS`], [`Tu perfil`, `Your profile`], [`¿Cómo te llamamos?`, `What should we call you?`], [`Ej. Fer`, `E.g. Fer`],
-    [`Universidad de intercambio`, `Exchange university`], [`Destino`, `Destination`], [`Guardar cambios`, `Save changes`], [`Progreso de My Setup`, `My Setup progress`],
+    [`Universidad de intercambio`, `Exchange university`], [`Destino`, `Destination`], [`Guardar cambios`, `Save changes`], [`Progreso de Mis trámites`, `My Setup progress`],
     [`Desmarca todas las tareas y empieza de cero. Tus tareas propias se conservan.`, `Uncheck every task and start over. Your own tasks are kept.`],
     [`Reiniciar mi progreso`, `Reset my progress`], [`¿Seguro? Toca otra vez para confirmar`, `Sure? Tap again to confirm`], [`Perfil actualizado.`, `Profile updated.`],
     [`Progreso reiniciado.`, `Progress reset.`],
@@ -5222,13 +5345,13 @@
     [`Perfiles ficticios de ejemplo`, `Sample fictional profiles`], [`Descargar Excel`, `Download Excel`], [`Buscar alumno`, `Search student`],
     [`Buscar alumno, país o universidad...`, `Search student, country or university...`], [`Filtrar estudiantes`, `Filter students`], [`Estudiante`, `Student`],
     [`% Avance`, `% Progress`], [`Trámites pendientes`, `Pending paperwork`], [`Contacto`, `Contact`], [`Viaje:`, `Trip:`],
-    [`Estudiantes de intercambio`, `Exchange students`], [`En riesgo antes de viajar`, `At risk before travel`], [`Avance medio en My Setup`, `Average My Setup progress`],
+    [`Estudiantes de intercambio`, `Exchange students`], [`En riesgo antes de viajar`, `At risk before travel`], [`Avance medio en Mis trámites`, `Average My Setup progress`],
     [`Viajan en los próximos 30 días`, `Traveling in the next 30 days`], [`En riesgo`, `At risk`], [`Seguimiento`, `Follow-up`], [`Al día`, `On track`],
     [`Avance < 50%`, `Progress < 50%`], [`Avisar a todos`, `Notify everyone`], [`Avisar a esta persona`, `Notify this student`], [`Sin trámites pendientes`, `No pending paperwork`],
     [`No hay estudiantes con ese filtro.`, `No students match that filter.`], [`Mensaje`, `Message`],
     [`Visa`, `Visa`], [`Seguro médico`, `Health insurance`], [`Vuelo`, `Flight`], [`Check-in`, `Check-in`], [`Abono transporte`, `Transport pass`],
     [`Empadronamiento`, `Town hall registration`], [`Registro ORI`, `IRO registration`], [`Cuenta bancaria`, `Bank account`],
-    [`Tus estudiantes ven estos datos en su My Setup.`, `Your students see this information in their My Setup.`], [`Email de contacto`, `Contact email`], [`Teléfono`, `Phone`],
+    [`Tus estudiantes ven estos datos en su sección Mis trámites.`, `Your students see this information in their My Setup.`], [`Email de contacto`, `Contact email`], [`Teléfono`, `Phone`],
     [`Guardar contacto`, `Save contact`], [`Enlaces y documentos oficiales`, `Official links and documents`],
     [`Lo que tus estudiantes deben usar de tu universidad: formularios, guías, portales.`, `What your students should use from your university: forms, guides, portals.`],
     [`Añadir enlace o documento oficial`, `Add official link or document`], [`Enlace (URL)`, `Link (URL)`], [`Tipo`, `Type`], [`Documento oficial`, `Official document`],
@@ -5238,8 +5361,8 @@
     [`Empadronamiento – Ayuntamiento de Madrid`, `Town hall registration – Madrid City Council`],
     [`Enviar mensaje`, `Send message`], [`Plantillas rápidas`, `Quick templates`], [`Documentos pendientes`, `Pending documents`], [`Cita de visado`, `Visa appointment`],
     [`Bienvenida`, `Welcome`], [`Escribe un mensaje antes de enviarlo.`, `Write a message before sending it.`], [`Escribe un enlace válido (https://...).`, `Enter a valid link (https://...).`],
-    [`Contacto guardado. Tus estudiantes ya lo ven en My Setup.`, `Contact saved. Your students can now see it in My Setup.`],
-    [`Enlace añadido. Ya aparece en el My Setup de tus estudiantes.`, `Link added. It now shows in your students' My Setup.`],
+    [`Contacto guardado. Tus estudiantes ya lo ven en Mis trámites.`, `Contact saved. Your students can now see it in My Setup.`],
+    [`Enlace añadido. Ya aparece en Mis trámites de tus estudiantes.`, `Link added. It now shows in your students' My Setup.`],
     [`Bienvenidx al panel de coordinación.`, `Welcome to the coordination dashboard.`],
     [`Vista previa: así ve NEXA tu estudiante (cuenta demo de Ana Fer)`, `Preview: this is how your student sees NEXA (Ana Fer's demo account)`],
     [`Volver al panel de coordinador`, `Back to coordinator dashboard`]
@@ -5302,7 +5425,9 @@
     [/^Ir a la imagen (\d+)$/, m => `Go to image ${m[1]}`],
     [/^Estudiantes universitarios — (.+)$/, m => `University students — ${tr(m[1])}`],
     [/^(Ver programa|Ver convenio|Ver detalles): web oficial de (.+) \(se abre en otra pestaña\)$/, m => `${tr(m[1])}: official ${m[2]} website (opens in a new tab)`],
-    [/^desde (.+)$/, m => `from ${m[1]}`]
+    [/^Hasta (\d+) €\/mes$/, m => `Up to €${m[1]}/month`],
+    [/^(\d+) opci(?:ón|ones) en tu presupuesto$/, m => `${m[1]} option${m[1] === '1' ? '' : 's'} within your budget`],
+    [/^desde (.+)$/, m => `from ${m[1]}`],
   ];
   // Devuelve la traducción, o null si el texto no está en el diccionario
   function translateEn(key) {
