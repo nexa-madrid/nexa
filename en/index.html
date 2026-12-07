@@ -11,6 +11,33 @@
   <link rel="alternate" hreflang="en" href="https://nexa-madrid.github.io/nexa/en/" />
   <link rel="alternate" hreflang="x-default" href="https://nexa-madrid.github.io/nexa/" />
 
+  <!-- SEO: search engines, social sharing previews and structured data -->
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#C2410C" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C2410C'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NEXA" />
+  <meta property="og:title" content="NEXA · Platform for international students in Madrid" />
+  <meta property="og:description" content="Paperwork, map, community and support for international students in Madrid, all in one place." />
+  <meta property="og:url" content="https://nexa-madrid.github.io/nexa/en/" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=70" />
+  <meta property="og:image:alt" content="View of Gran Vía in Madrid" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": "https://nexa-madrid.github.io/nexa/#org", "name": "NEXA",
+        "url": "https://nexa-madrid.github.io/nexa/", "email": "nexa.madrid.esic@gmail.com",
+        "description": "Plataforma para estudiantes internacionales en Madrid.", "areaServed": "Madrid, España" },
+      { "@type": "WebSite", "name": "NEXA", "url": "https://nexa-madrid.github.io/nexa/",
+        "inLanguage": ["es", "en"], "publisher": { "@id": "https://nexa-madrid.github.io/nexa/#org" } }
+    ]
+  }
+  </script>
+
   <!-- Estilos de Tailwind ya compilados (antes se generaban en el navegador con el Play CDN).
        Colores NEXA: brand #E65100 · orange #C2410C · orangeDark #9A3412 · orangeSoft #FFE9DC · cream #FDFBF7
        mist #F4F4F6 · ink #1A1A1A · beige #F3EBDD · blue #0072B2 · green #047857 · sos #B91C1C · Fuente: Plus Jakarta Sans -->
@@ -584,6 +611,8 @@
             <li><button class="open-visa hover:text-white">Requisitos de visa</button></li>
             <li><button class="open-register hover:text-white">Crear cuenta</button></li>
             <li><button class="open-auth hover:text-white">Iniciar sesión</button></li>
+            <li><button class="open-ai-info hover:text-white">Cómo usamos la IA</button></li>
+            <li><button class="open-changelog hover:text-white">Historial de cambios</button></li>
           </ul>
         </div>
         <div>
@@ -1307,6 +1336,11 @@
             <p class="text-lg font-extrabold">Conversación</p>
             <span class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> En línea</span>
           </div>
+          <!-- Transparencia: la persona sabe siempre que habla con una IA (Reglamento (UE) 2024/1689, art. 50) -->
+          <div class="flex items-start gap-2 px-6 py-3 bg-nexa-orangeSoft text-xs text-nexa-ink/80 leading-relaxed">
+            <i data-lucide="sparkles" class="!w-4 !h-4 shrink-0 text-nexa-orangeDark"></i>
+            <p><span data-only="es"><strong>Estás hablando con una inteligencia artificial</strong> (Google Gemini). Puede equivocarse: confirma siempre en fuentes oficiales.</span><span data-only="en"><strong>You are talking to an artificial intelligence</strong> (Google Gemini). It can make mistakes: always check official sources.</span> <button type="button" class="open-ai-info underline font-bold text-nexa-orangeDark">Cómo usamos la IA</button></p>
+          </div>
           <div id="chatLog" class="flex-1 overflow-y-auto p-6 sm:p-8 space-y-5 bg-nexa-cream" aria-live="polite"></div>
           <form id="chatForm" class="p-4 sm:p-5 flex gap-3 border-t border-black/5">
             <label for="chatInput" class="sr-only">Escribe tu pregunta</label>
@@ -1739,6 +1773,64 @@
 </div>
 
 <!-- Información legal: aviso legal, privacidad y cookies (ES + EN) -->
+<!-- Cómo usamos la IA (transparencia) -->
+<div id="aiModal" class="modal hidden fixed inset-0 z-[82] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="modal-panel relative bg-nexa-cream w-full max-w-3xl mx-auto my-8 rounded-[2rem] p-7 sm:p-9 shadow-2xl">
+    <button data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    <p class="text-nexa-orangeDark font-extrabold tracking-[0.2em] text-xs">TRANSPARENCIA</p>
+    <h2 id="aiTitle" class="mt-1 text-2xl font-extrabold">Cómo usamos la IA</h2>
+    <div class="mt-5 text-sm text-nexa-ink/80 leading-relaxed">
+      <div data-only="es" class="space-y-3">
+        <p class="text-xs text-nexa-ink/70">Última actualización: 7 de diciembre de 2026</p>
+        <p><strong>1. En el Asistente IA.</strong> Las respuestas del chat las escribe una inteligencia artificial: <strong>Google Gemini</strong> (modelo gemini-2.5-flash), a través de un pequeño servidor nuestro en Cloudflare que guarda la clave de forma segura. En el chat siempre te avisamos de que hablas con una IA, como pide el <strong>artículo 50 del Reglamento Europeo de Inteligencia Artificial</strong> (Reglamento (UE) 2024/1689).</p>
+        <p><strong>2. Sus límites.</strong> La IA puede equivocarse o no estar al día. Sus respuestas son <strong>orientativas</strong>: no son asesoramiento legal y conviene confirmarlas en webs oficiales, con tu consulado o con la oficina internacional de tu universidad. Ante una emergencia, llama al <strong>112</strong>. Si la IA no responde, te mostramos respuestas escritas y revisadas por el equipo de NEXA.</p>
+        <p><strong>3. Tus datos.</strong> Para responder solo enviamos el texto de tus últimos mensajes; no enviamos tu nombre ni tu correo. NEXA no guarda tus conversaciones. Te pedimos que no escribas datos sensibles como tu pasaporte, tu NIE o datos de salud.</p>
+        <p><strong>4. Al crear NEXA.</strong> Usamos herramientas de IA generativa (Claude, de Anthropic) como apoyo para programar, traducir al inglés y revisar la accesibilidad y los textos. Las decisiones de diseño, los contenidos y la revisión final de cada cambio son del equipo de NEXA. Las fotos son de Unsplash: no son imágenes generadas con IA.</p>
+        <p><strong>5. Lo que no hacemos.</strong> No usamos la IA para tomar decisiones sobre ti, para hacer perfiles de las personas usuarias ni para crear imágenes que parezcan reales.</p>
+      </div>
+      <div data-only="en" class="space-y-3">
+        <p class="text-xs text-nexa-ink/70">Last updated: 7 December 2026</p>
+        <p><strong>1. In the AI assistant.</strong> Chat answers are written by an artificial intelligence: <strong>Google Gemini</strong> (gemini-2.5-flash model), through a small server of ours on Cloudflare that keeps the key safe. The chat always tells you that you are talking to an AI, as required by <strong>Article 50 of the EU Artificial Intelligence Act</strong> (Regulation (EU) 2024/1689).</p>
+        <p><strong>2. Its limits.</strong> The AI can make mistakes or be out of date. Its answers are <strong>for guidance only</strong>: they are not legal advice, so confirm them on official websites, with your consulate or with your university's international office. In an emergency, call <strong>112</strong>. If the AI doesn't answer, we show you answers written and reviewed by the NEXA team.</p>
+        <p><strong>3. Your data.</strong> To answer, we only send the text of your latest messages; we never send your name or email. NEXA doesn't store your conversations. Please don't type sensitive data such as your passport, NIE or health information.</p>
+        <p><strong>4. Building NEXA.</strong> We used generative AI tools (Claude, by Anthropic) to help with coding, translating into English and reviewing accessibility and texts. Design decisions, content and the final review of every change were made by the NEXA team. Photos come from Unsplash: they are not AI-generated.</p>
+        <p><strong>5. What we don't do.</strong> We don't use AI to make decisions about you, to profile users or to create realistic-looking images.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Historial de cambios (changelog) -->
+<div id="changelogModal" class="modal hidden fixed inset-0 z-[82] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="changelogTitle">
+  <div class="modal-panel relative bg-nexa-cream w-full max-w-3xl mx-auto my-8 rounded-[2rem] p-7 sm:p-9 shadow-2xl">
+    <button data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    <p class="text-nexa-orangeDark font-extrabold tracking-[0.2em] text-xs">NOVEDADES</p>
+    <h2 id="changelogTitle" class="mt-1 text-2xl font-extrabold">Historial de cambios</h2>
+    <div class="mt-5 text-sm text-nexa-ink/80 leading-relaxed">
+      <ol data-only="es" class="space-y-4">
+        <li class="bg-white rounded-2xl border border-black/5 p-5"><p class="font-extrabold text-nexa-ink">v1.3 · 7 de diciembre de 2026</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1"><li>Secciones con nombres en español: Mis trámites, Mapa, Asistente IA y Comunidad.</li><li>Mini tutorial de 4 pasos la primera vez que entras.</li><li>Alojamiento: filtro por presupuesto mensual.</li><li>El Asistente IA responde en el idioma de tu pregunta y avisa de que es una IA.</li><li>Página 404, mejoras de SEO (vista previa en redes, datos estructurados, sitemap), «Cómo usamos la IA» y este historial.</li></ul></li>
+        <li class="bg-white rounded-2xl border border-black/5 p-5"><p class="font-extrabold text-nexa-ink">v1.2 · 6 de diciembre de 2026</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1"><li>Versión en inglés con su propia dirección (/en/) y enlaces hreflang entre idiomas.</li><li>Web más rápida: estilos ya compilados e iconos al final de la carga (PageSpeed móvil de 77 a 91).</li></ul></li>
+        <li class="bg-white rounded-2xl border border-black/5 p-5"><p class="font-extrabold text-nexa-ink">v1.1 · 5 de diciembre de 2026</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1"><li>Aviso legal, política de privacidad y política de cookies; banner con «Rechazar» igual de visible que «Aceptar».</li><li>Google Analytics 4 solo con tu consentimiento, con eventos propios.</li><li>Formulario de contacto real que llega al correo del equipo.</li><li>Accesibilidad: 0 errores en WAVE (contraste, «Saltar al contenido», menús y formularios).</li></ul></li>
+        <li class="bg-white rounded-2xl border border-black/5 p-5"><p class="font-extrabold text-nexa-ink">v1.0 · Primera versión (Reto 5)</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1"><li>Web pública, cuenta de estudiante, checklist de trámites, mapa, comunidad, asistente, SOS y panel de coordinación.</li></ul></li>
+      </ol>
+      <ol data-only="en" class="space-y-4">
+        <li class="bg-white rounded-2xl border border-black/5 p-5"><p class="font-extrabold text-nexa-ink">v1.3 · 7 December 2026</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1"><li>Spanish section names in the Spanish version.</li><li>4-step mini tutorial the first time you log in.</li><li>Housing: monthly budget filter.</li><li>The AI assistant answers in the language of your question and says it is an AI.</li><li>404 page, SEO improvements (social previews, structured data, sitemap), "How we use AI" and this changelog.</li></ul></li>
+        <li class="bg-white rounded-2xl border border-black/5 p-5"><p class="font-extrabold text-nexa-ink">v1.2 · 6 December 2026</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1"><li>English version with its own address (/en/) and hreflang links between languages.</li><li>Faster site: precompiled styles and icons loaded last (mobile PageSpeed from 77 to 91).</li></ul></li>
+        <li class="bg-white rounded-2xl border border-black/5 p-5"><p class="font-extrabold text-nexa-ink">v1.1 · 5 December 2026</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1"><li>Legal notice, privacy policy and cookie policy; banner where "Reject" is as visible as "Accept".</li><li>Google Analytics 4 only with your consent, with custom events.</li><li>Real contact form that reaches the team's inbox.</li><li>Accessibility: 0 WAVE errors (contrast, "Skip to content", menus and forms).</li></ul></li>
+        <li class="bg-white rounded-2xl border border-black/5 p-5"><p class="font-extrabold text-nexa-ink">v1.0 · First version (Challenge 5)</p>
+          <ul class="mt-2 list-disc pl-5 space-y-1"><li>Public website, student account, paperwork checklist, map, community, assistant, SOS and coordinator dashboard.</li></ul></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
 <div id="legalModal" class="modal hidden fixed inset-0 z-[82] bg-black/50 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
   <div class="modal-panel relative bg-nexa-cream w-full max-w-3xl mx-auto my-8 rounded-[2rem] p-7 sm:p-9 shadow-2xl">
     <button data-close class="absolute top-4 right-4 p-2 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x"></i></button>
@@ -2018,6 +2110,8 @@
       Drawer.close(); Visa.toggle(true);
       $('#visaBanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    if (e.target.closest('.open-ai-info')) { Drawer.close(); openModal('aiModal'); }
+    if (e.target.closest('.open-changelog')) { Drawer.close(); openModal('changelogModal'); }
     const legalBtn = e.target.closest('.open-legal');
     if (legalBtn) { Drawer.close(); showLegal(legalBtn.dataset.legal || 'aviso'); openModal('legalModal'); $('#tab-' + (legalBtn.dataset.legal || 'aviso')).focus(); }
     const legalTab = e.target.closest('[data-legal-tab]');
@@ -5239,6 +5333,7 @@
     [`Encuentra la oficina de Extranjería, centros de salud, transporte y otros lugares útiles cerca de ti.`, `Find the Immigration Office, health centers, transport and other useful places near you.`],
     [`Pregúntale cualquier duda sobre trámites en Madrid y te responde al momento. Recuerda: no escribas datos personales.`, `Ask any question about paperwork in Madrid and get an instant answer. Remember: don't type personal data.`],
     [`Compara dónde vivir según tu zona y tu presupuesto, y lee lo que cuentan estudiantes que ya pasaron por esto. ¿Una urgencia? Usa el botón SOS.`, `Compare where to live by area and budget, and read what students who've been there say. An emergency? Use the SOS button.`],
+    [`Cómo usamos la IA`, `How we use AI`], [`Historial de cambios`, `Changelog`], [`TRANSPARENCIA`, `TRANSPARENCY`], [`NOVEDADES`, `WHAT'S NEW`],
     [`Saltar`, `Skip`], [`Siguiente`, `Next`], [`¡Empezar!`, `Let's go!`], [`Ver tutorial`, `View tutorial`],
     [`La primera vez que entres te enseñamos NEXA en 4 pasos.`, `The first time you log in, we'll show you NEXA in 4 steps.`],
     [`1. Ubicación`, `1. Location`], [`2. Presupuesto al mes`, `2. Monthly budget`], [`Sin límite`, `No limit`], [`Fuera de tu presupuesto`, `Over your budget`],
