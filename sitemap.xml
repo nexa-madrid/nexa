@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NEXA · mapa del sitio: versión en español y en inglés, enlazadas entre sí -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nexa-madrid.github.io/nexa/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nexa-madrid.github.io/nexa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexa-madrid.github.io/nexa/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa-madrid.github.io/nexa/" />
+  </url>
+  <url>
+    <loc>https://nexa-madrid.github.io/nexa/en/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nexa-madrid.github.io/nexa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexa-madrid.github.io/nexa/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa-madrid.github.io/nexa/" />
+  </url>
+</urlset>

@@ -1,0 +1,5 @@
+# NEXA · todo el sitio se puede indexar
+User-agent: *
+Allow: /
+
+Sitemap: https://nexa-madrid.github.io/nexa/sitemap.xml
