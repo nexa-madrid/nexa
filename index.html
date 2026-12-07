@@ -2051,7 +2051,10 @@
       try { const raw = localStorage.getItem(this.key); if (raw) Object.assign(this.data, JSON.parse(raw)); } catch (e) { /* sin almacenamiento */ }
     },
     save() {
-      try { localStorage.setItem(this.key, JSON.stringify(this.data)); } catch (e) { /* sin almacenamiento */ }
+      try { localStorage.setItem(this.key, JSON.stringify(this.data)); }
+      catch (e) { // sin espacio o almacenamiento bloqueado: avisamos una sola vez
+        if (!this.warned) { this.warned = true; setTimeout(() => toast('No se pudo guardar el cambio: tu navegador no tiene espacio libre.'), 600); }
+      }
     }
   };
   Store.load();
@@ -3401,9 +3404,15 @@
     e.preventDefault();
     const f = e.target, u = Store.data.user;
     if (!f.name.value.trim()) return;
+    const oldName = u.name;
     ['name', 'nick', 'university', 'origin', 'country', 'destination'].forEach(k => (u[k] = f[k].value.trim()));
     if (Store.data.users[u.email]) Object.assign(Store.data.users[u.email], u);
-    Store.save(); paintUser(u);
+    // Si cambia el nombre, sus publicaciones y comentarios también lo cambian
+    if (oldName !== u.name) (Store.data.forum || []).forEach(p => {
+      if (p.author === oldName) p.author = u.name;
+      (p.comments || []).forEach(c => { if (c.author === oldName) c.author = u.name; });
+    });
+    Store.save(); paintUser(u); refreshProfile();
     closeModal($('#settingsModal'));
     toast('Perfil actualizado.');
   });
@@ -3949,10 +3958,12 @@
       const comments = p.comments || [];
       const open = this.openComments.has(p.id);
       const m = p.media, pf = m && (PLATFORMS[m.platform] || PLATFORMS.link);
+      // Si la publicación tiene video y fotos, la primera foto se usa como portada del video
+      const ph = p.photos || [], cover = m && (m.cover || ph[0]), extra = m && !m.cover ? ph.slice(1) : ph;
       // Portada vertical del video (como un TikTok / reel) que abre la red social
       const video = m ? `
         <a href="${esc(m.url)}" target="_blank" rel="noopener" class="group block relative w-full sm:w-48 shrink-0 rounded-2xl overflow-hidden aspect-video sm:aspect-[3/4] bg-gradient-to-br from-nexa-orange to-nexa-orangeDark" aria-label="${pf.label}: ${esc(m.title || p.author)}">
-          ${m.cover ? `<img src="${esc(m.cover)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.remove()">` : ''}
+          ${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.remove()">` : ''}
           <span class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20"></span>
           <span class="absolute top-2.5 left-2.5 ${pf.bg} text-white text-[11px] font-bold rounded-full px-2.5 py-1 inline-flex items-center gap-1">${pf.label} <i data-lucide="external-link" class="!w-3 !h-3"></i></span>
           <span class="absolute inset-0 flex items-center justify-center"><span class="w-14 h-14 rounded-full bg-white/90 text-nexa-ink flex items-center justify-center shadow-xl group-hover:scale-110 transition"><i data-lucide="play" class="!w-6 !h-6 ml-0.5 fill-current"></i></span></span>
@@ -3964,10 +3975,9 @@
           <i data-lucide="map-pin" class="!w-4 !h-4 shrink-0"></i><span>${esc(p.place.name)}</span><span class="font-semibold text-nexa-ink/70">· Ver en el mapa</span>
         </button>` : '';
       // Fotos subidas: una grande, o en cuadrícula si son varias
-      const ph = p.photos || [];
-      const photos = ph.length ? `
-        <div class="mt-4 grid gap-2 ${ph.length === 1 ? '' : 'grid-cols-2'}">
-          ${ph.map((src, k) => `<img src="${src}" alt="Foto ${k + 1} de ${esc(p.author)}" loading="lazy" class="w-full rounded-2xl object-cover ${ph.length === 1 ? 'max-h-[26rem]' : 'aspect-square'} ${ph.length === 3 && k === 0 ? 'col-span-2 aspect-[2/1]' : ''}">`).join('')}
+      const photos = extra.length ? `
+        <div class="mt-4 grid gap-2 ${extra.length === 1 ? '' : 'grid-cols-2'}">
+          ${extra.map((src, k) => `<img src="${src}" alt="Foto ${k + 1} de ${esc(p.author)}" loading="lazy" class="w-full rounded-2xl object-cover ${extra.length === 1 ? 'max-h-[26rem]' : 'aspect-square'} ${extra.length === 3 && k === 0 ? 'col-span-2 aspect-[2/1]' : ''}">`).join('')}
         </div>` : '';
       // Datos de "Busco roomie": fechas, zona y presupuesto
       const r = p.roomie;
@@ -4214,7 +4224,7 @@
     let msg = '¡Gracias! Tu publicación ya está en la comunidad.';
     if (JSON.stringify(Store.data).length > 4.5e6) { delete post.photos; msg = 'Publicado, pero sin fotos: ya no hay espacio en este navegador.'; }
     $('#roomieFields').classList.add('hidden');
-    Store.save(); Forum.cat = 'all'; Forum.render(); Home.cat = 'all'; Home.render();
+    Store.save(); Forum.cat = 'all'; Forum.render(); Home.cat = 'all'; refreshProfile();
     e.target.reset(); PostPhotos.clear(); closeModal($('#shareModal'));
     toast(msg);
   });
@@ -5196,6 +5206,7 @@
     [`(elige los que quieras)`, `(pick as many as you like)`], [`Guardar perfil`, `Save profile`], [`Cuéntale a la comunidad quién eres y qué te gusta de Madrid...`, `Tell the community who you are and what you love about Madrid...`],
     [`Ej. Marketing`, `E.g. Marketing`], [`Ej. Chamberí`, `E.g. Chamberí`], [`Ej. Sep 2026 – Ene 2027`, `E.g. Sep 2026 – Jan 2027`], [`Ej. Español, Inglés`, `E.g. Spanish, English`],
     [`Elige un color o sube tu propia foto.`, `Pick a colour or upload your own photo.`], [`Subir mi foto de portada`, `Upload my cover photo`], [`Cielo`, `Sky`], [`Atardecer`, `Sunset`], [`Noche`, `Night`],
+    [`No se pudo guardar el cambio: tu navegador no tiene espacio libre.`, `Your change couldn't be saved: your browser has no free space.`],
     [`Perfil actualizado.`, `Profile updated.`], [`Portada actualizada.`, `Cover updated.`], [`Foto actualizada.`, `Photo updated.`],
     [`COMUNIDAD`, `COMMUNITY`], [`Nueva publicación`, `New post`], [`Tema`, `Topic`], [`Busco roomie (compañerx de piso)`, `Looking for a roomie (flatmate)`],
     [`Fechas, zona y presupuesto`, `Dates, area and budget`], [`Desde`, `From`], [`Hasta`, `Until`], [`Zona`, `Area`], [`Presupuesto (€/mes)`, `Budget (€/month)`], [`Ej. Sol`, `E.g. Sol`], [`Ej. 500`, `E.g. 500`],
